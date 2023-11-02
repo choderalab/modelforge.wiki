@@ -1,6 +1,4 @@
-# Welcome to the modelforge wiki!
-
-## Mission statement
+# Mission statement
 
 This is the project overview page for the Choderalab's efforts towards differentiable modeling. 
 The objective of this project is to create an interoperable ecosystem compatible with various applications, primarily focused on differentiable physical modeling. 
