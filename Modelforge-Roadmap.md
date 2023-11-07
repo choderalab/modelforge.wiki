@@ -7,3 +7,5 @@ The package contains several modules to define NNPs, training infrastructure, an
 
 ## Milestones
 
+* Reference implementations of fast NNPs
+* Publishing set of trained models with optimized choice of hyperparameter 
