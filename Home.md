@@ -2,13 +2,15 @@
 
 # Mission statement & overview
 
-We aim to to create an interoperable ecosystem compatible with various applications, primarily focused on differentiable physical modeling. 
-To achieve this we will focus on neural network potentials (NNPs) and, intially, free energy calculations. 
-Our architecture is designed with clean APIs that provide developers with simplicity and minimal overhead to implement custom routines and workflows. 
-Packages will be designed with interoperability in mind, ensuring that they can be used in conjunction with one another to maximize versatility and functionality.
+We aim to establish a comprehensive and interoperable ecosystem tailored for differentiable physical modeling. 
+The initial focus is on streamlining neural network potentials (NNPs) for efficient and accurate free energy calculations. 
+We understand the critical importance of usability in software development; hence, we have crafted our architecture with clean and straightforward APIs. 
+These APIs are designed to offer scientists the ease of customizing routines and integrating workflows with minimal overhead.
 
-The **modelforge** package is aimed at implementing, training, distributing, storing, and using NNPs for molecular simulations, as well as providing curated training datasets. 
-We will further provide a automated NNP testing and benchmark package [auditorium](https://github.com/choderalab/auditorium) and our NNP-first Markov Chain Monte Carlo (MCMC) state sampler engine [chiron](https://github.com/choderalab/chiron).
+The **modelforge** package contains the implementation, training, distribution, storage, and application of NNPs designed for molecular simulations. 
+To complement our core package, we provide the [auditorium](https://github.com/choderalab/auditorium) package – an automated NNP testing and benchmark suite designed to validate and compare the performance of various NNPs with rigor and transparency. 
+In tandem, our Markov Chain Monte Carlo (MCMC) state sampler engine, [chiron](https://github.com/choderalab/chiron), facilitates advanced sampling techniques, making it a cornerstone for researchers delving into complex molecular systems.
+
 
 
 
