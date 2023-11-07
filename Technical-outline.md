@@ -12,17 +12,16 @@ We will base our work on the following packages for specific tasks.
 | units | `openff-units` |
 | hyper-parameter selection and optimization | `ray` |
 
-
+The package has the following overall structure
 
 ```python
 modelforge
-	datasets/ # retrieve and process datasets to enable efficient training  
-	curation/ # 
-	interface/ # interface to other molecular simulation packages
-	potential/ # defines all operations needed to implement a nnp
-	train/ # define hyper-parameters and their optimization and training routine 
-	translate/ # translat models from pytorch into different frameworks
-	utils/ # helper functions
+    datasets/ # retrieve and prepare different datasets to enable efficient training  
+    curation/ # curate datasets to make them usable for training 
+    interface/ # interface to other molecular simulation packages
+    potential/ # defines all operations needed to implement a nnp and implement nnps
+    train/ # define hyper-parameters and their optimization and training routine 
+    utils/ # helper functions
 ```
 
 ### Dataset module
