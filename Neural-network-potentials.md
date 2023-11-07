@@ -1,37 +1,45 @@
-### Potential module
+### Introduction
 
-Provide re-implementations of neural network potentials. This includes processing a dataset to the specific input representation and the actual neural network implementation.   
+The goal of ModelForge's NNP initiative is to streamline computational chemistry research by providing out-of-the-box neural network potential (NNP) implementations. By doing so, we enable researchers to bypass the resource-intensive step of training NNPs from scratch, allowing them to focus directly on their specific research questions.
 
-The initial selection of NNPs will be a few key models that focus on inference speed, training speed, the ability to systematically improve them via (re)training, and simplicity of implementation. 
-As a bonus, models that minimize message-passing rounds will be much more amenable to the [[local resampling trick](https://arxiv.org/abs/2305.05475)](https://arxiv.org/abs/2305.05475). 
-Initially we will focus on the following NNPs:
+### Key Features:
+Pre-trained NNP Models: We provide ready-to-use NNP models that can be quickly integrated into research workflows.
+Neural Network Implementation: We offer implementations of neural networks optimized for both training speed and inference performance.
+Systematic Improvement: The NNPs are designed for easy retraining, providing a clear path to systematic enhancements.
+Simplicity: The models are selected for their straightforward implementation, facilitating ease of use and modification.
+Compatibility with Advanced Techniques: Models are chosen for their compatibility with methods such as the [local resampling trick](https://arxiv.org/abs/2305.05475), which can greatly improve efficiency.
+Initial Selection of NNPs:
+We have curated a selection of NNPs that excel in key areas such as inference speed, training efficiency, and the potential for systematic refinement:
 
-- SchNET
-- PaiNN
-- TensorNEt
-- SAKE
-- AimNET2
+SchNET: Known for its accuracy and adaptability to various systems.
+PaiNN: Stands out for its ability to incorporate directionality in molecular representations.
+TensorNet: A model that emphasizes efficient tensor operations for faster computation.
+SAKE: Distinguished by its kernel-based approach to handling atomic environments.
+AimNET2: The second iteration of AimNET, providing enhanced performance metrics.
 
-The potential module is organized as following
+### Module Organization:
+The `modelforge.potential` module is meticulously organized to provide a seamless user experience. Below is an overview of the module's structure:
+
 
 ```python
 modelforge
   potential/
     models.py
       PairList(nn.Module)
-      * forward(positions, atomic_subsystem_indices)
-      LightningModuleMixin(pl.LightningModule) # mixing to use Lighning for any Module that inherits from BaseNNP
-      * training_step
-      * configure_optimizer
-      BaseNNP(nn.Module) # any NNP inherits from BaseNNP
-      * __init__(embedding, cutoff)
-      * forward(inputs: Dict[str, torch.Tensor]) -> torch.Tensor
-        Parameters
-        ----------
-        inputs : Dict[str, torch.Tensor]
-            Inputs containing atomic numbers ('atomic_numbers'), coordinates ('positions') and pair indices ('pair_indices').
-            - 'atomic_numbers': int; shape (nr_of_atoms_in_batch, 1), 0 indicates non-interacting atoms that will be masked
-            - 'total_charge' : int; shape (n_system_in_batch)
-            - 'positions': float; shape (nr_of_atoms_in_batch, 3)
+        # Defines a method to compute pair lists for non-bonded interactions.
+      
+      LightningModuleMixin(pl.LightningModule)
+        # A mixin using PyTorch Lightning to facilitate training and optimization of any NNP.
 
-```
+      BaseNNP(nn.Module)
+        # The foundational class for all NNPs within ModelForge.
+        # Initialization requires an embedding function and a cutoff scheme.
+        # The forward method takes a dictionary of torch.Tensors describing the system.
+
+        # Parameters:
+        # 'atomic_numbers': Tensor of atomic numbers with shape (nr_of_atoms_in_batch, 1, 1).
+        # 'total_charge': Tensor of total charges with shape (n_system_in_batch).
+        # 'positions': Tensor of atom positions with shape (nr_of_atoms_in_batch, 3).
+        # 'pair_indices': Tensor of indices for atom pairs.
+
+
