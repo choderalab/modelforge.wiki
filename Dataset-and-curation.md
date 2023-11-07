@@ -58,6 +58,6 @@ Furthermore, a descriptor is provided for each quantity in a given record, that 
 The possible combinations, with examples:
 - "single_rec": states that the quantity encodes a single value that is applicable to all conformers in the record, e.g., molecular formula or SMILES string. 
 - "single_mol" states this quantity applies to all conformers, and that the underlying value is per-molecule, e.g., reference energy.
-- "single_atom" states this quantity applies to all conformers, with atom-wise values encoded, e.g., the atomic numbers (for methane the underlying array would be [[6],[1],[1],[1],[1]] with shape [n_atoms,1])
+- "single_atom" states this quantity applies to all conformers, with atom-wise values encoded, e.g., the atomic numbers (for methane the underlying array would be ```[[6],[1],[1],[1],[1]]``` with shape ```[n_atoms,1]```)
 - "series_mol" states that the quantity of interest depends on the conformer (i.e., axis=0 will allow us to index into different conformers) and the values are per-molecule, e.g., energy
 - "series_atom" status the quantity of interest depends on the conformer, and the values are per-atom e.g., partial charges.
