@@ -17,7 +17,7 @@ The package has the following overall structure
 ```python
 modelforge
     datasets/ # retrieve and prepare different datasets to enable efficient training  
-    curation/ # curate datasets to make them usable for training 
+    curation/ # curate datasets to make them usable (the pipeline before uploading to zenodo) 
     interface/ # interface to other molecular simulation packages
     potential/ # defines all operations needed to implement a nnp and implement nnps
     train/ # define hyper-parameters and their optimization and training routine 
@@ -27,7 +27,7 @@ modelforge
 ### Dataset module
 
 The dataset module provides functions and classes to retrieve, transform, and store QM datasets from QCArchive and delivers them as `torch.DataSet` or `LighningDataSet` to train NNPs. 
-The dataset module implements the data curation, actions associated with data storage, caching, and retrieval, as well as the pipeline from the stored hdf5 files to the pytorch `dataset` class that can be used for training. 
+The dataset module implements actions associated with data storage, caching, and retrieval, as well as the pipeline from the stored hdf5 files to the pytorch `dataset` class that can be used for training. 
 The general workflow to interact with public datasets will be as follows:
 
 1. obtaining the dataset
@@ -49,7 +49,7 @@ modelforge
 	* __getitem__(self, idx:int) -> Dict[str, torch.Tensor]
       HDF5Dataset() # Base class for data stored in HDF5 format.
         * _{to|from}_file_cache() # write/read high-performance numpy cache file (can change a lot)
-        * _{from}_hdf5() # read our HDF5 format (reproducibility and archival) (also supports gzipped files)
+        * _{from}_hdf5() # read our HDF5 format (reproducible and archival) (also supports gzipped files)
 	* _perform_transformations(label_transform: Optional[Dict[str, Callable]], transforms: Dict[str, Callable]) # transform any entry of the dataset using a custom function
       DatasetFactory # Factory class for creating Dataset instances.
 	* create_dataset(data: HDF5Dataset, label_transform: Optional[Dict[str, Callable]],transform: Optional[Dict[str, Callable]]) -> TorchDataset
