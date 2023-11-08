@@ -11,6 +11,17 @@ The **modelforge** package contains the implementation, training, distribution, 
 To complement our core package, we provide the [auditorium](https://github.com/choderalab/auditorium) package – an automated NNP testing and benchmark suite designed to validate and compare the performance of various NNPs with rigor and transparency. 
 In tandem, our Markov Chain Monte Carlo (MCMC) state sampler engine, [chiron](https://github.com/choderalab/chiron), facilitates advanced sampling techniques, making it a cornerstone for researchers delving into complex molecular systems.
 
+### [Modelforge Roadmap](https://github.com/choderalab/modelforge/wiki/Modelforge-Roadmap)
+
+* [Package overview](https://github.com/choderalab/modelforge/wiki/Technical-outline)
+
+* [Aims & Milestones](https://github.com/choderalab/modelforge/wiki/Modelforge-Roadmap)
+
+### [Neural Network Potentials](https://github.com/choderalab/modelforge/wiki/Neural-network-potentials)
+
+* [Module Organisation ](https://github.com/choderalab/modelforge/wiki/Neural-network-potentials)
+
+* [Dataset & Curation](https://github.com/choderalab/modelforge/wiki/Dataset-and-curation)
 
 
 
