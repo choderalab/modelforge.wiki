@@ -59,27 +59,181 @@ The possible combinations, with examples:
 - "single_rec": states that the quantity encodes a single value that is applicable to all conformers in the record, e.g., molecular formula or SMILES string. 
 - "single_mol" states this quantity applies to all conformers, and that the underlying value is per-molecule, e.g., reference energy.
 - "single_atom" states this quantity applies to all conformers, with atom-wise values encoded, e.g., the atomic numbers (for methane the underlying array would be ```[[6],[1],[1],[1],[1]]``` with shape ```[n_atoms,1]```)
-- "series_mol" states that the quantity of interest depends on the conformer (i.e., axis=0 will allow us to index into different conformers) and the values are per-molecule, e.g., energy
-- "series_atom" status the quantity of interest depends on the conformer, and the values are per-atom e.g., partial charges.
+- "series_mol" states that the quantity of interest depends on the conformer (i.e., axis=0 will allow us to index into different conformers) and the values are per-molecule, e.g., energy. This will be of shape ```[n_configs, x]``` where n_configs is the number of conformers and X denotes variable dimension (e.g., a quantity such as energy would have x=1, but a rotational constant would have x=3).
+- "series_atom" status the quantity of interest depends on the conformer, and the values are per-atom e.g., partial charges. This will be of shape ```[n_configs, n_atoms, x]``` where again x denotes a variable size. 
 
 #### Data format:
 
 As an example, let us load the first record for the QM9 dataset
 
-
-`
+```python
 from modelforge.curation.qm9_curation import QM9Curation
 
 qm9_dataset = QM9Curation(
     hdf5_file_name="qm9_dataset.hdf5",
-    local_cache_dir="datasets/qm9_dataset",
+    output_file_dir="datasets/hdf5_files"
+    local_cache_dir="datasets/qm9_dataset_raw",
 )
 
 qm9_dataset.process(unit_testing_max_records=1)
 
+```
+
+In all the curated datasets, a list named `data` is generated.  Each entry in the list corresponds to a specific molecule, where the molecule information is stored as a dictionary. 
+
+For example, we can access all of the properties stored in the dataset as follows:
+
+```python
+for data_point in qm9_dataset.data:
+    for key, val in data_point.items():
+        print(f"{key} : {val} : {qm9_dataset._record_entries_series[key]}")
+
+```
+
+Let us examine a small selection of the stored data to discuss the specific format and common elements between all datasets. 
+
+In all datasets, each entry in the `data` list will several keys: 
+* `name` -- unique identifying string of the molecule, typically taken from the original dataset
+* `n_configs` -- number of configurations/conformers for the molecule 
+* `atomic_numbers` -- array of atomic numbers (in order) of the molecule. 
+* `geometry` -- array of atomic positions of the conformers
+
+`name and `n_configs` are both considered to be of format `single_rec` (see above) as these values apply to all data in the molecule and are not conformer dependent.  
+
+```python
+name : dsgdb9nsd_000001 : <class 'str'> : single_rec
+n_configs : 1 : <class 'int'> : single_rec
+```
+
+`atomic_numbers` is  marked as a `single_atom`, as this array applies to all conformers (order of the atomic indices cannot change), but is also a per-atom property, hence why we consider it a `single_atom` as opposed to `single_rec`. 
+Note as can be seen below, the shape of `atomic_numbers` is (n_atoms,1), where in this case n_atoms=5.  We defined this as (n_atoms, 1) instead of (n_atoms) for consistency with other per-atom properties: 
+
+```python
+atomic_numbers : 
+[
+ [6]
+ [1]
+ [1]
+ [1]
+ [1]
+] 
+<class 'numpy.ndarray'>
+single_atom
+```
+
+The `geometry` is of format `series_atom` as we will have a unique set of coordinates for each conformer.  This is of shape (n_configs, n_atoms, 3), which since n_configs=1, is of shape (1,5,3).   Note that this is a numpy.ndarray with units attached (using openff-units, based on pint). 
+
+```python
+geometry : 
+[[
+  [-0.0012698135899999999 0.10858041577999998 0.00080009958]
+  [0.00021504159999999998 -0.0006031317599999999 0.00019761204]
+  [0.10117308433 0.14637511618 2.7657479999999996e-05]
+  [-0.05408150689999999 0.14475266137999998 -0.08766437151999999]
+  [-0.05238136344999999 0.14379326442999998 0.09063972942]
+]] nanometer : 
+<class 'pint.util.Quantity'> : <class 'numpy.ndarray'> : 
+series_atom
+```
+
+Note, for data of format `series_atom`, the final dimension is variable. For example, the charges in this dataset are `series_atom`, but only a single charge is associated with each atom, rather than a vector of a shape 3.  Hence, we have an entry of shape (n_configs, n_atoms, 1).  
+
+```python
+charges : 
+[[
+ [-0.535689]  
+ [0.133921]  
+ [0.133922]  
+ [0.133923]  
+ [0.133923]
+]] elementary_charge : 
+<class 'pint.util.Quantity'> : <class 'numpy.ndarray'> : 
+series_atom
+```
+
+
+Datasets will also contain information about the energy, although the name of this will depend on the dataset itself.  For example, in QM9, we have `internal_energy_at_0K`, which is of format `series_mol`, meaning there will be a single unique value for each conformer, hence of shape (n_configs, 1) in this case.  
+
+```python
+internal_energy_at_0K : 
+[
+ [-106277.4161215308]
+] kilojoule_per_mole : 
+<class 'pint.util.Quantity'> : <class 'numpy.ndarray'> : 
+series_mol
 `
+```
+Again, as the last dimension of the shape of `series_mol` entries are variable (and will be inferred during data load), and can represent not just a single float value per molecule, but also a vector. For example,  harmonic vibrational frequencies is of length (n_configs, 9) in this case:
 
-In all the curated datasets, a list named `data` is generated, where each entry in `data` corresponds to a specific molecule and contains a dictionary.
+```python
+harmonic_vibrational_frequencies : 
+[
+ [1341.307 1341.3284 1341.365 1562.6731 1562.7453 3038.3205 3151.6034  3151.6788 3151.7078]
+] / centimeter : 
+<class 'pint.util.Quantity'> : <class 'numpy.ndarray'> : 
+series_mol
+```
 
- 
+This data array, along with the "format" information, is written to an HDF5 file, in roughly the same general structure. HDF5 files can be accessed in a very similar fashion to dictionaries using h5py.   The key differences in the datastructure are as follows:  the `name` field is used to create a top level key in the HDF5 datastructure, with properties stored the level below this. Units are no longer attached to values/arrays, but instead stored in the attributes (`attrs`) associated with each property; the format (e.g., `series_mol`) is also stored as an attribute.  A sketch of the hierarchy is as follows:
+
+```python
+1- name
+2-- property
+3--- attrs: units as "u", format
+```
+
+The following script demonstrates how to access the data (although in general, users will not need to directly access files, as these will be automatically loaded in the dataset classes). 
+
+```python
+import h5py
+
+filename = "datasets/hdf5_files/qm9_dataset.hdf5"
+
+with h5py.File(filename) as h5:
+    for molecule_name in h5.keys():
+        print("molecule_name:", molecule_name)
+
+        for property in h5[molecule_name].keys():
+            print("-Property:", property)
+            print(h5[molecule_name][property].attrs["format"])
+            if "rec" not in h5[molecule_name][property].attrs["format"]:
+                print(h5[molecule_name][property].shape)
+            print(h5[molecule_name][property][()])
+            if "u" in h5[molecule_name][property].attrs:
+                print(h5[molecule_name][property].attrs["u"])
+```
+
+The first few outputs are as following:
+
+```python
+molecule_name: dsgdb9nsd_000001
+-Property: atomic_numbers
+single_atom
+(5, 1)
+[[6]
+ [1]
+ [1]
+ [1]
+ [1]]
+-Property: charges
+series_atom
+(1, 5, 1)
+[[[-0.535689]
+  [ 0.133921]
+  [ 0.133922]
+  [ 0.133923]
+  [ 0.133923]]]
+elementary_charge
+```
+
+Note, in this format, units are written as strings; openff units allows these to be easily reattached to the quantity of interest, simply by passing the string to `Quantity`.
+
+```python
+from openff.units import Quantity
+
+value_without_units = h5[molecule_name][property][()]
+units_string = h5[molecule_name][property].attrs["u"]
+
+value_with_units =  value_without_units* Quantity(units_string)
+```
 
