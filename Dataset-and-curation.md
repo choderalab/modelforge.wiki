@@ -61,3 +61,25 @@ The possible combinations, with examples:
 - "single_atom" states this quantity applies to all conformers, with atom-wise values encoded, e.g., the atomic numbers (for methane the underlying array would be ```[[6],[1],[1],[1],[1]]``` with shape ```[n_atoms,1]```)
 - "series_mol" states that the quantity of interest depends on the conformer (i.e., axis=0 will allow us to index into different conformers) and the values are per-molecule, e.g., energy
 - "series_atom" status the quantity of interest depends on the conformer, and the values are per-atom e.g., partial charges.
+
+#### Data format:
+
+As an example, let us load the first record for the QM9 dataset
+
+
+`
+from modelforge.curation.qm9_curation import QM9Curation
+
+qm9_dataset = QM9Curation(
+    hdf5_file_name="qm9_dataset.hdf5",
+    local_cache_dir="datasets/qm9_dataset",
+)
+
+qm9_dataset.process(unit_testing_max_records=1)
+
+`
+
+In all the curated datasets, a list named `data` is generated, where each entry in `data` corresponds to a specific molecule and contains a dictionary.
+
+ 
+
