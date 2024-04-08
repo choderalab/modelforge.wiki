@@ -3,6 +3,16 @@ TorchScript, a subset of PyTorch, enables the creation of serializable and optim
 
 JAX, on the other hand, is a library designed for high-performance numerical computing. Its use of pure functions and explicit state management, along with its efficient XLA (Accelerated Linear Algebra) compiler, allows for highly optimized code execution on both CPUs and GPUs, as well as TPU support.
 
-Early in the project we decided that we wanted to implement neural network potentials in PyTorch and develop the MCMC code in jax. This requires that we translate trained models between frameworks amd does introduce complexity in managing model translations.
+Early in the project we decided that we wanted to implement neural network potentials in PyTorch and develop the MCMC code in JAX. This requires that we either use compiled pytorch models in JAX or translate trained models between frameworks.
 
+First, let's discuss the most obvious approach that doesn't require any translation:
+
+## PyTorch compiled model in JAX
+
+  
+
+## Translate between PyTorch and JAX
 There are multiple, viable possibilities to translate between the frameworks 
+### Unify framework
+
+### ONNX
