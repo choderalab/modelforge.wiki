@@ -15,8 +15,10 @@ First, let's discuss the most obvious approach that doesn't require any translat
 There are multiple viable possibilities to translate between the frameworks
 
 - [Torch2Jax](https://github.com/samuela/torch2jax)
+
 - [Unify framework](https://unify.ai/)
-- [Open Neural Network Exchange ](https://onnx.ai/)
+Unify framework let's you write code in python and convert it to any of the unified AI frameworks (JAX, TF, PyTorch and NumPy). It can also convert models from pytorch to jax: https://unify.ai/docs/ivy/demos/learn_the_basics/04_transpile_code.html
+- [Open Neural Network Exchange ](https://onnx.ai/): ONNX is built into PyTorch, so it is trivial to convert a Pytorch model to a ONNX model. The conversion from ONNX to JAX is doable but not straightforward: https://velog.io/@thdalwh3867/Convert-PyTorch-models-to-Flax
 
 ### Unify framework
 
