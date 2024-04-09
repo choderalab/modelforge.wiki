@@ -7,12 +7,17 @@ Early in the project we decided that we wanted to implement neural network poten
 
 First, let's discuss the most obvious approach that doesn't require any translation:
 
-## PyTorch compiled model in JAX
+## PyTorch models in JAX
 
-  
+- [Pytorch2Jax](https://github.com/subho406/Pytorch2Jax): wraps a PyTorch model in jax/Flax. It uses `dlpack` to convert between pytorch and jax tensors in memory (and on the same device). The wrapper functions are compatible with Jax auto diff. This approach requires torch and jax in the same python environment.
 
 ## Translate between PyTorch and JAX
-There are multiple, viable possibilities to translate between the frameworks 
+There are multiple viable possibilities to translate between the frameworks
+
+- [Torch2Jax](https://github.com/samuela/torch2jax)
+- [Unify framework](https://unify.ai/)
+- [Open Neural Network Exchange ](https://onnx.ai/)
+
 ### Unify framework
 
 ### ONNX
