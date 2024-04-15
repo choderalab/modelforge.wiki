@@ -28,14 +28,25 @@ Regardless of the chosen framework (but the notable expectation of `Pytorch2Jax`
 
 Neural Network Potentials will perform different compuations as a function of the provided input data. The dimensions of the internal representation necessarily change when using a pairlist with a cutoff. Therefore, the pairlist computation needs to be `jit.script`ed, while other operations can be traced (it is possible to combine `jit.script` and `jit.trace`). But this also means that we might end up with different pairlists/neighborlist implementation --- we have an implementation in `chiron` that is required for the analytical potentials, but we will also need to  
 
-## Experiments
+## Added implementations
 
 ### [Pytorch2Jax](https://github.com/subho406/Pytorch2Jax)
 
-This approach will use the PyTorch backend inside a JAX function or Flex module. It uses `dlpack` to avoid moving PyTorch tensors and JAX arrays between devices when converting from one framework to another.
+This approach will use the PyTorch backend inside a JAX function or Flex module. It uses `dlpack` to avoid moving PyTorch tensors and JAX arrays between devices when converting from one framework to another. We can still use the JAX autograd capability.
 
 To use this approach, only minimal modifications were necessary:
-The input of every Neural Network is the [NNPInput](https://github.com/choderalab/modelforge/blob/2d6380d9f3f3d635a3f96b8c92b03c77aeae8df3/modelforge/potential/utils.py#L23) data class. The reason why we opted for a class to wrap our input was because we can do extensive input checking and modifications. To ensure that we pass the input that is useable by JAX, we added a method that converts the data class fields to JAX and returns the data class as NamedTuple.
+Every neural Network's input is the [NNPInput](https://github.com/choderalab/modelforge/blob/2d6380d9f3f3d635a3f96b8c92b03c77aeae8df3/modelforge/potential/utils.py#L23) data class. We opted for a class to wrap our input because we can do extensive input checking and modifications. To ensure that we pass the input that is usable by JAX, we added a [method](https://github.com/choderalab/modelforge/blob/2bc0372b4407f870dc659b5626f16e2f7b48116c/modelforge/potential/utils.py#L103) that converts the data class fields to JAX and returns the data class as a NamedTuple.
 
+To wrap a PyTorch model, we have a slightly modified version of the PyTorch2Jax code implemented in a [converted class](https://github.com/choderalab/modelforge/blob/bf39a14e908397f41e4c50faca193501752036ba/modelforge/potential/models.py#L273). This class is responsible for transforming the input and output between PyTorch tensors and JAX arrays on the used device. It also handles the model parameters and buffer conversion so that JAX can take derivatives. 
+
+To obtain a JAX-wrapped PyTorch model you need to specify `JAX` as the `simulation_environment` in the `NeuralNetworkPotentialFactory`:
+```python
+    # inference model
+    model = NeuralNetworkPotentialFactory.create_nnp(
+        use="inference",
+        nnp_type=model_name,
+        simulation_environment="JAX",
+    )
+```
     
 
