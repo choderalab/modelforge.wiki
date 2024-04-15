@@ -32,4 +32,10 @@ Neural Network Potentials will perform different compuations as a function of th
 
 ### [Pytorch2Jax](https://github.com/subho406/Pytorch2Jax)
 
+This approach will use the PyTorch backend inside a JAX function or Flex module. It uses `dlpack` to avoid moving PyTorch tensors and JAX arrays between devices when converting from one framework to another.
+
+To use this approach, only minimal modifications were necessary:
+The input of every Neural Network is the [NNPInput](https://github.com/choderalab/modelforge/blob/2d6380d9f3f3d635a3f96b8c92b03c77aeae8df3/modelforge/potential/utils.py#L23) data class. The reason why we opted for a class to wrap our input was because we can do extensive input checking and modifications. To ensure that we pass the input that is useable by JAX, we added a method that converts the data class fields to JAX and returns the data class as NamedTuple.
+
+    
 
