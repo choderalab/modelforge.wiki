@@ -52,8 +52,10 @@ To obtain a JAX-wrapped PyTorch model you need to specify `JAX` as the `simulati
 ### [Unify framework](https://unify.ai/)
 
 Unify implements 2 functions that are of interest:
- 
-This approach will translate the PyTorch model to a [flax](https://github.com/google/flax) model (a library built on top of JAX) for further usage in `chiron`.
+- [ivy.trace_graph](https://unify.ai/docs/ivy/overview/one_liners/trace.html): similar application than `torch.trace`: records the compute graph and removes all Python wrapping overhead
+- [ivy.transpile](https://unify.ai/docs/ivy/overview/one_liners/transpile.html): converts a function written in any framework into your framework of choice, preserving all the logic between frameworks. A general introduction can be found [here](https://unify.ai/docs/ivy/overview/design/ivy_as_a_transpiler.html).
+
+We will start using the transpile capability. This approach will translate the PyTorch model to a [flax](https://github.com/google/flax) model (a library built on top of JAX) for further usage in `chiron`.
 
 To demonstrate the approach the following example translates a simple PyTorch model to JAX:
 
