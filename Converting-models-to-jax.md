@@ -26,7 +26,7 @@ Unify framework lets you write code in Python and convert it to any unified AI f
 ### Torchscript
 Regardless of the chosen framework (but the notable expectation of `Pytorch2Jax`), the first step is to apply the Torchscript restrictions imposed on Python and PyTorch.  That means using [torch.jit.script](https://pytorch.org/docs/stable/generated/torch.jit.script.html#torch.jit.script) and [torch.jit.trace](https://pytorch.org/docs/stable/generated/torch.jit.trace.html#torch.jit.trace) to compile the module. Both of these methods generate a torchscript executable, but they impose different limitations on the PyTorch model: `trace` computes a static compute graph as a function of an example input, whereas `script` uses code inspection and is control flow aware.
 
-Neural Network Potentials will perform different compuations as a function of the provided input data. The dimensions of the internal representation necessarily change when using a pairlist with a cutoff. Therefore, the pairlist computation needs to be `jit.script`ed, while other operations can be traced (it is possible to combine `jit.script` and `jit.trace`). But this also means that we might end up with different pairlists/neighborlist implementation --- we have an implementation in `chiron` that is required for the analytical potentials, but we will also need to  
+Neural Network Potentials will perform different compuations as a function of the provided input data. The dimensions of the internal representation necessarily change when using a pairlist with a cutoff. Therefore, the pairlist computation needs to be `jit. script'ed, while other operations can be traced (it is possible to combine `jit.script` and `jit.trace`). But this also means that we might end up with different pairlists/neighborlist implementation --- we have an implementation in `chiron` that is required for the analytical potentials, but we will also need to  
 
 ## Added implementations
 
@@ -43,9 +43,9 @@ To obtain a JAX-wrapped PyTorch model you need to specify `JAX` as the `simulati
 ```python
     # inference model
     model = NeuralNetworkPotentialFactory.create_nnp(
-        use="inference",
+        use= "inference",
         nnp_type=model_name,
-        simulation_environment="JAX",
+        simulation_environment= "JAX",
     )
 ```
     
@@ -115,5 +115,52 @@ variables = mlp_encoder.init(random.key(0), inp)
 
 jax_result = mlp_encoder.apply(variables, inp)
 if jnp.isclose(torch_result.detach().numpy(), jax_result):
+    print('the same')
+```
+This worked great. Only slight modifications were necessary to get the converted model following the documentation.
+
+Let's see if it is similar trivial to convert a `modelforge` NNP:
+
+```python
+# import the models implemented in modelforge
+from modelforge.potential import NeuralNetworkPotentialFactory
+from modelforge.dataset.qm9 import QM9Dataset
+from modelforge.dataset.dataset import TorchDataModule
+
+import torch
+
+# obtain a single batch
+data = QM9Dataset(for_unit_testing=True)
+dataset = TorchDataModule(
+    data, batch_size=1
+)
+
+dataset.prepare_data(remove_self_energies=True, normalize=False)
+batch = dataset.train_dataloader().__iter__().__next__()
+
+# initialize the model
+model = NeuralNetworkPotentialFactory.create_nnp("inference", "SchNet")
+model = model.to(torch.float32)
+
+# predict energy
+torch_result = model(batch.nnp_input)
+
+
+# transpile the model
+import ivy
+ivy.set_backend("jax")
+
+jax_model = ivy.transpile(model, source='torch', to="jax", args=[batch.nnp_input])
+
+# predict energy for the same batch
+import jax.numpy as jnp
+from jax import random
+
+# convert batch to jax input
+jax_input = batch.nnp_input.as_jax_namedtuple()
+variables = jax_model.init(random.key(0), jax_input)
+
+jax_result = jax_model.apply(variables, jax_input)
+if jnp.isclose(torch_result.E.detach().numpy(), jax_result.E):
     print('the same')
 ```
