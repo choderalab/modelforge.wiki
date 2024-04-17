@@ -23,10 +23,6 @@ There are multiple viable possibilities to translate between the frameworks
 Unify framework lets you write code in Python and convert it to any unified AI framework (JAX, TF, PyTorch, and NumPy). It can convert models from PyTorch to JAX https://unify.ai/docs/ivy/demos/learn_the_basics/04_transpile_code.html
 - [Open Neural Network Exchange ](https://onnx.ai/): ONNX is built into PyTorch, so converting a Pytorch model to an ONNX model is trivial. The conversion from ONNX to JAX is doable but not straightforward: https://velog.io/@thdalwh3867/Convert-PyTorch-models-to-Flax
 
-### Torchscript
-Regardless of the chosen framework (but the notable expectation of `Pytorch2Jax`), the first step is to apply the Torchscript restrictions imposed on Python and PyTorch.  That means using [torch.jit.script](https://pytorch.org/docs/stable/generated/torch.jit.script.html#torch.jit.script) and [torch.jit.trace](https://pytorch.org/docs/stable/generated/torch.jit.trace.html#torch.jit.trace) to compile the module. Both of these methods generate a torchscript executable, but they impose different limitations on the PyTorch model: `trace` computes a static compute graph as a function of an example input, whereas `script` uses code inspection and is control flow aware.
-
-Neural Network Potentials will perform different compuations as a function of the provided input data. The dimensions of the internal representation necessarily change when using a pairlist with a cutoff. Therefore, the pairlist computation needs to be `jit. script'ed, while other operations can be traced (it is possible to combine `jit.script` and `jit.trace`). But this also means that we might end up with different pairlists/neighborlist implementation --- we have an implementation in `chiron` that is required for the analytical potentials, but we will also need to  
 
 ## Added implementations
 
