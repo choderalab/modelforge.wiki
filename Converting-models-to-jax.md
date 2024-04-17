@@ -51,9 +51,9 @@ To obtain a JAX-wrapped PyTorch model you need to specify `JAX` as the `simulati
     
 ### [Unify framework](https://unify.ai/)
 
-This approach will translate the PyTorch model to JAX code, which will allow us to use the neighborlist implementation in `chrion`.
+This approach will translate the PyTorch model to a [Haiku](https://dm-haiku.readthedocs.io/en/latest/) model (a library built on top of JAX) for further usage in `chiron`.
 
-To demonstrate the approach I have compiled a short example
+To demonstrate the approach the following example 
 
 ```python
 import ivy
@@ -99,5 +99,5 @@ net = MultiLayerNetwork(input_size=10, hidden_sizes=[50, 30], output_size=1)
 inp = torch.tensor([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
 net(inp)
 # Transpile it into a jax model with corresponding parameters
-mlp_encoder = ivy.transpile(net, to="jax", args=inp)
+hk_net = ivy.transpile(net, source='torch', to="flax", args=[inp])
 ```
