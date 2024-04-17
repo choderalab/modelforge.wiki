@@ -49,4 +49,55 @@ To obtain a JAX-wrapped PyTorch model you need to specify `JAX` as the `simulati
     )
 ```
     
+### [Unify framework](https://unify.ai/)
 
+This approach will translate the PyTorch model to JAX code, which will allow us to use the neighborlist implementation in `chrion`.
+
+To demonstrate the approach I have compiled a short example
+
+```python
+import ivy
+import torch
+import torch.nn as nn
+
+ivy.set_backend("jax")
+
+class MultiLayerNetwork(nn.Module):
+    def __init__(self, input_size, hidden_sizes, output_size):
+        """
+        Initializes the MultiLayerNetwork.
+        
+        Parameters:
+            input_size (int): The size of the input features.
+            hidden_sizes (list of int): A list containing the sizes of the hidden layers.
+            output_size (int): The size of the output layer.
+        """
+        super().__init__()
+        layers = []
+        
+        current_size = input_size
+        for hidden_size in hidden_sizes:
+            layers.append(nn.Linear(current_size, hidden_size))
+            layers.append(nn.ReLU())
+            current_size = hidden_size
+        
+        # Output layer
+        layers.append(nn.Linear(current_size, output_size))
+        
+        # Register all layers
+        self.layers = nn.Sequential(*layers)
+
+    def forward(self, x):
+        """
+        Forward pass through the network.
+
+        """
+        return self.layers(x)
+
+# Example usage:
+net = MultiLayerNetwork(input_size=10, hidden_sizes=[50, 30], output_size=1)
+inp = torch.tensor([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
+net(inp)
+# Transpile it into a jax model with corresponding parameters
+mlp_encoder = ivy.transpile(net, to="jax", args=inp)
+```
