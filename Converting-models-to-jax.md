@@ -51,9 +51,11 @@ To obtain a JAX-wrapped PyTorch model you need to specify `JAX` as the `simulati
     
 ### [Unify framework](https://unify.ai/)
 
-This approach will translate the PyTorch model to a [Haiku](https://dm-haiku.readthedocs.io/en/latest/) model (a library built on top of JAX) for further usage in `chiron`.
+Unify implements 2 functions that are of interest:
+ 
+This approach will translate the PyTorch model to a [flax](https://github.com/google/flax) model (a library built on top of JAX) for further usage in `chiron`.
 
-To demonstrate the approach the following example 
+To demonstrate the approach the following example translates a simple PyTorch model to JAX:
 
 ```python
 import ivy
@@ -97,7 +99,19 @@ class MultiLayerNetwork(nn.Module):
 # Example usage:
 net = MultiLayerNetwork(input_size=10, hidden_sizes=[50, 30], output_size=1)
 inp = torch.tensor([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
-net(inp)
-# Transpile it into a jax model with corresponding parameters
-hk_net = ivy.transpile(net, source='torch', to="flax", args=[inp])
+torch_result = net(inp)
+# Transpile it into a flax model with corresponding parameters
+flax_net = ivy.transpile(net, source='torch', to="flax", args=[inp])
+
+import jax.numpy as jnp
+from jax import random
+
+# input for jax
+inp = jnp.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
+# get variables
+variables = mlp_encoder.init(random.key(0), inp)
+
+jax_result = mlp_encoder.apply(variables, inp)
+if jnp.isclose(torch_result.detach().numpy(), jax_result):
+    print('the same')
 ```
