@@ -118,8 +118,7 @@ if jnp.isclose(torch_result.detach().numpy(), jax_result):
     print('the same')
 ```
 This worked great. Only slight modifications were necessary to get the converted model following the documentation.
-
-Let's see if it is similar trivial to convert a `modelforge` NNP:
+Let's see how it performs with the `modelforge` NNPs. To test this we start with a `SchNet` model:
 
 ```python
 # import the models implemented in modelforge
@@ -145,7 +144,6 @@ model = model.to(torch.float32)
 # predict energy
 torch_result = model(batch.nnp_input)
 
-
 # transpile the model
 import ivy
 ivy.set_backend("jax")
@@ -164,3 +162,5 @@ jax_result = jax_model.apply(variables, jax_input)
 if jnp.isclose(torch_result.E.detach().numpy(), jax_result.E):
     print('the same')
 ```
+
+Again, this worked out of the box and produces a NNP that is implemented in `Flax`.
