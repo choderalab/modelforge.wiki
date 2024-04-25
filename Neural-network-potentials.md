@@ -36,14 +36,15 @@ The input for each Neural Network Potential is either the `NNPInput` data class 
 ```
 The data class converts positions to the correct units and provides input dimension and validation checks.
 
-Each neural network potential is split into two parts: a wrapper class (e.g. SchNet) and a core class (e.g. SchNetCore, which inherits from the `BaseNeuralNetworkPotential` class (a PyTorch Module)). The wrapper class handles the initialization of the core class and implements the `forward` method. The core class is the actual neural network, which has to be implemented if one wants to add a new neural network potential. The wrapper classes' role is to separate the neighbor list calculation from the core neural network operation. The wrapper class gets as input cartesian coordinates, and the core neural network module is provided with neighbor indices, wrapped distances, and displacement vectors.    
+Each neural network potential is split into two parts: a wrapper class (e.g. SchNet) and a core class (e.g. SchNetCore, which inherits from the `BaseNeuralNetworkPotential` class (a PyTorch Module)). The wrapper class handles the initialization of the core class and implements the `forward` method. The core class is the actual neural network, which has to be implemented if one wants to add a new neural network potential. The wrapper module's role is to separate the neighbor list calculation from the core neural network operation. The wrapper module gets as input cartesian coordinates, and the core neural network module is provided with neighbor indices, wrapped distances, and displacement vectors.    
 The wrapper module implements the following methods:
 - Neighbor list module: a canonical neighbor list implementation used for all neural network potentials calculating indices of neighboring atoms within a cutoff, distances (`d_ij`), and displacement vectors (`r_ij`). The neighbor list handles the periodic boundary conditions and ensures that the distances adhere to the minimum image convention.
-- calls the `forward` method of the core class in the wrapper `forward`
+- calls the `forward` method of the core module in the wrapper `forward`
 
-The base module implements the following modules/methods:
+The core module implements representation and interaction calculation to obtain per atom properties. The core module gets as input atom indices, total charge and the output of the bond list (neighbor indices, distances and displacement vectors). When converting neural network potentials to jax we only convert the core module and use the jax neighborlist.
+
+In addition to the actual neural network potential the core module also has modules/methods to scale energies/forces and aggregate per-atom properties to per-molecule perotperties:
 - The EnergyScaling module provides methods for pre/post-process energies, including calculating the self-energy, scaling, and normalizing of the energies. It takes the self-energies from the dataset or calculates these from it.
 -  Readout module: performs aggregation of the per-atom-properties
 
-The core module implements representation and interaction calculation to obtain per atom properties.
  
