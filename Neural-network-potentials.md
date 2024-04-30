@@ -36,14 +36,18 @@ The input for each Neural Network Potential is either the `NNPInput` data class 
 ```
 The data class converts positions to the correct units and provides input dimension and validation checks.
 
-Each neural network consists of the same parts: A `Model` wrapper class that contains the input preparation module (generates the neighbor list indices (`ij`), pairwise displacement vectors ($\vec{f_{ij}}$) and distances ($d_{ij}$). This is then passed to the core class that differs depending on the requested neural network potential.
+Each neural network consists of the same parts: A `Model` wrapper class that contains the input preparation module and the core class, which differs depending on the requested neural network potential.
 
  <img src="https://github.com/choderalab/modelforge/assets/31651017/6bb89df5-6ffd-45d2-a565-640553a00e74" width="400" height="300">
+
+The input preparation module calculates the neighbor list indices `ij`, pairwise displacement vectors $\vec{f_{ij}}$, and distances $d_{ij}$. This is then passed to the core model.
+
+ <img src="https://github.com/choderalab/modelforge/assets/31651017/3362265c-5584-4708-885b-924676101828" width="400" height="300">
 
 For a generic NNP this looks follows:
 
 ```
-class NNP(torch.nn.Module):
+class Model(torch.nn.Module):
     def __init__(self, cutoff, nnp_parameter):
         self.input_preparation = InputPreparation(cutoff) # contains input checks and neighborlist
         self.core_model = CoreModel(nnp_parameter) # the actual neural network, taking as input the output of the pairlist
