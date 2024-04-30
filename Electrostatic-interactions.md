@@ -1,3 +1,3 @@
-### Electrostatic interactions in Neural Network Potentials
+## Electrostatic interactions in Neural Network Potentials
 
-## Introduction
+### Introduction
