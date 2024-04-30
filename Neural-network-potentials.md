@@ -2,7 +2,7 @@
 
 The goal of ModelForge's NNP initiative is to streamline computational chemistry research by providing out-of-the-box neural network potential (NNP) implementations. By doing so, we enable researchers to bypass the resource-intensive step of training NNPs from scratch, allowing them to focus directly on their specific research questions.
 
-### Key Features:
+### Key Features
 Pre-trained NNP Models: We provide ready-to-use NNP models that can be quickly integrated into research workflows.
 Neural Network Implementation: We offer implementations of neural networks optimized for both training speed and inference performance.
 Systematic Improvement: The NNPs are designed for easy retraining, providing a clear path to systematic enhancements.
@@ -25,7 +25,7 @@ Method calls often allow PyTorch tensors without units as input. These tensors a
 All values that are outputs of public or private methods/classes will either have attached units or be in the unit system.
 
 
-### Module Organization:
+### Module organization
 
 The input for each Neural Network Potential is either the `NNPInput` data class or a NamedTuple (which can be generated from the data class). The data class takes as necessary input the following parameters:
 ```
