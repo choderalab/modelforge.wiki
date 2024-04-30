@@ -36,13 +36,14 @@ The input for each Neural Network Potential is either the `NNPInput` data class 
 ```
 The data class converts positions to the correct units and provides input dimension and validation checks.
 
-Each neural network consists of a `Model` wrapper class containing the input preparation module and the core class, which differs depending on the requested neural network potential.
+Each neural network consists of a `Model` wrapper class containing the input preparation module and the core class, which differs depending on the requested neural network potential. The input is atomic_numbers (Z), positions ($\vec{R}$), and the total charge of the system (q).
+
 <p align="center">
  <img src="https://github.com/choderalab/modelforge/assets/31651017/6bb89df5-6ffd-45d2-a565-640553a00e74" width="400" height="300">
 </p>
 
 
-For a generic NNP this looks follows:
+For a generic NNP the Model class an its forward function look as follows:
 
 ```
 class Model(torch.nn.Module):
@@ -56,14 +57,15 @@ class Model(torch.nn.Module):
         return self.core_model(nnp_input, pairlist_output)
 ```
 
-The input preparation module calculates the neighbor list indices for each atom within a given cutoff (`ij`), pairwise displacement vectors between neighbors $\vec{f_{ij}}$, and distances $d_{ij}$. This is then passed to the core model.  
+The `InputPreparation` module calculates the neighbor list indices for each atom within a given cutoff (ij), pairwise displacement vectors between neighbors $\vec{f_{ij}}$, and distances $d_{ij}$. This is then passed to the core model, which operates **only** on pairwise distances and displacement vectors, not on cartesian coordinates.  
 
 <p align="center">
  <img src="https://github.com/choderalab/modelforge/assets/31651017/bcb7a74a-e480-4078-adb6-c459e77ec0ca" width="400" height="300">
 </p>
 
 
-The core module contains all the relevant pieces to learn the mapping from the atomic environment (in the form of the neighborlist indices, distances and displacement vectors as well as elements and molecular total charges) to a per atom property `y_i` or per molecule property `y` contained in the training set, 
+The core module contains all the relevant pieces that define a neural network potential. We follow the convention to separate the module in a `RepresentationModule` and an `InteracitonModule`. The `RepresentationModule` implements the model-specific environment representation (e.g., atom centered symmetry functions) and the `InteractionModule` implements the model-specific architecture to learn the relevant information on this representation. The output of the `InteractionModule` are atomic property predictions ($y_i$), which can either be directly used for training or passed to the `ReadoutModule` which aggregates them to molecular predictions ($y$). 
+Depending on the use case we can introduce atom-specific or system/molecular-specific priors (e.g., Coulomb potential, self-energies, soft-cores).
 
 <p align="center">
  <img src="https://github.com/choderalab/modelforge/assets/31651017/867c0fb4-d782-4cda-a02f-731463674096" width="400" height="500">
