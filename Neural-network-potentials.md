@@ -36,13 +36,11 @@ The input for each Neural Network Potential is either the `NNPInput` data class 
 ```
 The data class converts positions to the correct units and provides input dimension and validation checks.
 
-Each neural network consists of the same parts: A `Model` wrapper class that contains the input preparation module and the core class, which differs depending on the requested neural network potential.
-
+Each neural network consists of a `Model` wrapper class containing the input preparation module and the core class, which differs depending on the requested neural network potential.
+<p align="center">
  <img src="https://github.com/choderalab/modelforge/assets/31651017/6bb89df5-6ffd-45d2-a565-640553a00e74" width="400" height="300">
+</p>
 
-The input preparation module calculates the neighbor list indices for each atom within a given cutoff (`ij`), pairwise displacement vectors between neighbors $\vec{f_{ij}}$, and distances $d_{ij}$. This is then passed to the core model.  
-
- <img src="https://github.com/choderalab/modelforge/assets/31651017/bcb7a74a-e480-4078-adb6-c459e77ec0ca" width="400" height="300">
 
 For a generic NNP this looks follows:
 
@@ -58,6 +56,16 @@ class Model(torch.nn.Module):
         return self.core_model(nnp_input, pairlist_output)
 ```
 
+The input preparation module calculates the neighbor list indices for each atom within a given cutoff (`ij`), pairwise displacement vectors between neighbors $\vec{f_{ij}}$, and distances $d_{ij}$. This is then passed to the core model.  
+
+<p align="center">
+ <img src="https://github.com/choderalab/modelforge/assets/31651017/bcb7a74a-e480-4078-adb6-c459e77ec0ca" width="400" height="300">
+</p>
 
 
- 
+The core module contains all the relevant pieces to learn the mapping from the atomic environment (in the form of the neighborlist indices, distances and displacement vectors as well as elements and molecular total charges) to a per atom property `y_i` or per molecule property `y` contained in the training set, 
+
+<p align="center">
+ <img src="https://github.com/choderalab/modelforge/assets/31651017/867c0fb4-d782-4cda-a02f-731463674096" width="400" height="500">
+</p>
+
