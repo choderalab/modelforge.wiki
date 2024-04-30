@@ -36,7 +36,11 @@ The input for each Neural Network Potential is either the `NNPInput` data class 
 ```
 The data class converts positions to the correct units and provides input dimension and validation checks.
 
-Each neural network potential is split into two parts: a wrapper class (e.g. SchNet) and a core class (e.g. SchNetCore, which inherits from the `BaseNeuralNetworkPotential` class (a PyTorch Module)). The wrapper class handles the initialization of the core class and implements the `forward` method. The core class is the actual neural network, which must be implemented to add a new neural network potential. For a generic NNP this looks follows:
+Each neural network consists of the same parts: A `Model` wrapper class that contains the input preparation module (generates the neighbor list indices (`ij`), pairwise displacement vectors ($\vec{f_{ij}}$) and distances ($d_{ij}$). This is then passed to the core class that differs depending on the requested neural network potential.
+
+ <img src="https://github.com/choderalab/modelforge/assets/31651017/6bb89df5-6ffd-45d2-a565-640553a00e74" width="400" height="300">
+
+For a generic NNP this looks follows:
 
 ```
 class NNP(torch.nn.Module):
@@ -51,15 +55,5 @@ class NNP(torch.nn.Module):
 ```
 
 
-The wrapper module's role is to separate the neighbor list calculation from the core neural network operation. The wrapper module gets as input cartesian coordinates, and the core neural network module is provided with neighbor indices, wrapped distances, and displacement vectors.    
-The wrapper module implements the following methods:
-- Neighbor list module: a canonical neighbor list implementation used for all neural network potentials calculating indices of neighboring atoms within a cutoff, distances (`d_ij`), and displacement vectors (`r_ij`). The neighbor list handles the periodic boundary conditions and ensures that the distances adhere to the minimum image convention.
-- calls the `forward` method of the core module in the wrapper `forward`
-
-The core module implements representation and interaction calculation to obtain per-atom properties. It gets as input atom indices, total charge, and the output of the bond list (neighbor indices, distances, and displacement vectors). When converting neural network potentials to Jax, we only convert the core module and use the Jax neighbor list.
-
-In addition to the actual neural network potential, the core module also has modules/methods to scale energies/forces and aggregate per-atom properties to per-molecule perotperties:
-- The EnergyScaling module provides methods for pre/post-process energies, including calculating the self-energy, scaling, and normalizing of the energies. It takes the self-energies from the dataset or calculates these from it.
--  Readout module: performs aggregation of the per-atom-properties
 
  
