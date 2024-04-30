@@ -71,3 +71,10 @@ Depending on the use case we can introduce atom-specific or system/molecular-spe
  <img src="https://github.com/choderalab/modelforge/assets/31651017/867c0fb4-d782-4cda-a02f-731463674096" width="400" height="500">
 </p>
 
+### Priors
+
+## Atom-specific priors
+
+These are modifications done on the atomic energies, which include:
+- 
+
