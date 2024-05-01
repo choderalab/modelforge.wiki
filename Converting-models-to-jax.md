@@ -160,3 +160,6 @@ if jnp.isclose(torch_result.E.detach().numpy(), jax_result.E):
 ```
 
 Again, this worked out of the box and produces a NNP that is implemented in `Flax`.
+
+**NOTE:** Since we want to use the neighbor list implemented in `chiron` we don't want to convert the whole model. 
+For that reason we separate each model in a `InputPreparation` module and a `CoreModel` module, as outlined here: https://github.com/choderalab/modelforge/wiki/Neural-network-potentials#module-organization.
