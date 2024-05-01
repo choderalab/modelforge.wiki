@@ -37,9 +37,12 @@ A complete training example is provided in the [training script](https://github.
 
 Energies obtained using quantum mechanics typically contain an atomic energy offset, often called atomic self-energies. 
 These self-energies are the energies that remain if a system loses every interatomic interaction (e.g., by increasing the interatomic distances to infinity (or, more realistically, above the interaction cutoff)).
-It has been observed that removing this offset helps with learning rates.
-We suggest to always train  on energies that have the atomic self-energies removed.
-`Modelforge` provides methods to perform this during the setup of the dataset, and by default self-energies are removed:
+It has been observed that removing this offset helps with learning rates. 
+Removing the offset does not change the width of the dataset energy distribution, i.e. (E_min - E_max) == (E_min_offset - E_max_offset), but moves the distribution closer to zero.
+Besides faster training convergence this is also relevant for numerical reasons: typically, the training is performed in single precision and removing the offset increases the possible training precision.
+
+We suggest always training on energies that have the atomic self-energies removed.
+`Modelforge` provides methods to perform this during the setup of the dataset, and by default, self-energies are removed:
 ```python
 dataset.prepare_data(remove_self_energies=True, normalize=False)
 ``` 
