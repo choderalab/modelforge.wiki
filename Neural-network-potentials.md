@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 
 The goal of ModelForge's NNP initiative is to streamline computational chemistry research by providing out-of-the-box neural network potential (NNP) implementations. By doing so, we enable researchers to bypass the resource-intensive step of training NNPs from scratch, allowing them to focus directly on their specific research questions.
 
@@ -76,7 +76,6 @@ Depending on the use case we can introduce atom-specific or system/molecular-spe
 ### Atom-specific priors
 
 These are modifications done on the atomic energies, which include:
-- 
 
 ## Neural Network Potentials
 
