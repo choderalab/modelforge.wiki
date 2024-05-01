@@ -4,7 +4,7 @@ The goal of ModelForge's NNP initiative is to streamline computational chemistry
 
 ### Key Features
 Pre-trained NNP Models: We provide ready-to-use NNP models that can be quickly integrated into research workflows.
-Neural Network Implementation: We offer implementations of neural networks optimized for both training speed and inference performance.
+Neural Network Implementation: We offer neural network implementations optimized for training speed and inference performance.
 Systematic Improvement: The NNPs are designed for easy retraining, providing a clear path to systematic enhancements.
 Simplicity: The models are selected for their straightforward implementation, facilitating ease of use and modification.
 Initial Selection of NNPs:
@@ -79,5 +79,12 @@ These are modifications done on the atomic energies, which include:
 
 ## Neural Network Potentials
 
+### SAKE
+### SchNet
+### PaiNN
+### ANI2x
 ### PhysNet
+Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
 
+PhysNet is a 3rd generation deep neural network potential designed to predict energies, forces and dipole moments.
+It represents its environment using atom-centered symmetry functions and models atom interaction with message-passing and learnable attention masks. 
