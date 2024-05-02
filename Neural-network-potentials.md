@@ -86,13 +86,20 @@ One of the earliest 2nd generation deep neural networks, `SchNet,` includes many
 The `SchNet` architecture uses a learnable atom embedding for each atom based on its atomic number $Z$.
 Interactions are modeled using a continuous-filter convolution layer that takes the radial basis functions (`f_ij`) as input to learn and atomic energies are predicted.
 
-The architecture is     
+The architecture of the neural network is visualized below.
+The visualization follows the abstraction and separation of the implementation in modelforge.     
 
 <p align="center">
  <img src="https://github.com/choderalab/modelforge/assets/31651017/35bebd86-c0ae-4733-8c12-45a2db81b660" width="700" height="500">
 </p>
 
+Conceptionally, the neural network continuously updates the embedding of the atomic numbers of the system $(x^l_{1}, ..., x^l_{n})$ using the information about the atomic environment provided by the chosen representation (radial symmetry function).
+To obtain an environment-dependent representation $(v^l_{1}, ..., v^l_{n})$ the following steps are performed in the interaction module (input are radial basis functions: $f_ij$):
+1. pass the radial basis functions ($f_{ij}$) through a linear layer to obtain the filter $W^l$
+2. to obtain the new atom wise representation $x_{i}$ in layer $l$ the representation is updated with $x_{i}^{l+1} = (X^{l+1} *W^{l})_{i}$ 
+3. After $l$ calls to the Interaction module, the atomic properties are then pooled and summed in the Output module 
 
+Further details are given in the publication: 
 Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
 
 ### PaiNN
