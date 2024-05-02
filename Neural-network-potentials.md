@@ -81,6 +81,14 @@ These are modifications done on the atomic energies, which include:
 
 ### SAKE
 ### SchNet
+One of the earliest 2nd generation deep neural networks, `SchNet,` includes many ideas that are still relevant.
+The `SchNet` architecture uses a learnable atom embedding for each atom based on its atomic number $Z$.
+Interactions are modeled using a continuous-filter convolution layer that takes the radial basis functions (`f_ij`) as input to learn  and atomic energies are predicted.
+
+The architecture is     
+
+Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
+
 ### PaiNN
 ### ANI2x
 ### PhysNet
