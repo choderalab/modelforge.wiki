@@ -82,27 +82,44 @@ These are modifications done on the atomic energies, which include:
 ### SAKE
 
 ### SchNet
-One of the earliest 2nd generation deep neural networks, `SchNet,` includes many ideas that are still relevant.
-The `SchNet` architecture uses a learnable atom embedding for each atom based on its atomic number $Z$.
-Interactions are modeled using a continuous-filter convolution layer that takes the radial basis functions (`f_ij`) as input to learn and atomic energies are predicted.
+One of the earliest 2nd generation deep neural networks, `SchNet,` includes many ideas that are still relevant. The network is based on pairwise distances and is invariant under the Euclidean group. The `SchNet` architecture uses a learnable atom embedding for each atom based on its atomic number $Z$. Interactions are modeled using a continuous-filter convolution layer that takes the radial basis functions (`f_ij`) as input to learn, and atomic energies are predicted. The network can be classified as a graph neural network using learned embeddings and message passing to model atom interactions based on interatomic distances.
 
-The architecture of the neural network is visualized below.
-The visualization follows the abstraction and separation of the implementation in modelforge.     
+The architecture of the neural network is visualized below. The visualization follows the abstraction and separation of the implementation in modelforge.     
 
 <p align="center">
  <img src="https://github.com/choderalab/modelforge/assets/31651017/35bebd86-c0ae-4733-8c12-45a2db81b660" width="700" height="500">
 </p>
 
 Conceptionally, the neural network continuously updates the embedding of the atomic numbers of the system $(x^l_{1}, ..., x^l_{n})$ using the information about the atomic environment provided by the chosen representation (radial symmetry function).
-To obtain an environment-dependent representation $(v^l_{1}, ..., v^l_{n})$ the following steps are performed in the interaction module (input are radial basis functions: $f_ij$):
+To obtain an environment-dependent representation $(v^l_{1}, ..., v^l_{n})$, the following steps are performed in the interaction module (input are radial basis functions: $f_ij$):
 1. pass the radial basis functions ($f_{ij}$) through a linear layer to obtain the filter $W^l$
 2. to obtain the new atom wise representation $x_{i}$ in layer $l$ the representation is updated with $x_{i}^{l+1} = (X^{l+1} *W^{l})_{i}$ 
 3. After $l$ calls to the Interaction module, the atomic properties are then pooled and summed in the Output module 
 
-Further details are given in the publication: 
-Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
+Further details are given in the publication: Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
 
 ### PaiNN
+
+The network can be classified as an (under the orthogonal group) equivariant graph neural network using learned embeddings and message passing to model atom interactions based on interatomic distances. It uses equivariant interactions in cartesian space to construct its messages.
+
+Generally speaking, a message-passing neural network models particles or atoms as nodes and models the interaction along edges as the repeated exchange of messages followed by an update of the node features (state).
+Typically, a node ($i$) is fully connected within a local neighborhood $N(i) = { j | ||\vec{r_ij}|| < r_{\text{cut}} }$.
+
+To define a message-passing neural network, it is helpful to first look at how a node state $s_i$ is updated using a message $m_i$.
+
+$$ m_{i}^{t+1} = \sum_{k\in N(i)} M_{t}(s_{i}^{t},\vec{v_{j}^{t}},\vec{v_{i}^{t},s_{j}^{t}},\vec{r_{i,j}}) $$
+
+$$ s_{i}^{t+1} = U_{t}(s_{i}^{t}, m_{i}^{t+1}) $$
+
+The message at time $t$ consists of a scalar $\Delta s_i^m$ and equivariant vector contribution $\Delta \vec{v}^m_i$.
+The residual scalar message function has the same for as SchNet, using a feature-wise, continuous filter convolution:
+
+$$ \Delta s_i^m = (\phi_s(s) * W_s)_i = \sum_j \phi_s(s_j) \odot W_s(||\vec{r}_ij||) $$
+
+
+
+For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and Michael Gastegger. 2021. “Equivariant Message Passing for the Prediction of Tensorial Properties and Molecular Spectra.”
+
 ### ANI2x
 ### PhysNet
 Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
