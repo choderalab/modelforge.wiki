@@ -87,7 +87,7 @@ One of the earliest 2nd generation deep neural networks, `SchNet,` includes many
 The architecture of the neural network is visualized below. The visualization follows the abstraction and separation of the implementation in modelforge.     
 
 <p align="center">
- <img src="https://github.com/choderalab/modelforge/assets/31651017/35bebd86-c0ae-4733-8c12-45a2db81b660" width="700" height="500">
+ <img src="https://github.com/choderalab/modelforge/assets/31651017/36b23e4a-2833-4e69-96ba-e317c18034e0" width="700" height="500">
 </p>
 
 Conceptionally, the neural network continuously updates the embedding of the atomic numbers of the system $(x^l_{1}, ..., x^l_{n})$ using the information about the atomic environment provided by the chosen representation (radial symmetry function).
