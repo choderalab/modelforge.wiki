@@ -26,12 +26,11 @@ All values that are outputs of public or private methods/classes will either hav
 
 ### Input preparation
 
-Many neural networks represent a batch of input data as $N\*M\*3$ tensors --- $N$ systems (typically molecules) with $M$ atoms and the 3 cartesian coordinates for each atom. A similar structure represents the atomic species; in that case, an $N\*M\*1$ tensor is used ($N$ systems, $M$ atoms, and 1 dimension for the atomic number.
-A given batch size (e.g., 64) and the maximum number of atoms in any dataset system (e.g., 250) results in a $64\*250\*3$ tensor for **all** batches.
-Since the number of atoms $N$ is typically not constant across the different systems (molecules), the $N\*M\*3$ tensor is padded with default values.
+Many neural networks represent a batch of input data as (N,M,3) tensors --- $N$ systems (typically molecules) with $M$ atoms and the 3 cartesian coordinates for each atom. A similar structure represents the atomic species; in that case, an (N,M,1) tensor is used ($N$ systems, $M$ atoms, and 1 dimension for the atomic number.
+A given batch size (e.g., 64) and the maximum number of atoms in any dataset system (e.g., 250) results in a (64,250,3) tensor for **all** batches.
+Since the number of atoms $N$ is typically not constant across the different systems (molecules), the (N,M,3) tensor is padded with default values.
 In this package, we have decided against such an approach because allocating tensors with default values is inefficient, and correct masking of the padded values can become nontrivial.
-The coordinate/species tensor in `modelforge` for a single batch with $M$ molecules has shape (N\*M, 3) and, respectively, ($N\*M$, 1).   
-    
+The coordinate/species tensor in `modelforge` for a single batch with $M$ molecules has shape (N\*M, 3) and, respectively, (N\*M, 1).   
 
 ### Module organization
 
