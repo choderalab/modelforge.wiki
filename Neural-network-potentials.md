@@ -24,6 +24,11 @@ All public-facing classes and methods expect units attached to all passed values
 Method calls often allow PyTorch tensors without units as input. These tensors are expected to be already converted to the unit system.
 All values that are outputs of public or private methods/classes will either have attached units or be in the unit system.
 
+### Input preparation
+
+Many neural networks represent a batch of input data as $N\*M\*3$ tensors --- $N$ systems with $M$ atoms and the 3 cartesian coordinates for each atom. A similar structure is used to represent the atomic species; in that case, an $N\*M\*1$ tensor is used ($N$ systems, $M$ atoms, and 1 dimension for the atomic number.
+For a given batch size (e.g., 64) and the maximum number of atoms in any system of the dataset (e.g., 250) this results in a $64\*250\*3$ tensor for **all** batches.
+   
 
 ### Module organization
 
