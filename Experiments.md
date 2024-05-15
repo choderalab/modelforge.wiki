@@ -6,7 +6,7 @@ Training for each neural network is performed on a fixed testset with each imple
 
 | NNP       | average number of epochs | time per epoch [min] | test set performance [kJ/mol] |
 |-----------|--------------------------|----------------------|--------------------------------|
-| ANI2x     |             282          |                      |  6.6 $\pm $6.6                          |
+| ANI2x     |             282          |                      |  6.6 +-1.                      |
 | SchNet    |                          |                      |                                |
 | PaiNN     |                          |                      |                                |
 | PhysNet   |                          |                      |                                |
