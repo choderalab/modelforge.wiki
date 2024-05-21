@@ -4,12 +4,12 @@ Training for each neural network is performed on a fixed testset with each imple
 
 ### QM9
 
-| NNP       | average number of epochs | time @ epoch [min:sec]| test set performance [kJ/mol] |
+| NNP       | average number of epochs | time @ epoch [min:sec]| test set performance [kcal/mol] |
 |-----------|--------------------------|----------------------|--------------------------------|
-| ANI2x     |             282          |      0:10            |  6.6 +-1.                      |
-| SchNet    |                          |      0:50            |                                |
-| PaiNN     |                          |                      |                                |
-| PhysNet   |                          |                      |                                |
+| ANI2x     |             282          |      0:10            |  1.6 +- 0.2                    |
+| SchNet    |                          |      0:50            |  1.6 +- 0.3                    |
+| PaiNN     |                          |      1:10            |  2.5 +- 1.2                    |
+| PhysNet   |                          |      1:00            |  1.6 +- 0.1                    |
 | SAKE      |                          |                      |                                |
 | TensorNet |                          |                      |                                |
-| AimNet2   |                          |                      |                                |
+| MACE      |                          |                      |                                |
