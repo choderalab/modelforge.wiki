@@ -97,7 +97,7 @@ The architecture of the neural network is visualized below. The visualization fo
  <img src="https://github.com/choderalab/modelforge/assets/31651017/36b23e4a-2833-4e69-96ba-e317c18034e0" width="700" height="500">
 </p>
 
-Conceptionally, the neural network continuously updates the embedding of the atomic numbers of the system $(x^l_{1}, ..., x^l_{n})$ using the information about the atomic environment provided by the chosen representation (radial symmetry function).
+Conceptually, the neural network continuously updates the embedding of the atomic numbers of the system $(x^l_{1}, ..., x^l_{n})$ using the information about the atomic environment provided by the chosen representation (radial symmetry function).
 To obtain an environment-dependent representation $(v^l_{1}, ..., v^l_{n})$, the following steps are performed in the interaction module (input are radial basis functions: $f_ij$):
 1. pass the radial basis functions ($f_{ij}$) through a linear layer to obtain the filter $W^l$
 2. to obtain the new atom wise representation $x_{i}$ in layer $l$ the representation is updated with $x_{i}^{l+1} = (X^{l+1} *W^{l})_{i}$ 
