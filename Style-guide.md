@@ -5,5 +5,5 @@ We try to use explicit and informative variable names that reflect intended use 
 - if a tensor is used to index we are using flat tensors. E.g., the pairlist has shape `(2, nr_of_atom_pairs)`.
 
 We are using the following standards for variable names:
-- [per_atom|per_system]_[property] internally
+- [per_atom|per_system]_[property] internally, i.e. `per_atom_energy` describes the atomic energies. Following the convention outlined above about the shape of the representation we can infer that the shape is `(nr_of_atoms, 1)`
 - the following variable names are used to define the shape of tensors: `nr_of_atoms`, `nr_of_atom_pairs`, `nr_of_atom_features`
