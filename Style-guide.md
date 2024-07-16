@@ -6,6 +6,4 @@ We try to use explicit and informative variable names that reflect intended use 
 
 We are using the following standards for variable names:
 - [per_atom|per_system]_[property] internally
-
-
-
+- the following variable names are used to define the shape of tensors: `nr_of_atoms`, `nr_of_atom_pairs`, `nr_of_atom_features`
