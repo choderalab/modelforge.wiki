@@ -8,18 +8,15 @@ Some neural network potentials can already output partial charges (e.g., PhysNet
 - if possible, we implement an output head for each scalar value that should be predicted (a final linear layer unique to each prediction task). This makes the predictions independent and modular and allows for easy extension.   
 - if that is not possible (either because the model does not have output heads (e.g. PhysNet), or because the general architecture does not support it) we can also change the dimension of the output of the last layer and return a vector instead of a scalar per atom.
 
-PhysNet
-^^^^^^^^^^
+### PhysNet
 
 PhysNet is a message-passing network; in each round of message passing, it predicts the residuals to per-atom properties. To expand the number of per-atom properties predicted, the output layer (which defines the output of the residual vector) can be set to an arbitrary number. 
 
-SchNet
-^^^^^^^^^^
+### SchNet
 
 SchNet refines an embedding vector using distance based feature vectors. The refined feature vector is then passed through an output layer that predicts a single, per-atom property. For each additional per-atom property we have added a different output layer.
 
-ANI2x
-^^^^^^^^^^
+### ANI2x
 
 ANI2x generates a feature vector and passes it through an atomic multi-layer perception (i.e., one MLP per element). The final layer of the MLP reduces the input to a single value. TO allow arbitrary number of per-atom scalar output we added different atomic output layers.
 
