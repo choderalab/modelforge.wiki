@@ -1,24 +1,20 @@
-## Long range interactions in Neural Network Potentials
+# Long-Range Interactions in Neural Network Potentials
 
-### Introduction
+## Introduction
 
-The most straightforward approach to including long-range interactions in neural network potentials is to use an analytical expression for the electrostatic and long-range dispersion contribution and predict their input parameters. For long-range electrostatics this means that we want to predict partial charges in addition to atomic energies, and use an implementation of the Coulomb potential (or its derivatives that are better suited for cutoffs). This assumes that the total energy of a system can be decomposed into a short-range total energy (which is predicted by the neural network potential within its cutoff), a long-range interaction, and long-range dispersions, which are not directly predicted by the network. 
+Incorporating long-range interactions in neural network potentials (NNPs) typically involves combining analytical expressions for electrostatic and long-range dispersion contributions with the neural network's predictions. For long-range electrostatics, this means predicting partial charges in addition to atomic energies and employing an appropriate implementation of the Coulomb potential (or modified versions that accommodate cutoff distances). The underlying assumption is that the total energy of a system can be decomposed into short-range contributions (predicted by the NNP within its cutoff), long-range electrostatic interactions, and long-range dispersion forces, with the latter two not being directly predicted by the network.
 
-Some neural network potentials can already output partial charges (e.g., PhysNet and AimNet2), while others can be easily modified. To make all networks output additional per-atom properties, we follow the following approach: 
-- if possible, we implement an output head for each scalar value that should be predicted (a final linear layer unique to each prediction task). This makes the predictions independent and modular and allows for easy extension.   
-- if that is not possible (either because the model does not have output heads (e.g. PhysNet), or because the general architecture does not support it) we can also change the dimension of the output of the last layer and return a vector instead of a scalar per atom.
+Certain neural network potentials, such as PhysNet and AimNet2, already include the capability to predict partial charges, while others can be modified to do so. To enable the prediction of additional per-atom properties across various network architectures, the following approaches can be employed:
 
-### PhysNet
+#### Output Heads for Scalar Values
+Where possible, a separate output head (a final linear layer) is implemented for each scalar value that needs to be predicted. This approach ensures that the predictions are independent, modular, and easily extendable.
+#### Vector Outputs
+In cases where output heads are not feasible (e.g., PhysNet, which lacks output heads, or architectures that do not support this structure), the output layer can be modified to return a vector per atom instead of a scalar, thereby increasing the dimensionality of the output to accommodate multiple per-atom properties.
 
-PhysNet is a message-passing network; in each round of message passing, it predicts the residuals to per-atom properties. To expand the number of per-atom properties predicted, the output layer (which defines the output of the residual vector) can be set to an arbitrary number. 
+### Charge conservation
 
-### SchNet
+Partial charges predicted by neural networks are not inherently constrained to sum to the total integer charge `Q` of the system. To enforce charge conservation, a postprocessing operation is applied to the predicted charges. Several methods have been developed to achieve this; we have implemented the approach described in Ref (https://pubs.acs.org/doi/10.1021/acs.jctc.9b00181)]:
 
-SchNet refines an embedding vector using distance based feature vectors. The refined feature vector is then passed through an output layer that predicts a single, per-atom property. For each additional per-atom property we have added a different output layer.
+$$ \tilde{q} = q_i - \frac{1}{N}\sum_j^N \left( q_j - Q \right) $$
 
-### ANI2x
-
-ANI2x generates a feature vector and passes it through an atomic multi-layer perception (i.e., one MLP per element). The final layer of the MLP reduces the input to a single value. TO allow arbitrary number of per-atom scalar output we added different atomic output layers.
-
-
-
+This method involves summing the predicted partial charges $q_j$, calculating the deviation from the system's total charge Q, and distributing the residual equally across all partial charges. Here, N is the number of atoms in the system. This ensures that the total predicted charge aligns with the expected physical property of the system
