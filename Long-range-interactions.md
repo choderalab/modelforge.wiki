@@ -3,6 +3,9 @@
 ## Introduction
 
 Incorporating long-range interactions in neural network potentials (NNPs) typically involves combining analytical expressions for electrostatic and long-range dispersion contributions with the neural network's predictions. For long-range electrostatics, this means predicting partial charges in addition to atomic energies and employing an appropriate implementation of the Coulomb potential (or modified versions that accommodate cutoff distances). The underlying assumption is that the total energy of a system can be decomposed into short-range contributions (predicted by the NNP within its cutoff), long-range electrostatic interactions, and long-range dispersion forces, with the latter two not being directly predicted by the network.
+The resulting energy expression is then:
+
+$$ E = \sum_{i=1}^{N} E_i + k_c \sum_{i=1}^{N} \sum_{j>i}^{N} q_iq_j + E_{disp}   $$
 
 Certain neural network potentials, such as PhysNet and AimNet2, already include the capability to predict partial charges, while others can be modified to do so. To enable the prediction of additional per-atom properties across various network architectures, the following approaches can be employed:
 
@@ -29,6 +32,11 @@ $$
 
 Using this equation (and others based on the coulomb potential for cutoffs), scale quadratically with the number of atoms in the system.
 Here, we implement the following version to calculate the electronic potential using predicted partial charges:
-1. Coulomb\s law at long-range and a damped term at small distances [`Ref`](https://pubs.acs.org/doi/10.1021/acs.jctc.9b00181)
+1. Coulomb's law at long-range and a damped term at small distances [`Ref`](https://pubs.acs.org/doi/10.1021/acs.jctc.9b00181)
 
+
+
+## How to train partial charges
+
+Partial charges can be add
 
