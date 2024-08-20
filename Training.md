@@ -25,7 +25,7 @@ $$ L = \frac{1}{N} (\hat{E} - E)^{2} $$
 with $N$ as the number of atoms, and $\hat{E}$ as the predicted energy for a given system.
 if we want to include the forces, we extend this to the following expression
 
-$$ L = \frac{1}{N} (\hat{E_{i}} - \hat{E_{i}})^{2} \frac{1}{3N} \sum\limits_{i=1}^N
+$$ L = \frac{1}{N} (\hat{E_{i}} - \hat{E_{i}})^{2} + \frac{1}{3N} \sum\limits_{i=1}^N
 \sum\limits_{\alpha=1}^{3} || -\frac{\partial \hat{U}}{\partial r_{i, \alpha}} - F_{i, \alpha}||^2  $$
 
 with $\alpha$ as the number of cartesian coordinates (3) and, therefore, $F_{i, \alpha}$ as the force component of atom $i$ at dimension $\alpha$. 
