@@ -22,7 +22,7 @@ If only energies are considered for the loss, the loss function is as follows
 
 $$ L = \frac{1}{N} (\hat{E} - E)^{2} $$
 
-with $N_{i}$ as the number of atoms, and $\hat{E_{i}}$ as the predicted energy for a given system.
+with $N$ as the number of atoms, and $\hat{E}$ as the predicted energy for a given system.
 if we want to include the forces, we extend this to the following expression
 
 $$ L = \frac{1}{N} (\hat{E_{i}} - \hat{E_{i}})^{2} \frac{1}{3N} \sum\limits_{i=1}^N
