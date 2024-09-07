@@ -1,6 +1,6 @@
-This page contains notes on protonation state sampling theory and algorithms for atomic potentials lacking explicit bonded terms
+# Strategies for constant-pH simulation for atomistic potentials without explicit bonded terms
 
-# Theory
+## Theory
 
 Consider a system at equilibrium in a semigrand ensemble relevant for constant-pH simulation.
 
@@ -10,9 +10,23 @@ Denote the **instantaneous configuration** of the system by $x$, where the relev
 
 We can write the **reduced potential** $u(x; \theta)$ for this ensemble as
 
-$$ u(x; \theta) = \beta U(x) + p V(x) + \mu_H N_H(x) $$
+$$ u(x; \theta) \equiv \beta U(x) + p V(x) + \mu_H N_H(x) $$
 
-# Algorithms
+The **probability density** of interest is given by
 
-# Useful experiments
+$$ \pi(x; \theta) = Z(\theta)^{-1} \, q(x; \theta) $$
+
+where the **unnormalized probability density** $q(x; \theta)$ is given by the Boltzmann law
+
+$$ q(x; \theta) \equiv e^{-u(x; \theta)} $$
+
+and the **partition function** $Z(\theta)$ is given by
+
+$$ Z(\theta) \equiv \sum_{N_H=1}^{\infty} \int dx \, q(x_{N_H}; \theta) $$
+
+where we have written the explicit subscript $x_{N_H}$ to specify that there are exactly $N_H$ protons in the system.
+
+## Algorithms
+
+## Useful experiments
 
