@@ -39,7 +39,7 @@ Consider the tautomerization of imidazole
 
 (**TODO:** Replace this with a better figure)
 
-### Instantaneous Monte Carlo with atom-centered Gaussians
+### Instantaneous Monte Carlo with heavy atom centered Gaussians
 
 The simplest approach we will consider is an instantaneous Metropolis Monte Carlo proposal where we propose to "hop" the proton from one titratable heavy atom site to another.
 
@@ -48,8 +48,42 @@ The simplest approach we will consider is an instantaneous Metropolis Monte Carl
 
 $$ P_{accept} = \min \\{ 1, \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})} \frac{\pi(x_{new})}{\pi(x_{old})} \\} $$
 
-We expect the average acceptance rate $< P_{accept} >$ to be low in vacuum due to both the low proposal ratio $r \equiv \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})}$ and the low probability ratio $s = \frac{\pi(x_{new})}{\pi(x_{old})}$ for this algorithm.
-In explicit solvent, the probability ratio $s$ may be especially low because protonation state 
+### Instantaneous Monte Carlo with improved proposal densities
+
+We expect the average acceptance rate of the instantaneous heavy atom centered Monte Carlo proposal $< P_{accept} >$ to be low in both vacuum and solvent.
+In particular, the proposal ratio $r \equiv \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})}$ will generally be low because the probability of generating the old proton placement $p(x_{old} | x_{new})$ will be low for this poor choice of proposal probability.
+
+Instead, we can significantly improve the choice of proposal probability by learning the parameters of the Gaussian distribution in terms of the heavy atom and its connected neighbors.
+Suppose we have an arrangement $X-NH-Y$ within a molecule and we have learned deterministic functions for the displacement $\Delta \mu(x)$ and standard deviation $\sigma(x)$ of the position of $H$ given $X-N-Y$ from equilibrium simulations through some manner of equivariant neural network.
+We can use these in a Gaussian proposal density to sample the new proton position 
+
+$$ x_H \sim \mathcal{N}(x_N ; \Delta \mu(x), \sigma(x)) $$
+
+where $x_H$ is the coordinates of the proton H being placed and $x_N$ is the coordinates of the heavy atom $N$ it is being placed near.
+
+We expect this should significantly increase the acceptance rate $< P_{accept} >$ by improving the proposal probability ratio $r$ in vacuum.
+
+### Parallel instantaneous Monte Carlo proposals
+
+Even with improved proton proposal distributions, in solvent, instantaneous placement of protons without allowing relaxation of the surrounding solvent will likely lead to low acceptance rates $< P_{accept} >$ due to the probability density ratio $s = \frac{\pi(x_{new})}{\pi(x_{old})}$ appearing in the Metropolis-Hastings acceptance probability.
+
+A very simple way to improve this is to perform parallel proposals: If we propose $M$ moves in parallel, $x_{new}^{(1)}, \ldots, x_{new}^{(M)}$, we can modify the acceptance criteria to select either the old position $x_{old}$ or one of the new proposed positions via **parallel Monte Carlo**.
+Here, we select among the list of potential configurations $y \in \\{ x_{old}, x_{new}^{(1)}, \ldots, x_{new}^{(M)} \\}$ using the *symmetric rule*:
+
+$$  P_accept(y) \propto p(y | x_{old}) \pi(y) $$
+
+**TODO: Check that we have correctly included the proposal probabilities $p(y | x_{old})$.**
+
+In the limit of $< P_{accept} > << 1/M$, this approach will give near-linear improvements in acceptance probability in $M$.
+This comes at the cost of $M$ energy evaluations, but it is possible that a very wide GPU can enable $M$ energies to be computed in parallel at a cost of $L < M$.
+
+This idea is succinctly described in [Waste recycling Monte Carlo](https://www.pnas.org/doi/abs/10.1073/pnas.0407950101).
+
+### Nonequilibrium candidate Monte Carlo (NCMC) proposals
+
+It is possible to achieve *superlinear* improvements in acceptance probability $< P_{accept} >$ through the use of [Nonequilibrium Candidate Monte Carlo (NCMC)](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108).
+
+**TODO**
 
 ## Useful experiments
 
