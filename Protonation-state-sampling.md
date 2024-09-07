@@ -83,6 +83,20 @@ This idea is succinctly described in [Waste recycling Monte Carlo](https://www.p
 
 It is possible to achieve *superlinear* improvements in acceptance probability $< P_{accept} >$ through the use of [Nonequilibrium Candidate Monte Carlo (NCMC)](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108).
 
+There are numerous ways to use NCMC for this scenario.
+First, we consider building on the previous algorithms that draw a new proton position using one of the hydrogen position proposal probabilities $p(x_H | x)$ above in a scheme that temporarily augments the system with a new proton in addition to the old proton, switching the old proton interactions off as the new proton is switched on.
+
+First, partition the atoms into the proton under consideration for transport---$x_{H, old}$---and all other protons---$x_{core}.
+We draw the position of a new additional proton $x_{H, new}$:
+
+$$ x_{H, new}^{(0)} \sim p(x_{H} | x_{old}) $$
+
+We then integrate $t = 1, \ldots, T$ steps of molecular dynamics using the alchemical potential energy function $U(x ; \lambda)$ using the schedule $\lambda = t / T$, and $U(x; \lambda)$ is given by an interpolative alchemical energy function such as
+
+$$ U(x ; \lambda) = (1-\lambda) U(x_{H, old}, x_{core}) + \lambda U(x_{H, new}, x_{core}) $$
+
+where $x_{core}$ denotes all atoms except the proton being hopped, and integrate the dimensionless work $w$, taking care to properly compute the work appropriate for the integrator being used (see [NCMC](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108)).
+
 **TODO**
 
 ## Useful experiments
