@@ -28,5 +28,23 @@ where we have written the explicit subscript $x_{N_H}$ to specify that there are
 
 ## Algorithms
 
+For simplicity, we first consider algorithms for dealign with tautomerization.
+These algorithms can be easily adapted to handle protonation states in a straightforward manner.
+
+Consider the tautomerization of imidazole
+
+![image](https://github.com/user-attachments/assets/0abbf5b9-ed4a-4fb8-aae7-bb02dd06f2e7)
+
+(**TODO:** Replace this with a better figure)
+
+### Instantaneous Monte Carlo with atom-centered Gaussians
+
+The simplest approach we will consider is an instantaneous Metropolis Monte Carlo proposal where we propose to "hop" the proton from one titratable heavy atom site to another.
+
+* Step 1: Propose $x_{new} \sim p(x_{new} | x_{old})$ where the proton at position 1 is moved to a position that is a Gaussian random variable about the N at position 3.
+* Step 2: Accept or reject the move with the Metropolis-Hastings criteria
+
+$$ P_{accept} = \min \\{ 1, \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})} \frac{\pi(x_{new})}{\pi(x_{old})} \\} $$
+
 ## Useful experiments
 
