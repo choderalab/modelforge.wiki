@@ -2,17 +2,24 @@
 
 ## Theory
 
+### Preliminaries
+
 Consider a system at equilibrium in a semigrand ensemble relevant for constant-pH simulation.
 
 The **thermodynamic parameters** $\theta \equiv \\{ \beta, p, \mu_H \\}$ denote the external inverse thermal energy $\beta = (k_B T)^{-1}$, external pressure $p$, and external proton chemical potential $\mu_H$.
+We presume we have fixed the number of all other elements in the system, and exchange with the environment only occurs for protons.
 
 Denote the **instantaneous configuration** of the system by $x$, where the relevant scalar properties conjugate to the thermodynamic parameters are the potential energy $U(x)$, the instantaneous volume $V(x)$, and the instantaneous number of protons $N_H(x)$.
 
-We can write the **reduced potential** $u(x; \theta)$ for this ensemble as
+We can write the **reduced potential** $u(x; \beta, p, \mu)$ for this ensemble as
 
-$$ u(x; \theta) \equiv \beta U(x) + p V(x) + \mu_H N_H(x) $$
+$$ u(x; \beta, p, \mu) \equiv \beta U(x) + p V(x) + \mu_H N_H(x) $$
 
 (**NOTE:** The inverse thermal energy $\beta$ has been absorbed into $p$ and $\mu_H$ in this equation, which differs from how we traditionally write the reduced potential.)
+
+If we instead fix the number of protons at $N_H$, we can instead write the reduced potential relevant for the isothermal-isobaric ensemble.
+
+$$ u(x; \beta, p, N_H) \equiv \beta U(x) + p V(x) $$
 
 The **probability density** of interest is given by
 
@@ -22,11 +29,37 @@ where the **unnormalized probability density** $q(x; \theta)$ is given by the Bo
 
 $$ q(x; \theta) \equiv e^{-u(x; \theta)} $$
 
-and the **partition function** $Z(\theta)$ is given by
+and the semi-grand canonical **partition function** $Z(\theta)$ is given by a sum over the number of protons:
 
-$$ Z(\theta) \equiv \sum_{N_H=1}^{\infty} \int dx q(x_{N_H}; \theta) $$
+$$ Z(\theta) \equiv Q(\beta, p, \mu_H) = \sum_{N_H=1}^{\infty} Q(\beta, p, N_H) e^{-\mu N_H} = \sum_{N_H=1}^{\infty} e^{g_{N_H}-\mu N_H} $$
 
-where we have written the explicit subscript $x_{N_H}$ to specify that there are exactly $N_H$ protons in the system.
+and the isothermal-isobaric partition function $Q(\beta, p, N_H)$ is
+
+$$ Q(\beta, p, N_H) \equiv \int dx e^{-u(x; \beta, p, N_H)} $$
+
+We have used the shorthand
+
+$$ g_{N_H} \equiv - \ln Q(\beta, p, N_H) $$ 
+
+in the equation above.
+
+### Relationships for the chemical potential
+
+Consider a water box in equilibrium with a chemical reservoir of protons at a given pH.
+
+Presuming we implicitly specify a fixed number $N_O$ (which we will suppress writing for convenience), the probability of a given number of protons, $N_H$, is given by
+
+$$ p(N_H | \beta, p, \mu) = \frac{\exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
+
+If we knew the relative free energies $g_{N_H}$ for $N_H = 0, 1, \ldots$, we could determine $\mu_H$ from a quantity such as $< N_H >$ by solving the nonlinear relationship
+
+$$ < N_H >_{\mu_H} = \sum_{N_H=0}^\infty N_H p(N_H | \beta, p, \mu) = \frac{N_H \exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
+
+The definition of pH is in terms of the activity $a_H$ of protons:
+
+$$ pH \equiv - \log_{10} a_H $$
+
+where the activity $a_H$ is given by
 
 ## Algorithms
 
