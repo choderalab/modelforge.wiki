@@ -149,7 +149,7 @@ $$ U_t(x) = (1-\frac{t}{T}) U(x_{H, old}, x_{core}) + \frac{t}{T} U(x_{H, new}, 
 where $x_{core}$ denotes all atoms except the proton being hopped, and integrate the dimensionless work $w$, taking care to properly compute the work appropriate for the integrator being used (see [NCMC](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108)). 
 For example, if velocity Verlet integration is used, the dimensionless work $w$ is equivalent to the protocol work
 
-$$ w = \sum_{t=1}^T [ u_{t}(x_t) - u_{t-1}(x_t) ]
+$$ w = \sum_{t=1}^T [ u_{t}(x_t) - u_{t-1}(x_t) ] $$
 
 The acceptance probability for $x_T$ is then given by replacing the reduced potential difference $\Delta u$ in the Metropolis-Hastings criteria with the work $w$:
 
@@ -159,6 +159,11 @@ If rejected, however, the entire trajectory $x_{1}, \ldots, x_{T}$ must be disca
 
 The velocity will also need to be reversed on acceptance or rejection to ensure the correct distribution is maintained---see [NCMC](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108) for more details. 
 If an MCMC scheme is used where protonation state moves and MD moves that begin with a new velocity draw from the Maxwell-Boltzmann distribution, this can be ignored since the velocity will be refreshed immediately afterwards anyway.
+
+Note that, we can explore various alchemical potentials $U_t(x)$ that may not require the computation of the potential energy twice.
+For example, by introducing a per-particle alchemical parameter, we may be able to avoid this additional expense.
+However, the integration of per-particle alchemical parameters is likely to be highly architecture-dependent, and may only be feasible for certain architecture classes for neural network potentials.
+This is an entire field of research, so we leave this to later.
 
 #### Nonequilibrium candidate Monte Carlo (NCMC) proposals : displacement
 
