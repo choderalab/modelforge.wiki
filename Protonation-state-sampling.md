@@ -163,5 +163,5 @@ We can then perform the same exercise using learned optimal equivariant function
 ### Nonequilibrium candidate Monte Carlo (NCMC)
 
 We can then implement various NCMC protocols to explore the distribution of the work $w$ as a function of the nonequilibrium switching time $T$.
-In particular, the variance $var(w)$ should diminish very rapidly with increasing $T$, then reaching a crossover point at some relevant timescale $T^*$ where doubling $T^*$ halves $var(w)$.
-This timescale $T^*$ should be near the peak of efficiency in terms of the acceptance probability per energy evaluation, $< P_{accept} > / T$.
+In particular, the variance $var(w)$ should diminish very rapidly with increasing $T$, then reaching a crossover point at some relevant timescale $T^\*$ where doubling $T^\*$ halves $var(w)$.
+This timescale $T^\*$ should be near the peak of efficiency in terms of the acceptance probability per energy evaluation, $< P_{accept} > / T$.
