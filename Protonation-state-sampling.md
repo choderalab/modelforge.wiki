@@ -48,6 +48,10 @@ The simplest approach we will consider is an instantaneous Metropolis Monte Carl
 
 $$ P_{accept} = \min \\{ 1, \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})} \frac{\pi(x_{new})}{\pi(x_{old})} \\} $$
 
+where we can use the difference in reduced potentials $\Delta u \equiv u(x_{new}) - u_(x_{old})$ to write
+
+$$ P_{accept} = \min \\{ 1, \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})} e^{-\Delta u} \\} $$
+
 ### Instantaneous Monte Carlo with improved proposal densities
 
 We expect the average acceptance rate of the instantaneous heavy atom centered Monte Carlo proposal $< P_{accept} >$ to be low in both vacuum and solvent.
@@ -70,16 +74,16 @@ Even with improved proton proposal distributions, in solvent, instantaneous plac
 A very simple way to improve this is to perform parallel proposals: If we propose $M$ moves in parallel, $x_{new}^{(1)}, \ldots, x_{new}^{(M)}$, we can modify the acceptance criteria to select either the old position $x_{old}$ or one of the new proposed positions via **parallel Monte Carlo**.
 Here, we select among the list of potential configurations $y \in \\{ x_{old}, x_{new}^{(1)}, \ldots, x_{new}^{(M)} \\}$ using the *symmetric rule*:
 
-$$  P_accept(y) \propto p(y | x_{old}) \pi(y) $$
+$$  P_{accept}(y) \propto p(y | x_{old}) \pi(y) $$
 
-**TODO: Check that we have correctly included the proposal probabilities $p(y | x_{old})$.**
+**(TODO: Check that we have correctly included the proposal probabilities $p(y | x_{old})$.)**
 
 In the limit of $< P_{accept} > << 1/M$, this approach will give near-linear improvements in acceptance probability in $M$.
 This comes at the cost of $M$ energy evaluations, but it is possible that a very wide GPU can enable $M$ energies to be computed in parallel at a cost of $L < M$.
 
 This idea is succinctly described in [Waste recycling Monte Carlo](https://www.pnas.org/doi/abs/10.1073/pnas.0407950101).
 
-### Nonequilibrium candidate Monte Carlo (NCMC) proposals
+### Nonequilibrium candidate Monte Carlo (NCMC) proposals : transient augmentation
 
 It is possible to achieve *superlinear* improvements in acceptance probability $< P_{accept} >$ through the use of [Nonequilibrium Candidate Monte Carlo (NCMC)](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108).
 
@@ -91,13 +95,56 @@ We draw the position of a new additional proton $x_{H, new}$:
 
 $$ x_{H, new}^{(0)} \sim p(x_{H} | x_{old}) $$
 
-We then integrate $t = 1, \ldots, T$ steps of molecular dynamics using the alchemical potential energy function $U(x ; \lambda)$ using the schedule $\lambda = t / T$, and $U(x; \lambda)$ is given by an interpolative alchemical energy function such as
+We then integrate $t = 1, \ldots, T$ steps of molecular dynamics using the alchemical potential energy function $U_t(x)$ given by an interpolative alchemical energy function such as
 
-$$ U(x ; \lambda) = (1-\lambda) U(x_{H, old}, x_{core}) + \lambda U(x_{H, new}, x_{core}) $$
+$$ U_t(x) = (1-\frac{t}{T}) U(x_{H, old}, x_{core}) + \frac{t}{T} U(x_{H, new}, x_{core}) $$
 
-where $x_{core}$ denotes all atoms except the proton being hopped, and integrate the dimensionless work $w$, taking care to properly compute the work appropriate for the integrator being used (see [NCMC](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108)).
+where $x_{core}$ denotes all atoms except the proton being hopped, and integrate the dimensionless work $w$, taking care to properly compute the work appropriate for the integrator being used (see [NCMC](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108)). 
+For example, if velocity Verlet integration is used, the dimensionless work $w$ is equivalent to the protocol work
 
-**TODO**
+$$ w = \sum_{t=1}^T [ u_{t}(x_t) - u_{t-1}(x_t) ]
+
+The acceptance probability for $x_T$ is then given by replacing the reduced potential difference $\Delta u$ in the Metropolis-Hastings criteria with the work $w$:
+
+$$ P_{accept} = \min \\{ 1, \frac{p(x_{H, old, T} | x_T)}{p(x_{H, new, 0} | x_0)} e^{-\Delta w} \\} $$
+
+If rejected, however, the entire trajectory $x_{1}, \ldots, x_{T}$ must be discarded.
+
+The velocity will also need to be reversed on acceptance or rejection to ensure the correct distribution is maintained---see [NCMC](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108) for more details. 
+If an MCMC scheme is used where protonation state moves and MD moves that begin with a new velocity draw from the Maxwell-Boltzmann distribution, this can be ignored since the velocity will be refreshed immediately afterwards anyway.
+
+### Nonequilibrium candidate Monte Carlo (NCMC) proposals : displacement
+
+As an alternative to transiently augmenting the number of particles, we can instead propose a displacement $\Delta x$ that intends to transport the proton from one likely proton location to another, using an alchemical protocol similar to the [Alchemical Transfer Method (ATM)](https://pubs.acs.org/doi/abs/10.1021/acs.jctc.1c00266):
+
+$$ \Delta x \sim p(\Delta x | x_0) $$
+
+where the alchemical energy function becomes
+
+$$ U_t(x) = (1-\frac{t}{T}) U(x) + \frac{t}{T} U(x + \Delta x) $$
+
+The acceptance probability replaces the proposal ratio $r$ with one involving $\Delta x$:
+
+$$ P_{accept} = \min \\{ 1, \frac{p(-\Delta x | x_T)}{p(\Delta x | x_0)} e^{-\Delta w} \\} $$
+
+### Nonequilibrium candidate Monte Carlo (NCMC) proposals : proton wires
+
+Excess protons are surprisingly mobile in bulk water. 
+[Water wires form spontaneously](https://pubs.acs.org/doi/10.1021/jp5095118) and enable the rapid nonlocal translocation of excess protons.
+In confined geometries, proton transport over large distances can occur on the [sub-picosecond timescale](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1233454/).
+
+As a result, we may not *need* to be overly concerned about where a proton is initially placed if we use NCMC to transport or insert/delete a proton---spontaneous water wires may effectively shuttle protons to/from relevant locations on their own.
+Whether this timescale is practical, of course, is a question for the Experiments section below.
+
+Suppose we select a position for placing the proton that is uniform within the simulation box:
+
+$$ p(x_H | x) = 1/V(x) $$
+
+If we again integrate an NCMC switching protocol over $T$ steps as the old proton is switched off and the new proton switched on, the acceptance probability simply becomes
+
+$$ P_{accept} = \min \\{ 1, \frac{1/V(x_T)}{1/V(x_0)} e^{-\Delta w} \\} $$
+
+The acceptance probability will increase superlinearly in $T$ until some timescale commensurate with proton transport within the system, when it will begin to increase sub-linearly with $T$.
 
 ## Useful experiments
 
