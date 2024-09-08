@@ -142,9 +142,26 @@ $$ p(x_H | x) = 1/V(x) $$
 
 If we again integrate an NCMC switching protocol over $T$ steps as the old proton is switched off and the new proton switched on, the acceptance probability simply becomes
 
-$$ P_{accept} = \min \\{ 1, \frac{1/V(x_T)}{1/V(x_0)} e^{-\Delta w} \\} $$
+$$ P_{accept} = \min \\{ 1, \frac{1/V(x_T)}{1/V(x_0)} e^{-\Delta w} \\} = \min \\{ 1, \frac{V(x_0)}{V(x_T)} e^{-\Delta w} \\} $$
 
 The acceptance probability will increase superlinearly in $T$ until some timescale commensurate with proton transport within the system, when it will begin to increase sub-linearly with $T$.
 
 ## Useful experiments
 
+### Computing the acceptance rate for instantaneous Monte Carlo in vacuum and solvent
+
+To set a baseline, it is sensible to attempt to compute $\log < P_{accept} >$ for instantaneous Monte Carlo with Gaussian proposal probabilities in vacuum and solvent to within an order of magnitude or so.
+This will provide us with a clear picture of whether instantaneous Monte Carlo could be a viable strategy alone or with parallel Monte Carlo.
+
+The procedure is roughly:
+1. Sample equilibrium configurations $x \sim \pi(x)$ for imidazole in vacuum or in water at 300 K and 1 atm to generate a collection of equilibrium snapshots $x_n$.
+2. Collect statistics on the log proposal ratio $\log r$ and log acceptance ratio $\log s = - \Delta u$ by drawing an equilibrium snapshot $x_n$, proposing a new proton position, and computing $\log r$ and $\log s$
+3. Analyze the statistics to estimate $\log < P_{accept} >$, bootstrapping to estimate its posterior uncertainty
+
+We can then perform the same exercise using learned optimal equivariant functions $\Delta \mu(x), \sigma(x)$ which should significantly improve $\log r$, though likely still have poor $\log s$.
+
+### Nonequilibrium candidate Monte Carlo (NCMC)
+
+We can then implement various NCMC protocols to explore the distribution of the work $w$ as a function of the nonequilibrium switching time $T$.
+In particular, the variance $var(w)$ should diminish very rapidly with increasing $T$, then reaching a crossover point at some relevant timescale $T^*$ where doubling $T^*$ halves $var(w)$.
+This timescale $T^*$ should be near the peak of efficiency in terms of the acceptance probability per energy evaluation, $< P_{accept} > / T$.
