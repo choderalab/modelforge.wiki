@@ -15,7 +15,7 @@ We can write the **reduced potential** $u(x; \beta, p, \mu)$ for this ensemble a
 
 $$ u(x; \beta, p, \mu) \equiv \beta U(x) + p V(x) + \mu_H N_H(x) $$
 
-(**NOTE:** The inverse thermal energy $\beta$ has been absorbed into $p$ and $\mu_H$ in this equation, which differs from how we traditionally write the reduced potential.)
+(**NOTE:** The inverse thermal energy $\beta$ has been absorbed into $p$ and $\mu_H$ in this equation, which differs from how we traditionally write the reduced potential. We may think of $\beta, p, \mu_H$ as *derived thermodynamic parameters* that express the parameters of interest in a convenient manner. If one of the principal thermodynamic parameters (such as temperature) needs to be changed, it will modify one or more of the derived thermodynamic parameters.)
 
 If we instead fix the number of protons at $N_H$, we can instead write the reduced potential relevant for the isothermal-isobaric ensemble.
 
