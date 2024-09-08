@@ -45,6 +45,8 @@ in the equation above.
 
 ### Relationships for the chemical potential
 
+(**TODO:** Revise this section for a better handling of the activity.)
+
 Consider a water box in equilibrium with a chemical reservoir of protons at a given pH.
 
 Presuming we implicitly specify a fixed number $N_O$ (which we will suppress writing for convenience), the probability of a given number of protons, $N_H$, is given by
@@ -57,11 +59,23 @@ $$ < N_H >_{\mu_H} = \sum_{N_H=0}^\infty N_H p(N_H | \beta, p, \mu) = \frac{N_H 
 
 The definition of pH is in terms of the activity $a_H$ of protons:
 
-$$ pH \equiv - \log_{10} a_H $$
+$$ pH \equiv - \log_{10} a_H \approx - \log_{10} ([H+]/c_0) = - \log_{10} \frac{< N_H >_\mu}{< V >_\mu} $$
 
-where the activity $a_H$ is given by
+where $[H+]$ is the concentration of protons and $c_0$ is the standard state concentration of 1 Molar.
+
+This suggests that, should we need to calibrate $\mu_H$ to produce a specified pH from known $\\{ g_{N_H} \\}$, we could do so by solving for $\mu(pH)$ via the relationship
+
+$$ 10^{-pH} c_0 < V >_\mu =  < N_H >_\mu = \frac{N_H \exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
+
+This approach was used, for example, in calibrating the chemical potential of neutral salt pairs in TIP3P water in [SaltSwap](https://pubs.acs.org/doi/full/10.1021/acs.jpcb.7b11734).
+
+![image](https://github.com/user-attachments/assets/038f3822-1a13-4879-9bfb-2b1cdbefb3f6)
+
+However, it is likely we can exploit a more direct relationship between $\mu$ and pH via the activity $a_{H+}$ if we have an accurate potential $U(x)$ that does not require any kind of explicit calibration step. We shall explore this later.
 
 ## Algorithms
+
+### Tautomerization
 
 For simplicity, we first consider algorithms for dealign with tautomerization.
 These algorithms can be easily adapted to handle protonation states in a straightforward manner.
@@ -72,7 +86,7 @@ Consider the tautomerization of imidazole
 
 (**TODO:** Replace this with a better figure)
 
-### Instantaneous Monte Carlo with heavy atom centered Gaussians
+#### Instantaneous Monte Carlo with heavy atom centered Gaussians
 
 The simplest approach we will consider is an instantaneous Metropolis Monte Carlo proposal where we propose to "hop" the proton from one titratable heavy atom site to another.
 
@@ -85,7 +99,7 @@ where we can use the difference in reduced potentials $\Delta u \equiv u(x_{new}
 
 $$ P_{accept} = \min \\{ 1, \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})} e^{-\Delta u} \\} $$
 
-### Instantaneous Monte Carlo with improved proposal densities
+#### Instantaneous Monte Carlo with improved proposal densities
 
 We expect the average acceptance rate of the instantaneous heavy atom centered Monte Carlo proposal $< P_{accept} >$ to be low in both vacuum and solvent.
 In particular, the proposal ratio $r \equiv \frac{p(x_{old} | x_{new})}{p(x_{new} | x_{old})}$ will generally be low because the probability of generating the old proton placement $p(x_{old} | x_{new})$ will be low for this poor choice of proposal probability.
@@ -100,7 +114,7 @@ where $x_H$ is the coordinates of the proton H being placed and $x_N$ is the coo
 
 We expect this should significantly increase the acceptance rate $< P_{accept} >$ by improving the proposal probability ratio $r$ in vacuum.
 
-### Parallel instantaneous Monte Carlo proposals
+#### Parallel instantaneous Monte Carlo proposals
 
 Even with improved proton proposal distributions, in solvent, instantaneous placement of protons without allowing relaxation of the surrounding solvent will likely lead to low acceptance rates $< P_{accept} >$ due to the probability density ratio $s = \frac{\pi(x_{new})}{\pi(x_{old})}$ appearing in the Metropolis-Hastings acceptance probability.
 
@@ -116,7 +130,7 @@ This comes at the cost of $M$ energy evaluations, but it is possible that a very
 
 This idea is succinctly described in [Waste recycling Monte Carlo](https://www.pnas.org/doi/abs/10.1073/pnas.0407950101).
 
-### Nonequilibrium candidate Monte Carlo (NCMC) proposals : transient augmentation
+#### Nonequilibrium candidate Monte Carlo (NCMC) proposals : transient augmentation
 
 It is possible to achieve *superlinear* improvements in acceptance probability $< P_{accept} >$ through the use of [Nonequilibrium Candidate Monte Carlo (NCMC)](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108).
 
@@ -146,7 +160,7 @@ If rejected, however, the entire trajectory $x_{1}, \ldots, x_{T}$ must be disca
 The velocity will also need to be reversed on acceptance or rejection to ensure the correct distribution is maintained---see [NCMC](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108) for more details. 
 If an MCMC scheme is used where protonation state moves and MD moves that begin with a new velocity draw from the Maxwell-Boltzmann distribution, this can be ignored since the velocity will be refreshed immediately afterwards anyway.
 
-### Nonequilibrium candidate Monte Carlo (NCMC) proposals : displacement
+#### Nonequilibrium candidate Monte Carlo (NCMC) proposals : displacement
 
 As an alternative to transiently augmenting the number of particles, we can instead propose a displacement $\Delta x$ that intends to transport the proton from one likely proton location to another, using an alchemical protocol similar to the [Alchemical Transfer Method (ATM)](https://pubs.acs.org/doi/abs/10.1021/acs.jctc.1c00266):
 
@@ -160,7 +174,7 @@ The acceptance probability replaces the proposal ratio $r$ with one involving $\
 
 $$ P_{accept} = \min \\{ 1, \frac{p(-\Delta x | x_T)}{p(\Delta x | x_0)} e^{-\Delta w} \\} $$
 
-### Nonequilibrium candidate Monte Carlo (NCMC) proposals : proton wires
+#### Nonequilibrium candidate Monte Carlo (NCMC) proposals : proton wires
 
 Excess protons are surprisingly mobile in bulk water. 
 [Water wires form spontaneously](https://pubs.acs.org/doi/10.1021/jp5095118) and enable the rapid nonlocal translocation of excess protons.
@@ -178,6 +192,38 @@ If we again integrate an NCMC switching protocol over $T$ steps as the old proto
 $$ P_{accept} = \min \\{ 1, \frac{1/V(x_T)}{1/V(x_0)} e^{-\Delta w} \\} = \min \\{ 1, \frac{V(x_0)}{V(x_T)} e^{-\Delta w} \\} $$
 
 The acceptance probability will increase superlinearly in $T$ until some timescale commensurate with proton transport within the system, when it will begin to increase sub-linearly with $T$.
+
+### Protonation state sampling
+
+#### Nonequilibrium candidate Monte Carlo (NCMC) proposals : proton wires
+
+We can build on this idea by simply attempting to insert/delete protons within the bulk.
+
+Consider the incredibly simple algorithm:
+
+**Insertion:** 
+* Propose proton N_H+1 position x_H uniformly within the box
+* Perform NCMC insertion under NpT conditions where the protocol work for just the potential is integrated:
+
+$$ U_t(x) = (1 - \frac{t}{T}) U(x; N_H) + \frac{t}{T} U(x, x_H; N_H+1) $$
+
+* Accept or reject with the probability
+
+$$ P_{accept} = min \\{ 1, \frac{1}{N_H+1} \frac{V(x_0)}{V(x_T)} e^{-w} e^{-\mu} \\} $$
+
+**Deletion:**
+* Select a proton uniformly for deletion
+* Perform NCMC deletion under NpT conditions where the protocol work for just the potential is integrated:
+
+$$ U_t(x) = (1 - \frac{t}{T}) U(x; N_H) + \frac{t}{T} U(x, x_H; N_H+1) $$
+
+* Accept or reject with the probability
+
+$$ P_{accept} = min \\{ 1, \frac{1}{N_H} \frac{V(x_0)}{V(x_T)} e^{-w} e^{+\mu} \\} $$
+
+**TODO:** This elides a few steps that simplify the resulting algorithm---make the derivation from super-detailed balance with the reduced potential more explicit. Also check accept/reject proposals are correct.
+
+It is possible to improve the acceptance rates further by biasing the selection of protons via effective pKa estimates and correcting for these proposal probabilities in the Metropolis-Hastings acceptance criteria.
 
 ## Useful experiments
 
@@ -198,3 +244,10 @@ We can then perform the same exercise using learned optimal equivariant function
 We can then implement various NCMC protocols to explore the distribution of the work $w$ as a function of the nonequilibrium switching time $T$.
 In particular, the variance $var(w)$ should diminish very rapidly with increasing $T$, then reaching a crossover point at some relevant timescale $T^\*$ where doubling $T^\*$ halves $var(w)$.
 This timescale $T^\*$ should be near the peak of efficiency in terms of the acceptance probability per energy evaluation, $< P_{accept} > / T$.
+
+### What is the chemical potential of a proton?
+
+We can use a Wang-Landau-like scheme (e.g. SAMS, as we used in [SaltSwap](https://pubs.acs.org/doi/full/10.1021/acs.jpcb.7b11734)) to estimate the free energy $g_{N_H} \equiv - \ln Q(\beta, p, N_H)$ as a function of $N_H$ given fixed $N_O$ and thermodynamic parameters $\beta, p$.
+This involves simulating a water box and using the NCMC moves above to insert/delete protons, adjusting the estimates of $g_{N_H}$ on the fly to ensure equal sampling of all $N_H$ over a specified min and max range.
+
+Note that the total charge of the system must be updated every time a proton is inserted or deleted.
