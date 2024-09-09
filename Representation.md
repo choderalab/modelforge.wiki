@@ -86,8 +86,3 @@ where:
 ​Fourier-Bessel representations are particularly effective at capturing spatial oscillations of quantities like the electron density. Since these basis functions naturally arise from the Schrödinger equation, they provide a framework that maintains the physical properties of the system, such as orthogonality and completeness, while ensuring that the wavefunction obeys boundary conditions.
 
 This representation is used in DimNet and DimNet++.
-
-
-
-
-## Postprocessing
