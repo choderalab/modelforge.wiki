@@ -289,3 +289,7 @@ We can use a Wang-Landau-like scheme (e.g. SAMS, as we used in [SaltSwap](https:
 This involves simulating a water box and using the NCMC moves above to insert/delete protons, adjusting the estimates of $g_{N_H}$ on the fly to ensure equal sampling of all $N_H$ over a specified min and max range.
 
 Note that the total charge of the system must be updated every time a proton is inserted or deleted.
+
+### When do finite-size effects vanish?
+
+Following the same experimental strategy above to compute the free energy $g_{\Delta N_H, N_O}$, now as the number of *excess protons* $\Delta N_H \equiv N_H - N_O$, we compute this for different numbers of oxygens $N_O$ to assess how large a system must be until finite-size effects vanish and differences $g_{\Delta N_H, N_O+1} - g_{\Delta N_H, N_O}$ are much smaller than $k_B T$ (which is unity in these reduced free energy units).
