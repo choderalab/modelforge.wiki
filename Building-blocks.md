@@ -29,23 +29,65 @@ $$
 
 where $\theta_{ijk}$ is the bond angle formed by atoms $i$, $j$, and $k$, and $\lambda$ and $\mu$ are tunable parameters that control the strength of angular correlations. This function encodes higher-order interactions, complementing the radial function in fully describing the local atomic environment.
 
-These symmetry functions have been successfully employed in several neural network potentials, including SchNet, PaiNN, and AIMNet2, to accurately model atomic interactions while preserving rotational, translational, and permutational invariance.
+These symmetry functions have been successfully employed in several neural network potentials, including SchNet, PaiNN, PhysNet and AIMNet2, to accurately model atomic interactions while preserving rotational, translational, and permutational invariance.
+
+For further reading: Imbalzano, Giulio, Andrea Anelli, Sinja Klees, J. Örg Behler, and Michele Ceriotti. 2018. “Automatic Selection of Atomic Fingerprints and Reference Configurations for Machine-Learning Potentials.” arXiv. http://arxiv.org/abs/1804.02150.
+
+
 
 ## Fourier-Bessel Representations
 
-To capture electronic structure more explicitly, Fourier-Bessel functions have emerged as a promising alternative. These functions form a basis set for representing the electron density in a system, making them well-suited for modeling properties derived from quantum mechanical calculations like density functional theory (DFT). The spherical Bessel functions are solutions to the Schrödinger equation under a zero potential $V(r)$, satisfying the Helmholtz equation:
+To capture electronic structure more explicitly, Fourier-Bessel functions have emerged as a promising alternative. These functions form an invariant basis set for representing the electron density in a system, making them well-suited for modeling properties derived from quantum mechanical calculations like density functional theory (DFT). The spherical Bessel functions are solutions to the Schrödinger equation under a zero potential $V(r)$, satisfying the Helmholtz equation:
 
 $$
 \nabla^2 + k^{2}\psi(d) = 0.
 $$
 
-with boundary conditions $\psi(r_c) = 0$. This ensures that the basis functions inherently respect the boundary conditions imposed by the finite spatial extent of the system. Fourier-Bessel representations can capture the spatial oscillations of the electron density, providing a natural framework for neural network potentials aiming to approximate electronic structure data such as the electron density $\langle \psi(r) | \psi(r) \rangle$.
+with boundary conditions $\psi(r_c) = 0$. This ensures that the basis functions inherently respect the boundary conditions imposed by the finite spatial extent of the system. 
+The solution of this equation in spherical coordinates leads to a separation of variables, with the solutions expressed in terms of spherical Bessel functions and spherical harmonics.
+
+#### General Formulation
+
+The general form of the wave function in this representation, using spherical Bessel functions of the first kind $j_l(kd) and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
+
+$$
+\psi(d,\alpha, \phi) \sum_{l=0}^{\inf} \sum_{m=-l}^{l} (a_{lmjl}(kd) + b_{lmjl}(kd)) Y_{l}^{m}(\alpha, \phi)
+$$
+
+where:
+
+- $d$ is the radial distance
+- $\alpha$ and $\psi$ are the angular coordinates in spherical coordinates (polar and azimuthal angles, respectively)
+- $l$ is the orbital/angular momentum quantum number
+- $m$ is the magnetic quantum number, ranging from -l to l
+- $k$ is the wavenumber, related to the spatial frequency or energy of the system
+- $a_{lm}$ are coefficients that scale the spherical Bessel functions and are typically determined through boundary conditions or fitting to data
+- $j_l(kd)$ is the spherical Bessel function of the first kind, representing the radial dependence.
+- $Y_l^m(\alpha, \psi)$ are the spherical harmonics, which describe the angular part of the wave function.
+
+#### Simplification to 2D Spherical Fourier-Bessel Basis
+
+To simplify the expression to a form dependent only on the radial distance $d$ and a single angular coordinate $\alpha$, we make the following assumptions:
+- only real-space solutions are considered, the contribution of the spherical Bessel function of the second kind $y_l(kd) is omitted
+- the azimuthal angle $\psi$ is eliminated by setting $m=0$
+
+This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpyha$
+$$
+\alpha_{SBF, ln}(d, \alpha) = \sqrt{\frac{2}{c^3j^2_{l+1}(z_{ln})}} jl(\frac{z_{ln}}{c}*d) Y_{l}^{0}(\alpha)
+$$ 
+
+where:
+- $z_{ln}$ is the n-th root of the spherical Bessel function, discretizing the wavenumber based on the boundary conditions
+- $c$ is a normalization constant related to the system size (cutoff radius)
+- $j_l \frac{z_{ln}}{c}}d$ is the spherical Bessel function
+- $Y_l^0^ is the spherical harmonic for $m=0$ 
+​
+ 
+​Fourier-Bessel representations are particularly effective at capturing spatial oscillations of quantities like the electron density. Since these basis functions naturally arise from the Schrödinger equation, they provide a framework that maintains the physical properties of the system, such as orthogonality and completeness, while ensuring that the wavefunction obeys boundary conditions.
+
+This representation is used in DimNet and DimNet++.
 
 
-### 
 
-
-
-## Interactions
 
 ## Postprocessing
