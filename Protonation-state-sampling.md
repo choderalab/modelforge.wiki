@@ -76,7 +76,7 @@ where $[H+]$ is the concentration of protons and $c_0$ is the standard state con
 
 This suggests that, should we need to calibrate $\mu_H$ to produce a specified pH from known $\\{ g_{N_H} \\}$, we could do so by solving for $\mu(pH)$ via the relationship
 
-$$ 10^{-pH} c_0 < V >_\mu =  < N_H >_\mu = \frac{N_H \exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
+$$ 10^{-pH} c_0 < V >\_\mu =  < N_H >\_\mu = \frac{N_H \exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
 
 This approach was used, for example, in calibrating the chemical potential of neutral salt pairs in TIP3P water in [SaltSwap](https://pubs.acs.org/doi/full/10.1021/acs.jpcb.7b11734).
 
