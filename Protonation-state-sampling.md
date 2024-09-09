@@ -60,15 +60,16 @@ Presuming we implicitly specify a fixed number $N_O$ (which we will suppress wri
 
 $$ p(N_H | \beta, p, \mu) = \frac{\exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
 
-If we knew the relative free energies $g_{N_H}$ for $N_H = 0, 1, \ldots$, we could determine $\mu_H$ from a quantity such as $< N_H >$ by solving the nonlinear relationship
+If we knew the relative free energies $g_{N_H}$ for $N_H = 0, 1, \ldots$, we could determine $\mu_H$ from a quantity such as $< N_H >$ by solving the nonlinear relationship for $< N_H >_{ \mu_H }$:
 
-$$ < N_H >_{\mu_H} = \sum_{N_H=0}^\infty N_H p(N_H | \beta, p, \mu) = \frac{N_H \exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
+$$ < N_H >\_\mu = \sum_{N_H=0}^{\infty} N_H p(N_H | \beta, p, \mu) = \frac{N_H \exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^{\infty} \exp[g_{N_H'} - \mu_H N_H']} $$
 
 The definition of pH is in terms of the activity $a_H$ of protons:
 
-$$ pH \equiv - \log_{10} a_H \approx - \log_{10} ([H+]/c_0) = - \log_{10} \frac{< N_H >_\mu}{< V >_\mu} $$
+$$ pH \equiv - \log_{10} a_H \approx - \log_{10} ([H+]/c_0) = - \log_{10} \frac{< N_H >\_\mu}{< V >\_\mu} $$
 
 where $[H+]$ is the concentration of protons and $c_0$ is the standard state concentration of 1 Molar.
+
 (**TODO:** Revise this section for a better handling of the activity.)
 
 This suggests that, should we need to calibrate $\mu_H$ to produce a specified pH from known $\\{ g_{N_H} \\}$, we could do so by solving for $\mu(pH)$ via the relationship
