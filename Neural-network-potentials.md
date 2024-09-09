@@ -1,28 +1,12 @@
-## Introduction
+# Introduction
 
-The goal of ModelForge's NNP initiative is to streamline computational chemistry research by providing out-of-the-box neural network potential (NNP) implementations. By doing so, we enable researchers to bypass the resource-intensive step of training NNPs from scratch, allowing them to focus directly on their specific research questions.
-
-### Key Features
-Pre-trained NNP Models: We provide ready-to-use NNP models that can be quickly integrated into research workflows.
-Neural Network Implementation: We offer neural network implementations optimized for training speed and inference performance.
-Systematic Improvement: The NNPs are designed for easy retraining, providing a clear path to systematic enhancements.
-Simplicity: The models are selected for their straightforward implementation, facilitating ease of use and modification.
-Initial Selection of NNPs:
-We have curated a selection of NNPs that excel in key areas such as inference speed, training efficiency, and the potential for systematic refinement:
-
-- SchNET: Known for its accuracy and adaptability to various systems.
-- PaiNN: Stands out for its ability to incorporate directionality in molecular representations.
-- TensorNet: A model that emphasizes efficient tensor operations for faster computation.
-- SAKE: Distinguished by its kernel-based approach to handling atomic environments.
-- PhysNet: Third generation neural network potential with long range electrostatics.
-- ANI2x: All-time classic known for its speed.
+The goal of ModelForge's NNP initiative is to streamline computational chemistry research by offering pre-trained, ready-to-use neural network potentials. This approach allows researchers to bypass the computationally expensive task of training NNPs from scratch and focus directly on their scientific inquiries, such as molecular simulations, free energy calculations, and property prediction.
 
 
-### Units
-All public-facing classes and methods expect units attached to all passed values. Internally, `modelforge` operates in the `openMM` unit system: distances are in nanometers, energies in kJ/mol, and temperature in Kelvin.
+##Initial Selection of NNPs
+We have selected several state-of-the-art NNP models that excel in inference speed, training efficiency, and adaptability for systematic refinement. These include: SchNet, PaiNN, SAKEE, TensorNet, AimNet2, PhysNet, DimNet++ and ANI2x.
 
-Method calls often allow PyTorch tensors without units as input. These tensors are expected to be already converted to the unit system.
-All values that are outputs of public or private methods/classes will either have attached units or be in the unit system.
+
 
 ### Input preparation
 
