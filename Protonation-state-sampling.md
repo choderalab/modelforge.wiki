@@ -6,20 +6,20 @@
 
 Consider a system at equilibrium in a semigrand ensemble relevant for constant-pH simulation.
 
-The **thermodynamic parameters** $\theta \equiv \\{ \beta, p, \mu_H \\}$ denote the external inverse thermal energy $\beta = (k_B T)^{-1}$, external pressure $p$, and external proton chemical potential $\mu_H$.
+The **thermodynamic parameters** $\theta \equiv \\{ \beta, p, \mu_{H+} \\}$ denote the external inverse thermal energy $\beta = (k_B T)^{-1}$, external pressure $p$, and external proton chemical potential $\mu_{H+}$.
 We presume we have fixed the number of all other elements in the system, and exchange with the environment only occurs for protons.
 
-Denote the **instantaneous configuration** of the system by $x$, where the relevant scalar properties conjugate to the thermodynamic parameters are the potential energy $U(x)$, the instantaneous volume $V(x)$, and the instantaneous number of protons $N_H(x)$.
+Denote the **instantaneous configuration** of the system by $x$, where the relevant scalar properties conjugate to the thermodynamic parameters are the potential energy $U(x)$, the instantaneous volume $V(x)$, and the instantaneous number of protons $N_{H+}(x)$.
 
 We can write the **reduced potential** $u(x; \beta, p, \mu)$ for this ensemble as
 
-$$ u(x; \beta, p, \mu) \equiv \beta U(x) + p V(x) + \mu_H N_H(x) $$
+$$ u(x; \beta, p, \mu) \equiv \beta U(x) + p V(x) + \mu_{H+} N_{H+}(x) $$
 
-(**NOTE:** The inverse thermal energy $\beta$ has been absorbed into $p$ and $\mu_H$ in this equation, which differs from how we traditionally write the reduced potential. We may think of $\beta, p, \mu_H$ as *derived thermodynamic parameters* that express the parameters of interest in a convenient manner. If one of the principal thermodynamic parameters (such as temperature) needs to be changed, it will modify one or more of the derived thermodynamic parameters.)
+(**NOTE:** The inverse thermal energy $\beta$ has been absorbed into $p$ and $\mu_{H+}$ in this equation, which differs from how we traditionally write the reduced potential. We may think of $\beta, p, \mu_H$ as *derived thermodynamic parameters* that express the parameters of interest in a convenient manner. If one of the principal thermodynamic parameters (such as temperature) needs to be changed, it will modify one or more of the derived thermodynamic parameters.)
 
 If we instead fix the number of protons at $N_H$, we can instead write the reduced potential relevant for the isothermal-isobaric ensemble.
 
-$$ u(x; \beta, p, N_H) \equiv \beta U(x) + p V(x) $$
+$$ u(x; \beta, p, N_{H+}) \equiv \beta U(x) + p V(x) $$
 
 The **probability density** of interest is given by
 
@@ -31,17 +31,19 @@ $$ q(x; \theta) \equiv e^{-u(x; \theta)} $$
 
 and the semi-grand canonical **partition function** $Z(\theta)$ is given by a sum over the number of protons:
 
-$$ Z(\theta) \equiv Q(\beta, p, \mu_H) = \sum_{N_H=1}^{\infty} Q(\beta, p, N_H) e^{-\mu N_H} = \sum_{N_H=1}^{\infty} e^{g_{N_H}-\mu N_H} $$
+$$ Z(\theta) \equiv Q(\beta, p, \mu_{H+}) = \sum_{N_{H+}=1}^{\infty} Q(\beta, p, N_{H+}) e^{-\mu_{H+} N_{H+}} = \sum_{N_{H+}=1}^{\infty} e^{g_{N_{H+}}-\mu N_{H+}} $$
 
-and the isothermal-isobaric partition function $Q(\beta, p, N_H)$ is
+and the isothermal-isobaric partition function $Q(\beta, p, N_{H+})$ is
 
-$$ Q(\beta, p, N_H) \equiv \int dx e^{-u(x; \beta, p, N_H)} $$
+$$ Q(\beta, p, N_{H+}) \equiv \int dx e^{-u(x; \beta, p, N_{H+})} $$
 
 We have used the shorthand
 
-$$ g_{N_H} \equiv - \ln Q(\beta, p, N_H) $$ 
+$$ g_{N_{H+}} \equiv - \ln Q(\beta, p, N_{H+}) $$ 
 
 in the equation above.
+
+**Note: We use the shorthand $\mu_H$ and $N_H$ below, rather than writing $H+$ throughout.**
 
 ### Handling discrepancies between experimental and calculated pKas
 
