@@ -43,9 +43,16 @@ $$ g_{N_H} \equiv - \ln Q(\beta, p, N_H) $$
 
 in the equation above.
 
-### Relationships for the chemical potential
+### Handling discrepancies between experimental and calculated pKas
 
-(**TODO:** Revise this section for a better handling of the activity.)
+Broadly, there are two major strategies that could be adopted to address discrepancies between experimental and calculated solution pKas for water (and other solvents), small molecules, and amino acid residues:
+
+#### Strategy 1: Calibration
+
+Broadly, this strategy is to compute the effective chemical potential for the ML potential, subtract it off, and add back the desired chemical potential.
+
+First, we consider the case of correcting the water pKa to provide appropriate pH.
+Roughly, this strategy involves the development of a mapping from the desired pH to an effective chemical potential that corrects for the deviation between experimental and computed chemical potentials for bulk water.
 
 Consider a water box in equilibrium with a chemical reservoir of protons at a given pH.
 
@@ -62,6 +69,7 @@ The definition of pH is in terms of the activity $a_H$ of protons:
 $$ pH \equiv - \log_{10} a_H \approx - \log_{10} ([H+]/c_0) = - \log_{10} \frac{< N_H >_\mu}{< V >_\mu} $$
 
 where $[H+]$ is the concentration of protons and $c_0$ is the standard state concentration of 1 Molar.
+(**TODO:** Revise this section for a better handling of the activity.)
 
 This suggests that, should we need to calibrate $\mu_H$ to produce a specified pH from known $\\{ g_{N_H} \\}$, we could do so by solving for $\mu(pH)$ via the relationship
 
@@ -73,7 +81,31 @@ This approach was used, for example, in calibrating the chemical potential of ne
 
 However, it is likely we can exploit a more direct relationship between $\mu$ and pH via the activity $a_{H+}$ if we have an accurate potential $U(x)$ that does not require any kind of explicit calibration step. We shall explore this later.
 
+#### Strategy 2: Training or fine-tuning potentials to correct chemical potentials
+
+Much the same way we expect to include loss terms in training or fine-tuning that penalize deviations from experimental binding free energies,  we can penalize deviations between computed and experimental chemical potentials.
+
+Note that there may be finite-size effects that require us to extrapolate unless we use sufficiently large solvent boxes, but this can be rapidly established by computing the chemical potential of proton insertion/deletion for neutral bulk water as a function of $N_O$.
+
+Because experimental pKas may not reliably provide direct access to chemical potentials---see [this paper](https://link.springer.com/article/10.1007/s10822-018-0168-0) for a more detailed explanation of experimental pKa measurements and their challenges---it may be desirable to fit directly to experimental electrochemical (or UV-metric) titration data that can be directly computed from knowledge of the proton-dependent free energies $\\{ g_{N_H} \\}$ of the species of interest.
+![image](https://github.com/user-attachments/assets/fec5c641-5992-4582-8eba-a3811f70e701)
+
+Similar to binding free energies, the free energies of relevant protonation states could be computed at a reference parameter set $\theta_0$ and, as parameters are perturbed to $\theta_1, \theta_2, \ldots$, equilibrium simulations of solvated protonation species could be used to estimate the free energies at the new parameter sets $\theta_n$ via reweighting techniques such as [MBAR](https://doi.org/10.1063%2F1.2978177).
+
+Because protons may migrate in solution, we might reasonably wonder whether the free energy differences we compute are for the species of interest. 
+We don't know! 
+We can use heuristics to assign molecularity and compute chemical species, but this is only approximate.
+In reality, we can simply compute the ladder of free energies $\\{ g_{N_H} \\}$ for a box of $N$ $H_2 O$ molecules, and the perturbed $\\{ g_{N_H}^{(M)} \\}$ for the same box of $N$ $H_2 O$ molecules with a molecule $M$ present.
+While this is rigorous (assuming convergence) and should provide us with the ability to fine-tune a potential to electrochemical titrations, it can be computationally expensive to do so.
+
+We might therefore explore whether there are shortcuts, such as:
+* Using gas-phase proton affinities or related energies instead
+* Using restraints to constrain the chemical species being sampled (e.g. preventing proton dissociation or migration)
+* Computing the solution free energy difference between protonation states of the molecule of interest only for neutral water, rather than with a significant $\Delta N_H$.
+
 ## Algorithms
+
+This section discusses several algorithms that may be suitable for sampling protonation states and tautomers in the context of Markov chain Monte Carlo molecular simulations.
 
 ### Tautomerization
 
