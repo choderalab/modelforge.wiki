@@ -62,7 +62,7 @@ Presuming we implicitly specify a fixed number $N_O$ (which we will suppress wri
 
 $$ p(N_H | \beta, p, \mu) = \frac{\exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^\infty \exp[g_{N_H'} - \mu_H N_H']} $$
 
-If we knew the relative free energies $g_{N_H}$ for $N_H = 0, 1, \ldots$, we could determine $\mu_H$ from a quantity such as $< N_H >$ by solving the nonlinear relationship for $< N_H >_{ \mu_H }$:
+If we knew the relative free energies $g_{N_H}$ for $N_H = 0, 1, \ldots$, we could determine $\mu_H$ from a quantity such as $< N_H >$ by solving the nonlinear relationship for $\mu$ given a pH:
 
 $$ < N_H >\_\mu = \sum_{N_H=0}^{\infty} N_H p(N_H | \beta, p, \mu) = \frac{N_H \exp[g_{N_H} - \mu N_H]}{\sum_{N_H'=0}^{\infty} \exp[g_{N_H'} - \mu_H N_H']} $$
 
