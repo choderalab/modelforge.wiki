@@ -293,3 +293,7 @@ Note that the total charge of the system must be updated every time a proton is 
 ### When do finite-size effects vanish?
 
 Following the same experimental strategy above to compute the free energy $g_{\Delta N_H, N_O}$, now as the number of *excess protons* $\Delta N_H \equiv N_H - N_O$, we compute this for different numbers of oxygens $N_O$ to assess how large a system must be until finite-size effects vanish and differences $g_{\Delta N_H, N_O+1} - g_{\Delta N_H, N_O}$ are much smaller than $k_B T$ (which is unity in these reduced free energy units).
+
+### How does adding a small molecule to a box of water perturb the chemical potential of a proton?
+
+Following the same experimental strategy above to compute the free energy $g_{\Delta N_H}$ of a box of water as the number of excess protons is varied, we can compute this with and without a titratable molecule $M$ present in the box to ascertain how much simulation time is required to accurately compute the deviation is between neat water and water with the molecule of interest. This deviation can be used to rigorously compute the effective pKa of the small molecule, but the small differences in $g_{\Delta N_H}$ that give rise to this may suggest more efficient perturbative strategies for computing effective pKas (or electrochemical titrations from which the pKa can be estimated in a manner similar to that used experimentally).
