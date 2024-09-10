@@ -74,13 +74,13 @@ To simplify the expression to a form dependent only on the radial distance $d$ a
 This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpha$
 
 $$
-\alpha_{SBF, ln}(d, \alpha) = \sqrt{\frac{2}{c^3j^2_{l+1}(z_{ln})}} jl(\frac{z_{ln}}{c}*d) Y_{l}^{0}(\alpha)
+\alpha_{SBF, ln}(d, \alpha) = \sqrt{\frac{2}{c^3j^2_{l+1}(z_{l,n})}} j_{l}(\frac{z_{l,n}}{c}\cdot d) Y_{l}^{0}(\alpha)
 $$ 
 
 where:
 - $z_{ln}$ is the n-th root of the spherical Bessel function, discretizing the wavenumber based on the boundary conditions
 - $c$ is a normalization constant related to the system size (cutoff radius)
-- $j_l \frac{z_{ln}}{c}d$ is the spherical Bessel function
+- $j_{l{ \frac{z_{ln}}{c}d$ is the spherical Bessel function
 - $Y_l^0$ is the spherical harmonic for $m=0$ 
 ​
  
