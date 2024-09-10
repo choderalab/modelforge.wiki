@@ -48,7 +48,7 @@ The solution of this equation in spherical coordinates leads to a separation of 
 
 #### General Formulation
 
-The general form of the wave function in this representation, using spherical Bessel functions of the first kind $j_l(kd) and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
+The general form of the wave function in this representation, using spherical Bessel functions of the first kind $j_l(kd)$ and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
 
 $$
 \psi(d,\alpha, \phi) \sum_{l=0}^{\inf} \sum_{m=-l}^{l} (a_{lmjl}(kd) + b_{lmjl}(kd)) Y_{l}^{m}(\alpha, \phi)
@@ -68,7 +68,7 @@ where:
 #### Simplification to 2D Spherical Fourier-Bessel Basis
 
 To simplify the expression to a form dependent only on the radial distance $d$ and a single angular coordinate $\alpha$, we make the following assumptions:
-- only real-space solutions are considered, the contribution of the spherical Bessel function of the second kind $y_l(kd) is omitted
+- only real-space solutions are considered, the contribution of the spherical Bessel function of the second kind $y_l(kd)$ is omitted
 - the azimuthal angle $\psi$ is eliminated by setting $m=0$
 
 This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpyha$
@@ -79,7 +79,7 @@ $$
 where:
 - $z_{ln}$ is the n-th root of the spherical Bessel function, discretizing the wavenumber based on the boundary conditions
 - $c$ is a normalization constant related to the system size (cutoff radius)
-- $j_l \frac{z_{ln}}{c}}d$ is the spherical Bessel function
+- $j_l \frac{z_{ln}}{c}d$ is the spherical Bessel function
 - $Y_l^0^ is the spherical harmonic for $m=0$ 
 ​
  
