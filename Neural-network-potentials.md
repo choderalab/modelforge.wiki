@@ -95,6 +95,27 @@ $$ \Delta s_i^m = (\phi_s(s) * W_s)_i = \sum_j \phi_s(s_j) \odot W_s(||\vec{r}_i
 
 For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and Michael Gastegger. 2021. “Equivariant Message Passing for the Prediction of Tensorial Properties and Molecular Spectra.”
 
+### TensorNet
+TensorNet is a 3rd generation neural network potential (NNP) that is able to capture up to rank-2 tensor properties of an atomic system. The centeral idea of TensorNet is the irreducible tensor decomposition and the corresponding Cartesian tensor representation. For any rank-2 tensor $X$ defined on $\mathbb{R}^3$, the irreducible decomposition writes:
+$$
+X=\frac{1}{3}Tr(X)I+\frac{1}{2}(X-X^T)+\frac{1}{2}(X+X^T-\frac{2}{3}Tr(X)I)\equiv I^X+A^X+S^X
+$$.
+Here, $I^X$ has only 1 degree of freedom and is invariant under rotations ($R\in SO(3), c=Rc$) as a scalar; $A^X$ has 3 independent components as a anti-symmetric tensor and rotates as a vector ($R\in SO(3), \mathbf{v}'=R\cdot \mathbf{v}$); $S^X$ is a traceless symmetric matrix with 5 independent components and rotates like a rank-2 tensor ($R\in SO(3), T'=RTR^T$).
+In order to compose a irreducible representation $X=I^X+A^X+S^X$ of a given vector $\mathbf{v}\in \mathbb{R}^3$, specifically a displacement vector between an atom pair, we have the following definitions:
+$$
+A^X\equiv
+\begin{pmatrix}
+0 & \mathbf{v}_z & -\mathbf{v}_y\\
+-\mathbf{v}_z & 0 & \mathbf{v}_x\\
+\mathbf{v}_y & -\mathbf{v}_x & 0
+\end{pmatrix}
+$$,
+and $X\equiv A+\mathbf{v}\otimes \mathbf{v}$.
+
+The radial basis functions are defined as $e_k^{RBF}(r_{ij})=e^{(-\beta_k(e^{-r_{ij}}-\mu_k)^2)}$, where $\beta_k=(2d^{-1}(1-exp(-r_c)))^{-2}$ (constant for any k), and $\mu_k=(1-exp(-r_c))/K * k + exp(-r_c)$ (K is the dimension of the radial basis set).
+
+Now that we have the irreducible representation of displacement vectors and the radial basis functions, we can define the initial messages and update messages.
+
 ### ANI2x
 ### PhysNet
 Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
