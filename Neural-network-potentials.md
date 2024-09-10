@@ -121,7 +121,7 @@ Initialization:
 
 $$X^{(ij)}=\phi(r_{ij})Z_{ij}(f_I^{(0)}I_0^{(ij)}+f_A^{(0)}A_0^{(ij)}+f_S^{(0)}S_0^{(ij)}),$$
 
-where radial symmetry functions are mapped with linear layers: $f_I^{(0)}=W^I(\phi e^{RBF}(r_{ij}))+b^I$,\\ $f_A^{(0)}=W^A(\phi e^{RBF}(r_{ij}))+b^A$,\\ $f_S^{(0)}=W^S(\phi e^{RBF}(r_{ij}))+b^S$.
+where radial symmetry functions are mapped with linear layers: $f_I^{(0)}=W^I(\phi e^{RBF}(r_{ij}))+b^I$, $f_A^{(0)}=W^A(\phi e^{RBF}(r_{ij}))+b^A$, $f_S^{(0)}=W^S(\phi e^{RBF}(r_{ij}))+b^S$.
 
 $$f_I^{(i)}, f_A^{(i)}, f_S^{(i)}=SiLU(MLP(LayerNorm(Tr(X^TX))))$$
 
