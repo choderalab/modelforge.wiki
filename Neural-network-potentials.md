@@ -97,9 +97,9 @@ For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and 
 
 ### TensorNet
 TensorNet is a 3rd generation neural network potential (NNP) that is able to capture up to rank-2 tensor properties of an atomic system. The centeral idea of TensorNet is the irreducible tensor decomposition and the corresponding Cartesian tensor representation. For any rank-2 tensor $X$ defined on $\mathbb{R}^3$, the irreducible decomposition writes:
-$$
+\begin{equation}
 X=\frac{1}{3}Tr(X)I+\frac{1}{2}(X-X^T)+\frac{1}{2}(X+X^T-\frac{2}{3}Tr(X)I)\equiv I^X+A^X+S^X
-$$.
+\end{equation}.
 Here, $I^X$ has only 1 degree of freedom and is invariant under rotations ($R\in SO(3), c=Rc$) as a scalar; $A^X$ has 3 independent components as a anti-symmetric tensor and rotates as a vector ($R\in SO(3), \mathbf{v}'=R\cdot \mathbf{v}$); $S^X$ is a traceless symmetric matrix with 5 independent components and rotates like a rank-2 tensor ($R\in SO(3), T'=RTR^T$).
 In order to compose a irreducible representation $X=I^X+A^X+S^X$ of a given vector $\mathbf{v}\in \mathbb{R}^3$, specifically a displacement vector between an atom pair, we have the following definitions:
 $$
