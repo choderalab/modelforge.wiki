@@ -68,8 +68,8 @@ where:
 #### Simplification to 2D Spherical Fourier-Bessel Basis
 
 To simplify the expression to a form dependent only on the radial distance $d$ and a single angular coordinate $\alpha$, we set the following:
-- $b_{l,m}$ to zero 
-- $m=0$ to obtain only real space solutions of the spherical harmonics (and map to 2D space)
+- $b_{l,m}=0$ to zero 
+- $m=0$ to map to 2D space
 
 This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpha$
 
