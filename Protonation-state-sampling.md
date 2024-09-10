@@ -165,6 +165,8 @@ This comes at the cost of $M$ energy evaluations, but it is possible that a very
 
 This idea is succinctly described in [Waste recycling Monte Carlo](https://www.pnas.org/doi/abs/10.1073/pnas.0407950101).
 
+(**TODO:** Check if there are issues with this acceptance probability. [Multiple-try Metropolis](https://en.wikipedia.org/wiki/Multiple-try_Metropolis) is an alternative.)
+
 #### Nonequilibrium candidate Monte Carlo (NCMC) proposals : transient augmentation
 
 It is possible to achieve *superlinear* improvements in acceptance probability $< P_{accept} >$ through the use of [Nonequilibrium Candidate Monte Carlo (NCMC)](https://www.pnas.org/doi/abs/10.1073/pnas.1106094108).
