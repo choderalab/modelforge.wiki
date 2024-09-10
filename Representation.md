@@ -63,13 +63,13 @@ where:
 - $k$ is the wavenumber, related to the spatial frequency or energy of the system
 - $a_{lm}$ are coefficients that scale the spherical Bessel functions and are typically determined through boundary conditions or fitting to data
 - $j_l(kd)$ is the spherical Bessel function of the first kind, representing the radial dependence.
-- $Y_l^m(\alpha, \psi)$ are the spherical harmonics, which describe the angular part of the wave function.
+- $Y_l^m(\alpha, \phi)$ are the spherical harmonics, which describe the angular part of the wave function.
 
 #### Simplification to 2D Spherical Fourier-Bessel Basis
 
 To simplify the expression to a form dependent only on the radial distance $d$ and a single angular coordinate $\alpha$, we make the following assumptions:
 - only real-space solutions are considered, the contribution of the spherical Bessel function of the second kind $y_l(kd)$ is omitted
-- the azimuthal angle $\psi$ is eliminated by setting $m=0$
+- the azimuthal angle $\phi$ is eliminated by setting $m=0$
 
 This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpha$
 
@@ -81,7 +81,7 @@ where:
 - $z_{ln}$ is the n-th root of the spherical Bessel function, discretizing the wavenumber based on the boundary conditions
 - $c$ is a normalization constant related to the system size (cutoff radius)
 - $j_l \frac{z_{ln}}{c}d$ is the spherical Bessel function
-- $Y_l^0^ is the spherical harmonic for $m=0$ 
+- $Y_l^0$ is the spherical harmonic for $m=0$ 
 ​
  
 ​Fourier-Bessel representations are particularly effective at capturing spatial oscillations of quantities like the electron density. Since these basis functions naturally arise from the Schrödinger equation, they provide a framework that maintains the physical properties of the system, such as orthogonality and completeness, while ensuring that the wavefunction obeys boundary conditions.
