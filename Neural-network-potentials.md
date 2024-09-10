@@ -106,9 +106,9 @@ In order to compose a irreducible representation $X=I^X+A^X+S^X$ of a given vect
 $$
 A^X\equiv
 \begin{pmatrix}
-0 & \mathbf{v}_z & -\mathbf{v}_y\\
--\mathbf{v}_z & 0 & \mathbf{v}_x\\
-\mathbf{v}_y & -\mathbf{v}_x & 0
+0 & \mathbf{v}_z & -\mathbf{v}_y \\
+-\mathbf{v}_z & 0 & \mathbf{v}_x \\
+\mathbf{v}_y & -\mathbf{v}_x & 0 \\
 \end{pmatrix}
 $$,
 
