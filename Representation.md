@@ -48,7 +48,7 @@ The solution of this equation in spherical coordinates leads to a separation of 
 
 #### General Formulation
 
-The general form of the wave function in this representation, using spherical Bessel functions of the first and second kind $j_l(kd)$, respectivly $j_l(kd)$, and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
+The general form of the wave function in this representation, using spherical Bessel functions of the first and second kind $j_l(kd)$, respectivly $y_l(kd)$, and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
 
 $$
 \psi(d,\alpha, \phi) \sum_{l=0}^{\inf} \sum_{m=-l}^{l} (a_{l,m}j_{l}(kd) + b_{l,m}y_{l}(kd)) Y_{l}^{m}(\alpha, \phi)
