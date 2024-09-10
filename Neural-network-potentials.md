@@ -117,6 +117,9 @@ The radial basis functions are defined as $e_k^{RBF}(r_{ij})=e^{(-\beta_k(e^{-r_
 
 Now that we have the irreducible representation of displacement vectors and the radial basis functions, we can define the initial messages and update messages.
 
+$$X^{(ij)}=\phi(r_{ij})Z_{ij}(f_I^{(0)}I_0^{(ij)}+f_A^{(0)}A_0^{(ij)}+f_S^{(0)}S_0^{(ij)}),$$
+        where radial symmetry functions are mapped with linear layers: $f_I^{(0)}=W^I(\phi e^{RBF}(r_{ij}))+b^I$,\\ $f_A^{(0)}=W^A(\phi e^{RBF}(r_{ij}))+b^A$,\\ $f_S^{(0)}=W^S(\phi e^{RBF}(r_{ij}))+b^S$.
+
 ### ANI2x
 ### PhysNet
 Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
