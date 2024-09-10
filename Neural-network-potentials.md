@@ -22,7 +22,7 @@ During training, data is typically processed in batches of $M$ molecules. This r
 
 In every message-passing neural network (MPNN), there are two fundamental components: the message function and the update function.
 
-1. Message function: the message function computes the information passed between neighboring atoms. This function depends on both atomic features and pairwise distances, ensuring that atomic interactions are encoded.
+1. Message function: the message function computes the information passed between neighboring atoms. This function depends on both node  (e.g., atomic properties or learned feature vectors) and edge (e.g., pairwise distances between atoms) features, ensuring that atomic interactions are encoded.
 
 A general form of the message function is:
 
@@ -45,7 +45,7 @@ $$
 
 where:
 - $x_i^t$ is the current state of atom $i$ at iteration $t$
-- $\sum_{j\in N(i)} m_{i,j} is the sum of messages from neighboring atoms
+- $\sum_{j\in N(i)} m_{i,j}$ is the sum of messages from neighboring atoms
 - $U$ is any learnable operation that updates the atomic features
 
 Conceptually, message-passing neural networks operate by iteratively updating atomic feature vectors based on the messages received from neighboring atoms. The architecture of MPNNs can be further extended with various modifications, such as incorporating edge features (like radial symmetry functions), using attention mechanisms, or enforcing equivariance for modeling directional interactions.
