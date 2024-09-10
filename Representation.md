@@ -71,7 +71,8 @@ To simplify the expression to a form dependent only on the radial distance $d$ a
 - only real-space solutions are considered, the contribution of the spherical Bessel function of the second kind $y_l(kd)$ is omitted
 - the azimuthal angle $\psi$ is eliminated by setting $m=0$
 
-This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpyha$
+This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpha$
+
 $$
 \alpha_{SBF, ln}(d, \alpha) = \sqrt{\frac{2}{c^3j^2_{l+1}(z_{ln})}} jl(\frac{z_{ln}}{c}*d) Y_{l}^{0}(\alpha)
 $$ 
