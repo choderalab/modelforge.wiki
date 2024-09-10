@@ -104,15 +104,15 @@ Here, $I^X$ has only 1 degree of freedom and is invariant under rotations ($R\in
 In order to compose a irreducible representation $X=I^X+A^X+S^X$ of a given vector $\mathbf{v}\in \mathbb{R}^3$, specifically a displacement vector between an atom pair, we have the following definitions:
 
 $$ \begin{pmatrix}
-0 & \mathbf{v}_z & -\mathbf{v}_y \\
--\mathbf{v}_z & 0 & \mathbf{v}_x \\
-\mathbf{v}_y & -\mathbf{v}_x & 0 \\
-\end{pmatrix} $$,
+   0 & \mathbf{v}_z & -\mathbf{v}_y \\
+   -\mathbf{v}_z & 0 & \mathbf{v}_x \\
+   \mathbf{v}_y & -\mathbf{v}_x & 0 \\
+   \end{pmatrix} $$,
 
 and $X\equiv A+\mathbf{v}\otimes \mathbf{v}$.
 
 $$ \begin{pmatrix} 
-   0 & \mathbf{v}_z & c \\
+   0 & \mathbf{v}_z & -\mathbf{v}_y \\
    c & e & f \\
    g & h & i \\
    \end{pmatrix} $$
