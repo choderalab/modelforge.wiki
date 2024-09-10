@@ -74,7 +74,7 @@ To simplify the expression to a form dependent only on the radial distance $d$ a
 This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpha$
 
 $$
-\tilde{a}_{SBF, l,n}(d, \alpha) = \sqrt{\frac{2}{c^3j^2_{l+1}(z_{l,n})}} j_{l}(\frac{z_{l,n}}{c}\cdot d) Y_{l}^{0}(\alpha)
+\tilde{a}\_{SBF, l,n}(d, \alpha) = \sqrt{\frac{2}{c^3j^2_{l+1}(z_{l,n})}} j_{l}(\frac{z_{l,n}}{c}\cdot d) Y_{l}^{0}(\alpha)
 $$ 
 
 where:
