@@ -103,11 +103,14 @@ $$X=\frac{1}{3}Tr(X)I+\frac{1}{2}(X-X^T)+\frac{1}{2}(X+X^T-\frac{2}{3}Tr(X)I)\eq
 Here, $I^X$ has only 1 degree of freedom and is invariant under rotations ($R\in SO(3), c=Rc$) as a scalar; $A^X$ has 3 independent components as a anti-symmetric tensor and rotates as a vector ($R\in SO(3), \mathbf{v}'=R\cdot \mathbf{v}$); $S^X$ is a traceless symmetric matrix with 5 independent components and rotates like a rank-2 tensor ($R\in SO(3), T'=RTR^T$).
 In order to compose a irreducible representation $X=I^X+A^X+S^X$ of a given vector $\mathbf{v}\in \mathbb{R}^3$, specifically a displacement vector between an atom pair, we have the following definitions:
 
-$$ A^X\equiv \begin{pmatrix}
+$$ 
+A^X\equiv \begin{pmatrix}
    0 & \mathbf{v}_z & -\mathbf{v}_y \\
    -\mathbf{v}_z & 0 & \mathbf{v}_x \\
    \mathbf{v}_y & -\mathbf{v}_x & 0 \\
-   \end{pmatrix} $$
+   \end{pmatrix} 
+$$
+
 
 and $X\equiv A+\mathbf{v}\otimes \mathbf{v}$.
 
