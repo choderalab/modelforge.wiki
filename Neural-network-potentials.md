@@ -129,7 +129,7 @@ $$X^{(i)}\leftarrow f_I^{(i)}W^II^{(i)}+f_A^{(i)}W^AA^{(i)}+f_S^{(i)}W^SS^{(i)}$
 
 Update:
 
-$$X^{(i)}\leftarrow X^{(i)}/(\norm(X^{(i)})+1), Y=W^II^{(i)}+W^AA^{(i)}+W^SS^{(i)}$$
+$$X^{(i)}\leftarrow X^{(i)}/(\norm{X^{(i)}}+1), Y=W^II^{(i)}+W^AA^{(i)}+W^SS^{(i)}$$
 
 $$f_I^{(ij)}, f_A^{(ij)}, f_S^{(ij)}=\phi(r_{ij})SiLU(MLP(e^{RBF}r_{ij}))$$
 
