@@ -57,12 +57,12 @@ $$
 where:
 
 - $d$ is the radial distance
-- $\alpha$ and $\psi$ are the angular coordinates in spherical coordinates (polar and azimuthal angles, respectively)
+- $\alpha$ and $\phi$ are the angular coordinates in spherical coordinates (polar and azimuthal angles, respectively)
 - $l$ is the orbital/angular momentum quantum number
 - $m$ is the magnetic quantum number, ranging from -l to l
 - $k$ is the wavenumber, related to the spatial frequency or energy of the system
-- $a_{lm}$ are coefficients that scale the spherical Bessel functions and are typically determined through boundary conditions or fitting to data
-- $j_l(kd)$ is the spherical Bessel function of the first kind, representing the radial dependence.
+- $a_{l,m}$ and $b_{l,m}$ are coefficients that scale the spherical Bessel functions and are typically determined through boundary conditions or fitting to data
+- $j_l(kd)$ and $y_l(kd)$ is the spherical Bessel function of the first and second kind, representing the radial dependence.
 - $Y_l^m(\alpha, \phi)$ are the spherical harmonics, which describe the angular part of the wave function.
 
 #### Simplification to 2D Spherical Fourier-Bessel Basis
