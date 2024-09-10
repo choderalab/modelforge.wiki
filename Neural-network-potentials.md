@@ -117,8 +117,30 @@ The radial basis functions are defined as $e_k^{RBF}(r_{ij})=e^{(-\beta_k(e^{-r_
 
 Now that we have the irreducible representation of displacement vectors and the radial basis functions, we can define the initial messages and update messages.
 
+Initialization:
+
 $$X^{(ij)}=\phi(r_{ij})Z_{ij}(f_I^{(0)}I_0^{(ij)}+f_A^{(0)}A_0^{(ij)}+f_S^{(0)}S_0^{(ij)}),$$
-        where radial symmetry functions are mapped with linear layers: $f_I^{(0)}=W^I(\phi e^{RBF}(r_{ij}))+b^I$,\\ $f_A^{(0)}=W^A(\phi e^{RBF}(r_{ij}))+b^A$,\\ $f_S^{(0)}=W^S(\phi e^{RBF}(r_{ij}))+b^S$.
+
+where radial symmetry functions are mapped with linear layers: $f_I^{(0)}=W^I(\phi e^{RBF}(r_{ij}))+b^I$,\\ $f_A^{(0)}=W^A(\phi e^{RBF}(r_{ij}))+b^A$,\\ $f_S^{(0)}=W^S(\phi e^{RBF}(r_{ij}))+b^S$.
+
+$$f_I^{(i)}, f_A^{(i)}, f_S^{(i)}=SiLU(MLP(LayerNorm(Tr(X^TX))))$$
+
+$$X^{(i)}\leftarrow f_I^{(i)}W^II^{(i)}+f_A^{(i)}W^AA^{(i)}+f_S^{(i)}W^SS^{(i)}$$
+
+Update:
+
+$$X^{(i)}\leftarrow X^{(i)}/(\norm(X^{(i)})+1), Y=W^II^{(i)}+W^AA^{(i)}+W^SS^{(i)}$$
+
+$$f_I^{(ij)}, f_A^{(ij)}, f_S^{(ij)}=\phi(r_{ij})SiLU(MLP(e^{RBF}r_{ij}))$$
+
+$$M^{(ij)}=f_I^{(ij)}I^{(j)}+f_A^{(ij)}A^{(j)}+f_S^{(ij)}S^{(j)}, M^{(i)}=\Sum M^{(ij)}$$
+
+$I^{(i)}, I^{(i)}, I^{(i)}$ are calculated from the normalized irreducible decomposition of $Y^{(i)}M^{(i)}+M^{(i)}Y^{(i)}$.
+
+Now update $Y^{(i)}$ and then $X^{(i)}$:
+
+$$Y^{(i)}\leftarrow W^II^{(i)}+W^AA^{(i)}+W^SS^{(i)}, X^{(i)}\leftarrow X^{(i)}+\Delta X^{(i)}=X^{(i)}+Y^{(i)}(Y^{(i)})^2$$
+
 
 ### ANI2x
 ### PhysNet
