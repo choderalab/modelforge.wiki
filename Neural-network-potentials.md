@@ -113,8 +113,8 @@ and $X\equiv A+\mathbf{v}\otimes \mathbf{v}$.
 
 $$ \begin{pmatrix} 
    0 & \mathbf{v}_z & -\mathbf{v}_y \\
-   c & e & f \\
-   g & h & i \\
+   -\mathbf{v}_z & 0 & \mathbf{v}_x \\
+   \mathbf{v}_y & -\mathbf{v}_x & 0 \\
    \end{pmatrix} $$
 
 The radial basis functions are defined as $e_k^{RBF}(r_{ij})=e^{(-\beta_k(e^{-r_{ij}}-\mu_k)^2)}$, where $\beta_k=(2d^{-1}(1-exp(-r_c)))^{-2}$ (constant for any k), and $\mu_k=\frac{k}{K}(1-exp(-r_c)) + exp(-r_c)$ (K is the dimension of the radial basis set).
