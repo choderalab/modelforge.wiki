@@ -141,6 +141,8 @@ Now update $Y^{(i)}$ and then $X^{(i)}$:
 
 $$Y^{(i)}\leftarrow W^II^{(i)}+W^AA^{(i)}+W^SS^{(i)}, X^{(i)}\leftarrow X^{(i)}+\Delta X^{(i)}=X^{(i)}+Y^{(i)}(Y^{(i)})^2$$
 
+For futher details, refer to the [TensorNet arXiv paper](https://arxiv.org/abs/2306.06482).
+
 
 ### ANI2x
 ### PhysNet
