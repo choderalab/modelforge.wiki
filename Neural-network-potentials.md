@@ -6,7 +6,6 @@ The goal of ModelForge's NNP initiative is to streamline computational chemistry
 ## Initial Selection of NNPs
 We have selected several state-of-the-art NNP models that excel in inference speed, training efficiency, and adaptability for systematic refinement. These include SchNet, PaiNN, SAKEE, TensorNet, AimNet2, PhysNet, DimNet++, and ANI2x.
 
-
 ## Structure of a neural network potential
 
 Each of the implemented networks can be separated in three modules with distinct responsibilities:
@@ -18,11 +17,7 @@ Each of the implemented networks can be separated in three modules with distinct
  <img src="https://github.com/user-attachments/assets/b8f829f8-3273-4743-ad1f-02a6d6672f96" width="400">
 </p>
  
-Many neural networks represent a batch of input data as (N,M,3) tensors --- $N$ systems (typically molecules) with $M$ atoms and the 3 cartesian coordinates for each atom. A similar structure represents the atomic species; in that case, an (N,M,1) tensor is used ($N$ systems, $M$ atoms, and 1 dimension for the atomic number.
-A given batch size (e.g., 64) and the maximum number of atoms in any dataset system (e.g., 250) results in a (64,250,3) tensor for **all** batches.
-Since the number of atoms $N$ is typically not constant across the different systems (molecules), the (N,M,3) tensor is padded with default values.
-In this package, we have decided against such an approach because allocating tensors with default values is inefficient, and correct masking of the padded values can become nontrivial.
-The coordinate/species tensor in `modelforge` for a single batch with $M$ molecules has shape ($N\cdto M, 3)$ and, respectively, $(N\cdot M, 1)$.   
+During training, data is typically batched ($M$ molecules are combined and passed to the network). For the network to work with batched data no change in the architecture is need. The meaning of $N$ (number of atoms) changes though. For a single molecule, $N$ represents the number of atoms in the molecule, if a batch of molecules is passed $N$ represents the total number of atoms in the batch, i.e. $\sum_{m=1}^{M}N_m$. It is then the neighbor lists responsibility to generate atom pair indices (i,j) such that only atoms within the same molecule form pairs.
 
 ## Implemented potentials
 
