@@ -48,7 +48,7 @@ The solution of this equation in spherical coordinates leads to a separation of 
 
 #### General Formulation
 
-The general form of the wave function in this representation, using spherical Bessel functions of the first and second kind $j_l(kd)$, respectivly $y_l(kd)$, and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
+The general form of the wave function in this representation, using spherical Bessel functions of the first and second kind $j_l(kd)$, respectivly $y_l(kd)$, and spherical harmonics $Y_l^m(\alpha, \phi)$ is 
 
 $$
 \psi(d,\alpha, \phi) \sum_{l=0}^{\inf} \sum_{m=-l}^{l} (a_{l,m}j_{l}(kd) + b_{l,m}y_{l}(kd)) Y_{l}^{m}(\alpha, \phi)
@@ -68,8 +68,8 @@ where:
 #### Simplification to 2D Spherical Fourier-Bessel Basis
 
 To simplify the expression to a form dependent only on the radial distance $d$ and a single angular coordinate $\alpha$, we make the following assumptions:
-- only real-space solutions are considered, the contribution of the spherical Bessel function of the second kind $y_l(kd)$ is omitted
-- the azimuthal angle $\phi$ is eliminated by setting $m=0$
+- by setting b_{l,m} to zero 
+- by setting $m=0$ to obtain only real space solutions of the spherical harmonics (and map to 2D space)
 
 This leads to the following 2D spherical Fourier-Bessel basis, where the function depends only on $d$ and $\alpha$
 
