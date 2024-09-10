@@ -129,11 +129,11 @@ $$X^{(i)}\leftarrow f_I^{(i)}W^II^{(i)}+f_A^{(i)}W^AA^{(i)}+f_S^{(i)}W^SS^{(i)}$
 
 Update:
 
-$$X^{(i)}\leftarrow X^{(i)}/(\norm{X^{(i)}}+1), Y=W^II^{(i)}+W^AA^{(i)}+W^SS^{(i)}$$
+$$X^{(i)}\leftarrow X^{(i)}/(\lVert X^{(i)}\rVert+1), Y=W^II^{(i)}+W^AA^{(i)}+W^SS^{(i)}$$
 
 $$f_I^{(ij)}, f_A^{(ij)}, f_S^{(ij)}=\phi(r_{ij})SiLU(MLP(e^{RBF}r_{ij}))$$
 
-$$M^{(ij)}=f_I^{(ij)}I^{(j)}+f_A^{(ij)}A^{(j)}+f_S^{(ij)}S^{(j)}, M^{(i)}=\Sum M^{(ij)}$$
+$$M^{(ij)}=f_I^{(ij)}I^{(j)}+f_A^{(ij)}A^{(j)}+f_S^{(ij)}S^{(j)}, M^{(i)}=\sum M^{(ij)}$$
 
 $I^{(i)}, I^{(i)}, I^{(i)}$ are calculated from the normalized irreducible decomposition of $Y^{(i)}M^{(i)}+M^{(i)}Y^{(i)}$.
 
