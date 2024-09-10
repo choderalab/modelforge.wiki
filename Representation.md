@@ -78,9 +78,9 @@ $$
 $$ 
 
 where:
-- $z_{ln}$ is the n-th root of the spherical Bessel function, discretizing the wavenumber based on the boundary conditions
+- $z_{l,n}$ is the n-th root of the spherical Bessel function, discretizing the wavenumber based on the boundary conditions
 - $c$ is a normalization constant related to the system size (cutoff radius)
-- $j_{l} \frac{z_{ln}}{c}d$ is the spherical Bessel function
+- $j_{l} (\frac{z_{l,n}}{c}) \cdot d$ is the spherical Bessel function
 - $Y_l^0$ is the spherical harmonic for $m=0$ 
 ​
  
