@@ -104,20 +104,20 @@ Here, $I^X$ has only 1 degree of freedom and is invariant under rotations ($R\in
 In order to compose a irreducible representation $X=I^X+A^X+S^X$ of a given vector $\mathbf{v}\in \mathbb{R}^3$, specifically a displacement vector between an atom pair, we have the following definitions:
 
 $$
-A^X\equiv \begin{bmatrix}
+A^X\equiv \begin{pmatrix}
 0 & \mathbf{v}_z & -\mathbf{v}_y \\
 -\mathbf{v}_z & 0 & \mathbf{v}_x \\
 \mathbf{v}_y & -\mathbf{v}_x & 0 \\
-\end{bmatrix} 
+\end{pmatrix} 
 $$,
 
 and $X\equiv A+\mathbf{v}\otimes \mathbf{v}$.
 
-$$ \begin{bmatrix} 
+$$ \begin{pmatrix} 
    a & b & c \\
    c & e & f \\
    g & h & i \\
-   \end{bmatrix} $$
+   \end{pmatrix} $$
 
 The radial basis functions are defined as $e_k^{RBF}(r_{ij})=e^{(-\beta_k(e^{-r_{ij}}-\mu_k)^2)}$, where $\beta_k=(2d^{-1}(1-exp(-r_c)))^{-2}$ (constant for any k), and $\mu_k=(1-exp(-r_c))/K * k + exp(-r_c)$ (K is the dimension of the radial basis set).
 
