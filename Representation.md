@@ -13,7 +13,7 @@ The radial symmetry function, often denoted as $G_2$, captures pairwise correlat
 
 
 $$
-G_2^i = \sum_{j}  e^{-\mu( R_{ij} - R_{s})^2} f_c(R_{ij}),
+G_{2, s}^i = \sum_{j}  e^{-\mu_{s}( R_{ij} - R_{s})^2} f_c(R_{ij}),
 $$
 
 where $R_{ij}$ is the distance between atoms $i$ and $j$, and $\mu$ and $R_s$ are parameters that control the width and position of the Gaussian. The cutoff function $f_c(R_{ij})$ ensures that interactions smoothly decay to zero as the distance approaches $r_c$, thereby limiting the computational expense and enforcing locality in the interactions.
@@ -24,7 +24,7 @@ where $R_{ij}$ is the distance between atoms $i$ and $j$, and $\mu$ and $R_s$ ar
 Angular symmetry functions, such as $G_3$, capture three-body correlations by considering the relative angles between triplets of atoms in the local environment. The general form of the angular function is:
 
 $$
-G_{3}^{i} = \sum_j \sum_{k\ne j} (1+\lambda cos\theta_{ijk}) e^{-\mu(R_{ij}^{2}+R_{ik}^{2}+R_{jk}^{2})} f_{c}(R_{ij})f_{c}(R_{ik})
+G_{3}^{i} = \sum_j \sum_{k\ne j} (1+\lambda cos\theta_{ijk}) e^{-\mu_{s}(R_{ij}^{2}+R_{ik}^{2}+R_{jk}^{2})} f_{c}(R_{ij})f_{c}(R_{ik})
 $$
 
 where $\theta_{ijk}$ is the bond angle formed by atoms $i$, $j$, and $k$, and $\lambda$ and $\mu$ are tunable parameters that control the strength of angular correlations. This function encodes higher-order interactions, complementing the radial function in fully describing the local atomic environment.
@@ -37,7 +37,7 @@ For further reading: Imbalzano, Giulio, Andrea Anelli, Sinja Klees, J. Örg Behl
 
 ## Fourier-Bessel Representations
 
-To capture electronic structure more explicitly, Fourier-Bessel functions have emerged as a promising alternative. These functions form an invariant basis set for representing the electron density in a system, making them well-suited for modeling properties derived from quantum mechanical calculations like density functional theory (DFT). The spherical Bessel functions are solutions to the Schrödinger equation under a zero potential $V(r)$, satisfying the Helmholtz equation:
+To capture electronic structure more explicitly, Fourier-Bessel functions have emerged as a promising alternative. These functions form an invariant basis set for representing the wavefunction of a system, making them well-suited for modeling properties derived from quantum mechanical calculations like density functional theory (DFT). The spherical Bessel functions are part of the solutions to the Schrödinger equation under a zero potential $V(r)$, satisfying the Helmholtz equation:
 
 $$
 \nabla^2 + k^{2}\psi(d) = 0.
@@ -48,10 +48,10 @@ The solution of this equation in spherical coordinates leads to a separation of 
 
 #### General Formulation
 
-The general form of the wave function in this representation, using spherical Bessel functions of the first kind $j_l(kd)$ and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
+The general form of the wave function in this representation, using spherical Bessel functions of the first and second kind $j_l(kd)$, respectivly $j_l(kd)$, and spherical harmonics $Y_l^M(\alpha, \phi)$ is 
 
 $$
-\psi(d,\alpha, \phi) \sum_{l=0}^{\inf} \sum_{m=-l}^{l} (a_{lmjl}(kd) + b_{lmjl}(kd)) Y_{l}^{m}(\alpha, \phi)
+\psi(d,\alpha, \phi) \sum_{l=0}^{\inf} \sum_{m=-l}^{l} (a_{l,m}j_{l}}(kd) + b_{l,m}y_{l}}(kd)) Y_{l}^{m}(\alpha, \phi)
 $$
 
 where:
