@@ -50,8 +50,6 @@ where:
 
 Conceptually, message-passing neural networks operate by iteratively updating atomic feature vectors based on the messages received from neighboring atoms. The architecture of MPNNs can be further extended with various modifications, such as incorporating edge features (like radial symmetry functions), using attention mechanisms, or enforcing equivariance for modeling directional interactions.
 
-
-
 ## Implemented potentials
 
 We have selected several state-of-the-art NNP models with great inference speed, training efficiency, and adaptability for systematic refinement. These include SchNet, PaiNN, SAKE, TensorNet, AimNet2, PhysNet, DimNet++, and ANI2x.
@@ -89,11 +87,9 @@ PaiNN uses message-passing to exchange information between atoms, leveraging bot
 **Message function**: In PaiNN, the message-passing mechanism involves both scalar and vector components. Each atom $i$ has both scalar features $s_i$ and vector features $\vec{v}_i$. The scalar message function is equivalent to the SchNet message function and wont be repeated here. The vector message function for an atom pair $(i,j)$ can be written as:
 
 $$
+m_{i,j} = \vec{v}_j \odot \psi_{v}^{v} \odot W_{v,v}(||\vec{r}_{i,j}||) + \psi_{v}^{s}(s_j)
+$$
 
-
-$$ m_{i}^{t+1} = \sum_{k\in N(i)} M_{t}(s_{i}^{t},\vec{v_{j}^{t}},\vec{v_{i}^{t},s_{j}^{t}},\vec{r_{i,j}}) $$
-
-$$ s_{i}^{t+1} = U_{t}(s_{i}^{t}, m_{i}^{t+1}) $$
 
 The message at time $t$ consists of a scalar $\Delta s_i^m$ and equivariant vector contribution $\Delta \vec{v}^m_i$.
 The residual scalar message function has the same for as SchNet, using a feature-wise, continuous filter convolution:
