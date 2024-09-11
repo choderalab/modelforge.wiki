@@ -62,14 +62,10 @@ One of the earliest 2nd generation deep neural networks, `SchNet,` includes many
 **Message function**: The message function for atom pair (i,j) is:
 
 $$
-m_{i,j} = W(d_{i,j} \odot x_j
+m_{i,j} = W(d_{i,j}) \odot x_j
 $$
 
 with $W(d_{i,j})$ as continuous filter function that depends on the distance $d_{i,j}$ between atom $i$ and $j$, $x_j$ as the current atomic feature vector of atom $j$ and $\odot$ as the element-wise multiplication.
-
-$$
-W(d_{i,j} = \sum_k \phi_k(d_{i,j} \cdot w_k
-$$
 
 **Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
 
@@ -90,7 +86,7 @@ The network is an equivariant graph neural network designed to model atomic inte
 
 PaiNN uses message-passing to exchange information between atoms, leveraging both scalar and vector features. The network is equivariant under rotations, meaning it maintains proper scalar and vector quantities transformations during input rotations.
 
-**Message function**: In PaiNN, the message-passing mechanism involves both scalar and vector components. Each atom $i$ has both scalar features $s_i$ and vector features $\vec{v}_i$. The scalar message function is equivalent to the SchNet message function and wont be repeated here, below the vector message function for an atom pair $(i,j)$ can be written as:
+**Message function**: In PaiNN, the message-passing mechanism involves both scalar and vector components. Each atom $i$ has both scalar features $s_i$ and vector features $\vec{v}_i$. The scalar message function is equivalent to the SchNet message function and wont be repeated here. The vector message function for an atom pair $(i,j)$ can be written as:
 
 $$
 
