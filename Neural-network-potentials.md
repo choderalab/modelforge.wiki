@@ -59,28 +59,41 @@ We have selected several state-of-the-art NNP models with great inference speed,
 ### SchNet
 One of the earliest 2nd generation deep neural networks, `SchNet,` includes many ideas that are still relevant. The network is based on pairwise distances and is invariant under the Euclidean group. The `SchNet` architecture uses a learnable atom embedding for each atom based on its atomic number $Z$. Interactions are modeled using a continuous-filter convolution layer $W$. The network can be classified as a graph neural network using learned embeddings and message passing to model atom interactions based on interatomic distances.
 
-The message function for atom pair (i,j) is:
+**Message function**: The message function for atom pair (i,j) is:
 
 $$
 m_{i,j} = W(d_{i,j} \odot x_j
 $$
 
-with $W$ as
+with $W(d_{i,j})$ as continuous filter function that depends on the distance $d_{i,j}$ between atom $i$ and $j$, $x_j$ as the current atomic feature vector of atom $j$ and $\odot$ as the element-wise multiplication.
 
 $$
 W(d_{i,j} = \sum_k \phi_k(d_{i,j} \cdot w_k
 $$
 
+**Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
+
+$$
+x_i^{t+1} = f_\text{update} (x_i^t + \sum_{j \in N(i)} m_{i,j}),
+$$ 
+
+where:
+- x_i^t is the atomic feature vector of atom $i$ at iteration $t$
+- $N(i)$ denotes the neighborhood of atom $i$ with cutoff $r_c$
+- $f_\text{update}$ is a learnable function
+
 Further details are given in the publication: Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
 
-### PaiNN
+### PaiNN (Polarizable Interaction Neural Network) 
 
-The network can be classified as an (under the orthogonal group) equivariant graph neural network using learned embeddings and message passing to model atom interactions based on interatomic distances. It uses equivariant interactions in cartesian space to construct its messages.
+The network is an equivariant graph neural network designed to model atomic interactions based on interatomic distances and directional information.
 
-Generally speaking, a message-passing neural network models particles or atoms as nodes and models the interaction along edges as the repeated exchange of messages followed by an update of the node features (state).
-Typically, a node ($i$) is fully connected within a local neighborhood $N(i) = { j | ||\vec{r_ij}|| < r_{\text{cut}} }$.
+PaiNN uses message-passing to exchange information between atoms, leveraging both scalar and vector features. The network is equivariant under rotations, meaning it maintains proper scalar and vector quantities transformations during input rotations.
 
-To define a message-passing neural network, it is helpful to first look at how a node state $s_i$ is updated using a message $m_i$.
+**Message function**: In PaiNN, the message-passing mechanism involves both scalar and vector components. Each atom $i$ has both scalar features $s_i$ and vector features $\vec{v}_i$. The scalar message function is equivalent to the SchNet message function and wont be repeated here, below the vector message function for an atom pair $(i,j)$ can be written as:
+
+$$
+
 
 $$ m_{i}^{t+1} = \sum_{k\in N(i)} M_{t}(s_{i}^{t},\vec{v_{j}^{t}},\vec{v_{i}^{t},s_{j}^{t}},\vec{r_{i,j}}) $$
 
