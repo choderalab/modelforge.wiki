@@ -80,23 +80,42 @@ Further details are given in the publication: Schütt, K. T., H. E. Sauceda, P. 
 
 ### PaiNN (Polarizable Interaction Neural Network) 
 
-The network is an equivariant graph neural network designed to model atomic interactions based on interatomic distances and directional information.
+PaiNN is an equivariant graph neural network designed to model atomic interactions by considering interatomic distances and directional information. This architecture allows PaiNN to predict properties that depend on scalar values (such as energy) and tensorial quantities (such as forces and dipole moments), all while ensuring the model respects the fundamental symmetries of physical space.
 
-PaiNN uses message-passing to exchange information between atoms, leveraging both scalar and vector features. The network is equivariant under rotations, meaning it maintains proper scalar and vector quantities transformations during input rotations.
+PaiNN employs a message-passing mechanism that exchanges information between atoms, using both scalar and vector features. Each atom $i$ is represented by:
+- scalar feature $s_i$
+- vector features $\vec{v}_i$, used to model directional information (e.g., dipoles).
 
-**Message function**: In PaiNN, the message-passing mechanism involves both scalar and vector components. Each atom $i$ has both scalar features $s_i$ and vector features $\vec{v}_i$. The scalar message function is equivalent to the SchNet message function and wont be repeated here. The vector message function for an atom pair $(i,j)$ can be written as:
+**Message function**: While the scalar message-passing mechanism is identical to that of SchNet, PaiNN introduces an additional vector message-passing mechanism to handle directional interactions. For a given atom pair $(i,j)$, the vector message function is expressed as:
 
 $$
-m_{i,j} = \vec{v}_j \odot \psi_{v}^{v} \odot W_{v,v}(||\vec{r}_{i,j}||) + \psi_{v}^{s}(s_j)
+m_{i,j} = \vec{v}_j \odot \phi_v^v \odot W\_{v,v}(\lVert\vec{r}\_{i,j}\rVert) + \phi_v^s(s_j) \odot W\_{v,s}(\lVert\vec{r}\_{i,j}\rVert) \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}
 $$
 
+with
+- $\vec{v}_j$ as the vector feature of atom j
+- $s_j$ as the scalar feature of atom j
+- $\vec{r_{i,j}}$ as the displacement vector from atom $i$ to atom $j$
+- $\phi_v^v$ and $\phi_v^s$ are learned representation of the scalar features, encoding information about atomic identities or environments
+- $W_{v,v}$ and $W_{v,s}$ are distance-dependent filter for vector or scalar components, modulating interactions based on distances
 
-The message at time $t$ consists of a scalar $\Delta s_i^m$ and equivariant vector contribution $\Delta \vec{v}^m_i$.
-The residual scalar message function has the same for as SchNet, using a feature-wise, continuous filter convolution:
+Note that the first term of this equation ($\phi_v^v \odot W\_{v,v}$) is conceptually similar to the SchNet message function, but applied to vector features. It performs a component-wise modulation of the vector feature $\vec{v_j}$ using a learned scalar transformation and a distance filter. The second term (\phi_v^s(s_j) \odot W\_{v,s}(\lVert\vec{r}\_{i,j}\rVert) \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}) introduces directional information into the vector message.
 
-$$ \Delta s_i^m = (\phi_s(s) * W_s)_i = \sum_j \phi_s(s_j) \odot W_s(||\vec{r}_ij||) $$
+**Update function**: The update function for the vector feature in PaiNN follows a similar form to other message-passing networks. The total message $\Delta \vec{v}_i^m)$ is obtained by summing the pairwise messages from all neighboring atoms $j$:
 
+$$
+\Delta \vec{v}\_i^m = \sum_{j \in N(i)} m_{i,j}
+$$
 
+where $N(i)$ represents the neighborhood of atom $i$ defined by a cutoff radius $r_c$. ​Once the total message is computed, the vector feature of atom $i$ 
+
+$$
+\vec{v}_i^{t+1} = U_v (\vec{v}_i^t + \Delta \vec{v}_i^m)
+$$
+
+where:
+- $\vec{v}_i^t$ is the feature of atom $i$ at iteration $t$
+- $U_v$ is a learnable update function that processes the accumulated message and outputs the updated vector feature
 
 For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and Michael Gastegger. 2021. “Equivariant Message Passing for the Prediction of Tensorial Properties and Molecular Spectra.”
 
