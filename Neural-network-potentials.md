@@ -119,6 +119,27 @@ where:
 
 For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and Michael Gastegger. 2021. “Equivariant Message Passing for the Prediction of Tensorial Properties and Molecular Spectra.”
 
+### AimNet2 
+
+AIMNet2 is a third-generation atoms-in-molecules neural network potential (NNP) designed for high generalizability across a broad range of organic species. The architecture extends the capabilities of traditional machine learning interatomic potentials (MLIPs) by incorporating both short-range ML-parameterized terms and long-range physics-based interactions, such as electrostatics and dispersion. AIMNet2 can handle systems composed of up to 14 chemical elements, including charged species, making it versatile for applications in both molecular and macromolecular simulations.
+
+In AIMNet2, the message-passing framework is at the core of the network’s ability to capture atomic interactions. The atomic embeddings, which initially depend on the atomic number, are updated iteratively during each message-passing step to refine the chemical environment representation. Both scalar and vector embeddings are used to describe atomic features.
+
+**Message function**: The message function in AIMNet2 includes both radial and vector embeddings. For each atom pair $(i, j)$, the scalar part of the message is constructed as:
+
+$$
+m_{i,j)^s = \sum g_{i,j}s_jW_s(\lVert r_{i,j} \rVert)
+$$
+
+with:
+- $g_{i,j}$ as radial symmetry basis functions
+- $s_j$ as scalar embedding of atom $j$
+- $W_{s}$ as distance-dependent weight function
+
+The vector features are calculated as 
+
+
+
 ### TensorNet
 TensorNet is a 3rd generation neural network potential (NNP) that is able to capture up to rank-2 tensor properties of an atomic system. The centeral idea of TensorNet is the irreducible tensor decomposition and the corresponding Cartesian tensor representation. For any rank-2 tensor $X$ defined on $\mathbb{R}^3$, the irreducible decomposition writes:
 
