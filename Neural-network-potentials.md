@@ -216,6 +216,11 @@ where:
 
 Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
 
+### DimNet++
+
+[coming soon]
+
+
 
 ### TensorNet
 TensorNet is a 3rd generation neural network potential (NNP) that is able to capture up to rank-2 tensor properties of an atomic system. The central idea of TensorNet is the irreducible tensor decomposition and the corresponding Cartesian tensor representation. For any rank-2 tensor $X$ defined on $\mathbb{R}^3$, the irreducible decomposition writes:
