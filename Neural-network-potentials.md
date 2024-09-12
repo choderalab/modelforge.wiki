@@ -104,7 +104,7 @@ with
 - $\vec{v}_j \in \mathbb{R}^{3xF}$ as the vector feature of atom j
 - $s_j \in \mathbb{R^F}$ as the scalar embedding (feature) of atom j
 - $\vec{r_{i,j}}\in \mathbb{R^3}$ as the displacement vector from atom $i$ to atom $j$
-- $\phi_v^v$ and $\phi_v^s$ are learned representation of the scalar features, encoding information about atomic identities or environments
+- $\phi_v^v\in \mathbb{R^F}$ and $\phi_v^s\in \mathbb{R^F}$ are learned representation of the scalar features, encoding information about atomic identities or environments
 - $W_{v,v}$ and $W_{v,s}$ are distance-dependent filter for vector or scalar components, modulating interactions based on distances
 
 Note that the first term of this equation ($\phi_v^v \odot W\_{v,v}$) is conceptually similar to the SchNet message function, but applied to vector features. It performs a component-wise modulation of the vector feature $\vec{v_j}$ using a learned scalar transformation and a distance filter. The second term (\phi_v^s(s_j) \odot W\_{v,s}(\lVert\vec{r}\_{i,j}\rVert) \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}) introduces directional information into the vector message.
@@ -141,8 +141,8 @@ m_{i,j}^s = g(d_{i,j}) \odot s_j
 $$
 
 with:
-- $g(d_{i,j}) \in \mathbb{R}^K$ as radial symmetry basis function
-- $s_j \in \mathbb{R}^L$ as the scalar embedding of atom $j$
+- $g(d_{i,j}) \in \mathbb{R}^L$ as radial symmetry basis function depending on the distance $d_{i,j}$
+- $s_j \in \mathbb{R}^F$ as the scalar embedding of atom $j$
 
 The vector features are calculated as 
 
@@ -165,8 +165,20 @@ $$
 $$
 
 where:
-- $\vec{v}\_i^t \in \mathbb{R}$
-- $\vec{m}\_{i,j}^t \in \mathbb{R}$
+- $\vec{v}\_i^t \in \mathbb{R}^{3xF} is the vector feature of atom $i$ at iteration $t$
+- $m\_{i,j}^v \in \mathbb{R}^{3xF}$ is the vector message from atom $j$ to atom $i$
+- $U_v$ is a learnable update function that processes the accumulated message
+
+The scalar feature vector is updated similarly, resiting in:
+
+$$
+s_i^{t+1} = U_s(s_{i}^t + \sum_{j \in N(i)} m_{i,j}^s
+$$
+
+where
+- $s_i^t \in  \mathbb{R}^F$ is the scalar feature  of atom $i$ at iteration $t$
+- $m_{i.j}^s \in  \mathbb{R}^F is the scalar message from atom $j$ to atom $i$
+
 
 
 ### PhysNet (Physically Informed Neural Network)
@@ -201,6 +213,8 @@ where:
 - $N(i)$ is the set of neighbors of atom $i$ within a specified cutoff distance
 - $m_{i,j}$ is the message received from atom $j$
 - $U$ is the update function, a learnable transformation applied to the aggregated messages.
+
+Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
 
 
 ### TensorNet
@@ -253,8 +267,3 @@ For futher details, refer to the [TensorNet arXiv paper](https://arxiv.org/abs/2
 
 
 ### ANI2x
-### PhysNet
-Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
-
-PhysNet is a 3rd generation deep neural network potential designed to predict energies, forces and dipole moments.
-It represents its environment using atom-centered symmetry functions and models atom interaction with message-passing and learnable attention masks. 
