@@ -101,7 +101,7 @@ m_{i,j} = \vec{v}_j \odot \phi_v^v \odot W\_{v,v}(\lVert\vec{r}\_{i,j}\rVert) + 
 $$
 
 with
-- $\vec{v}_j \in \mathbb{R^}^{3xF}$ as the vector feature of atom j
+- $\vec{v}_j \in \mathbb{R}^{3xF}$ as the vector feature of atom j
 - $s_j \in \mathbb{R^F}$ as the scalar embedding (feature) of atom j
 - $\vec{r_{i,j}}\in \mathbb{R^3}$ as the displacement vector from atom $i$ to atom $j$
 - $\phi_v^v$ and $\phi_v^s$ are learned representation of the scalar features, encoding information about atomic identities or environments
@@ -167,6 +167,40 @@ $$
 where:
 - $\vec{v}\_i^t \in \mathbb{R}$
 - $\vec{m}\_{i,j}^t \in \mathbb{R}$
+
+
+### PhysNet (Physically Informed Neural Network)
+
+PhysNet is a neural network architecture designed for the prediction of energies, forces, and dipole moments of molecular systems. It incorporates both short-range machine-learned interactions and long-range physics-based terms such as Coulomb interactions. This makes PhysNet particularly suitable for capturing a variety of chemical environments, including those with significant long-range interactions such as non-covalent complexes and charged systems.
+
+**Message function**: PhysNet (an invariant, 3rd generation network) uses a message-passing scheme similar to other graph neural networks (GNNs), where atomic features are iteratively updated by exchanging information between neighboring atoms. For each pair of atoms $(i,j)$, the message function depends on the interatomic distance $r_{ij}$ and involves radial basis functions to encode distance information:
+
+$$
+m_{i,j} = W(d_{i,j} \odot s_j
+$$
+
+where:
+
+- $d_{ij} \in \mathbb{R}$ is the distance between atoms $i$ and $j$
+- $W(d_{i,j}) \in \mathbb{R}^{F}$ is a learned continuous filter based on the distance $d_{i,j}$
+- $s_j \in \mathbb{R}^{L}$ is the scalar embedding of atom $j$
+- $\odot$ denotes element-wise multiplication.
+
+This message is then passed through several layers to form the input for the update function.
+
+
+**Update function**: After receiving the messages from its neighbors, each atom updates its atomic embedding $x_i$ through an update function that aggregates the incoming messages. The update function is similar to other MPNN frameworks and is expressed as:
+
+$$
+x_{i}^{t+1} = U(x_i^t + \sum_{j \in N(i)} m_{i,j})
+$$
+
+where:
+
+- $x_i^t  \in \mathbb{R}^{F}$ is the feature vector of atom $i$ at iteration $t$
+- $N(i)$ is the set of neighbors of atom $i$ within a specified cutoff distance
+- $m_{i,j}$ is the message received from atom $j$
+- $U$ is the update function, a learnable transformation applied to the aggregated messages.
 
 
 ### TensorNet
