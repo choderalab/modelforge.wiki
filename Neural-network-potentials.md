@@ -137,22 +137,22 @@ In AIMNet2, the message-passing framework is at the core of the network’s abil
 For each atom pair $(i, j)$, the scalar part of the message is constructed as:
 
 $$
-m_{i,j}^s = g_{i,j}s_j W_s(\lVert r_{i,j} \rVert)
+m_{i,j}^s = g(d_{i,j}) \odot s_j
 $$
 
 with:
-- $g_{i,j} \in \mathbb{R}^K$ as radial symmetry basis functions
+- $g(d_{i,j}) \in \mathbb{R}^K$ as radial symmetry basis function
 - $s_j \in \mathbb{R}^L$ as the scalar embedding of atom $j$
 
 The vector features are calculated as 
 
 $$
-m_{i,j}^v = \lVert \sum_s (g_{i,j}^s \otimes \vec{u}\_{i,j} s_j  W_v)\rVert
+m_{i,j}^v = \lVert \sum_s (g(d_{i,j})^s \otimes \vec{u}\_{i,j} s_j  W_v)\rVert
 $$
 
 with:
 - $\vec{u}_{i,j} \in \mathbb{R}^3$ is the directional unit vector
-- $g_{i,j} \in \mathbb{R}^L$ is the radial basis function
+- $g(d_{i,j}) \in \mathbb{R}^L$ is the radial basis function
 - $s_j \mathbb{R}^F$ is the scalar embedding of atom $j$
 - $W_v \in \mathbb{R}^{FxL}$ is a learned weight matrix 
 
