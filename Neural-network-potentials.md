@@ -67,7 +67,7 @@ $$
 with 
 - $W(d_{i,j}) \in \mathbb{R}^F $ as continuous filter function that depends on the distance $d_{i,j}$ between atom $i$ and $j$,
 - $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
-- $s_j \in \mathbb{F}$ as the scalar embedding (feature) of atom $j$ 
+- $s_j \in \mathbb{R}^F$ as the scalar embedding (feature) of atom $j$ 
 - $\odot$ denotes element-wise multiplication (Hadamard product).
 
 **Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
@@ -92,7 +92,7 @@ PaiNN is an equivariant graph neural network designed to model atomic interactio
 
 PaiNN employs a message-passing mechanism that exchanges information between atoms, using both scalar and vector features. Each atom $i$ is represented by:
 - scalar feature $s_i \in \mathbb{R^F}$
-- vector features $\vec{v}_i \in \mathbb{R^3xF}$, used to model directional information (e.g., dipoles).
+- vector features $\vec{v}_i \in \mathbb{R}^{3xF}$, used to model directional information (e.g., dipoles).
 
 **Message function**: While the scalar message-passing mechanism is identical to that of SchNet, PaiNN introduces an additional vector message-passing mechanism to handle directional interactions. For a given atom pair $(i,j)$, the vector message function is expressed as:
 
@@ -101,7 +101,7 @@ m_{i,j} = \vec{v}_j \odot \phi_v^v \odot W\_{v,v}(\lVert\vec{r}\_{i,j}\rVert) + 
 $$
 
 with
-- $\vec{v}_j \in \mathbb{R^3xF}$ as the vector feature of atom j
+- $\vec{v}_j \in \mathbb{R^}^{3xF}$ as the vector feature of atom j
 - $s_j \in \mathbb{R^F}$ as the scalar embedding (feature) of atom j
 - $\vec{r_{i,j}}\in \mathbb{R^3}$ as the displacement vector from atom $i$ to atom $j$
 - $\phi_v^v$ and $\phi_v^s$ are learned representation of the scalar features, encoding information about atomic identities or environments
@@ -152,11 +152,11 @@ $$
 
 with:
 - $\vec{u}_{i,j} \in \mathbb{R}^3$ is the directional unit vector
-- $g_{i,j} \in \mathbb{R}^K$ is the radial basis function
-- $s_j \mathbb{R}^L$ is the scalar embedding of atom $j$
-- $W_v \in \mathbb{R}^KxL$ is a learned weight matrix 
+- $g_{i,j} \in \mathbb{R}^L$ is the radial basis function
+- $s_j \mathbb{R}^F$ is the scalar embedding of atom $j$
+- $W_v \in \mathbb{R}^{FxL}$ is a learned weight matrix 
 
-The outer product $g_{i,j} \otimes \vec{u}\_{i,j}$ results in a tensor with shape $(3,K)$, encapsulating both radial and directional information.  
+The outer product $g_{i,j} \otimes \vec{u}\_{i,j}$ results in a tensor with shape $(3,L)$, encapsulating both radial and directional information.  
 
 **Update function**  The update function integrates both scalar and vector messages for each atom. The updated vector embedding for atom 
 $i$ at iteration $t+1$ is calculated as
@@ -165,8 +165,8 @@ $$
 $$
 
 where:
-- \vec{v}\_i^t \in \mathbb{R}
-- \vec{m}\_{i,j}^t \in \mathbb{R}
+- $\vec{v}\_i^t \in \mathbb{R}$
+- $\vec{m}\_{i,j}^t \in \mathbb{R}$
 
 
 ### TensorNet
