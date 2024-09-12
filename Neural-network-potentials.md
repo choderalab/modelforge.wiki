@@ -53,6 +53,7 @@ Conceptually, message-passing neural networks operate by iteratively updating at
 ## Implemented potentials
 
 We have selected several state-of-the-art NNP models with great inference speed, training efficiency, and adaptability for systematic refinement. These include SchNet, PaiNN, SAKE, TensorNet, AimNet2, PhysNet, DimNet++, and ANI2x.
+In the following $F$ will be used as the number of embedding features and $L$ as the number of radial symmetry functions.
 
 ### SchNet
 One of the earliest 2nd generation deep neural networks, `SchNet,` includes many ideas that are still relevant. The network is based on pairwise distances and is invariant under the Euclidean group. The `SchNet` architecture uses a learnable atom embedding for each atom based on its atomic number $Z$. Interactions are modeled using a continuous-filter convolution layer $W$. The network can be classified as a graph neural network using learned embeddings and message passing to model atom interactions based on interatomic distances.
@@ -60,10 +61,14 @@ One of the earliest 2nd generation deep neural networks, `SchNet,` includes many
 **Message function**: The message function for atom pair (i,j) is:
 
 $$
-m_{i,j} = W(d_{i,j}) \odot x_j
+m_{i,j} = W(d_{i,j}) \odot s_j
 $$
 
-with $W(d_{i,j})$ as continuous filter function that depends on the distance $d_{i,j}$ between atom $i$ and $j$, $x_j$ as the current atomic feature vector of atom $j$ and $\odot$ as the element-wise multiplication.
+with 
+- $W(d_{i,j}) \in \mathbb{R}^F $ as continuous filter function that depends on the distance $d_{i,j}$ between atom $i$ and $j$,
+- $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
+- $s_j \in \mathbb{F}$ as the scalar embedding (feature) of atom $j$ 
+- $\odot$ denotes element-wise multiplication (Hadamard product).
 
 **Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
 
@@ -72,9 +77,12 @@ x_i^{t+1} = U (x_i^t + \sum_{j \in N(i)} m_{i,j}),
 $$ 
 
 where:
-- x_i^t is the atomic feature vector of atom $i$ at iteration $t$
+- $x_i^t \in \mathbb{R^F}$ is the atomic feature vector of atom $i$ at iteration $t$
 - $N(i)$ denotes the neighborhood of atom $i$ with cutoff $r_c$
 - $U$ is a learnable function
+- $m_{i,j} \in \mathbb{R^F}$ is the message from atom $j$ to atom $i$
+
+The final updated feature vector $x_{i}^{t+1}$ remains in the same feature space, so its dimension is $x_{i}^{t+1} \in \mathbb{R^F}$.
 
 Further details are given in the publication: Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
 
@@ -83,8 +91,8 @@ Further details are given in the publication: Schütt, K. T., H. E. Sauceda, P. 
 PaiNN is an equivariant graph neural network designed to model atomic interactions by considering interatomic distances and directional information. This architecture allows PaiNN to predict properties that depend on scalar values (such as energy) and tensorial quantities (such as forces and dipole moments), all while ensuring the model respects the fundamental symmetries of physical space.
 
 PaiNN employs a message-passing mechanism that exchanges information between atoms, using both scalar and vector features. Each atom $i$ is represented by:
-- scalar feature $s_i$
-- vector features $\vec{v}_i$, used to model directional information (e.g., dipoles).
+- scalar feature $s_i \in \mathbb{R^F}$
+- vector features $\vec{v}_i \in \mathbb{R^3xF}$, used to model directional information (e.g., dipoles).
 
 **Message function**: While the scalar message-passing mechanism is identical to that of SchNet, PaiNN introduces an additional vector message-passing mechanism to handle directional interactions. For a given atom pair $(i,j)$, the vector message function is expressed as:
 
@@ -93,9 +101,9 @@ m_{i,j} = \vec{v}_j \odot \phi_v^v \odot W\_{v,v}(\lVert\vec{r}\_{i,j}\rVert) + 
 $$
 
 with
-- $\vec{v}_j$ as the vector feature of atom j
-- $s_j$ as the scalar feature of atom j
-- $\vec{r_{i,j}}$ as the displacement vector from atom $i$ to atom $j$
+- $\vec{v}_j \in \mathbb{R^3xF}$ as the vector feature of atom j
+- $s_j \in \mathbb{R^F}$ as the scalar embedding (feature) of atom j
+- $\vec{r_{i,j}}\in \mathbb{R^3}$ as the displacement vector from atom $i$ to atom $j$
 - $\phi_v^v$ and $\phi_v^s$ are learned representation of the scalar features, encoding information about atomic identities or environments
 - $W_{v,v}$ and $W_{v,s}$ are distance-dependent filter for vector or scalar components, modulating interactions based on distances
 
@@ -119,29 +127,50 @@ where:
 
 For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and Michael Gastegger. 2021. “Equivariant Message Passing for the Prediction of Tensorial Properties and Molecular Spectra.”
 
-### AimNet2 
+### AimNet2 (Atoms-in-molecules neural network potential)
 
 AIMNet2 is a third-generation atoms-in-molecules neural network potential (NNP) designed for high generalizability across a broad range of organic species. The architecture extends the capabilities of traditional machine learning interatomic potentials (MLIPs) by incorporating both short-range ML-parameterized terms and long-range physics-based interactions, such as electrostatics and dispersion. AIMNet2 can handle systems composed of up to 14 chemical elements, including charged species, making it versatile for applications in both molecular and macromolecular simulations.
 
 In AIMNet2, the message-passing framework is at the core of the network’s ability to capture atomic interactions. The atomic embeddings, which initially depend on the atomic number, are updated iteratively during each message-passing step to refine the chemical environment representation. Both scalar and vector embeddings are used to describe atomic features.
 
-**Message function**: The message function in AIMNet2 includes both radial and vector embeddings. For each atom pair $(i, j)$, the scalar part of the message is constructed as:
+**Message function**: The message function in AIMNet2 includes both radial and vector embeddings. 
+For each atom pair $(i, j)$, the scalar part of the message is constructed as:
 
 $$
-m_{i,j}^s = \sum g_{i,j}s_j W_s(\lVert r_{i,j} \rVert)
+m_{i,j}^s = g_{i,j}s_j W_s(\lVert r_{i,j} \rVert)
 $$
 
 with:
-- $g_{i,j}$ as radial symmetry basis functions
-- $s_j$ as scalar embedding of atom $j$
-- $W_{s}$ as distance-dependent weight function
+- $g_{i,j} \in \mathbb{R}^K$ as radial symmetry basis functions
+- $s_j \in \mathbb{R}^L$ as the scalar embedding of atom $j$
 
 The vector features are calculated as 
 
+$$
+m_{i,j}^v = \lVert \sum_s (g_{i,j}^s \otimes \vec{u}\_{i,j} s_j  W_v)\rVert
+$$
+
+with:
+- $\vec{u}_{i,j} \in \mathbb{R}^3$ is the directional unit vector
+- $g_{i,j} \in \mathbb{R}^K$ is the radial basis function
+- $s_j \mathbb{R}^L$ is the scalar embedding of atom $j$
+- $W_v \in \mathbb{R}^KxL$ is a learned weight matrix 
+
+The outer product $g_{i,j} \otimes \vec{u}\_{i,j}$ results in a tensor with shape $(3,K)$, encapsulating both radial and directional information.  
+
+**Update function**  The update function integrates both scalar and vector messages for each atom. The updated vector embedding for atom 
+$i$ at iteration $t+1$ is calculated as
+$$
+\vec{v}\_i^{t+1} = U_v (\vec{v}\_i^t + \sum_{j \in N(i)} m_{i,j}^v)
+$$
+
+where:
+- \vec{v}\_i^t \in \mathbb{R}
+- \vec{m}\_{i,j}^t \in \mathbb{R}
 
 
 ### TensorNet
-TensorNet is a 3rd generation neural network potential (NNP) that is able to capture up to rank-2 tensor properties of an atomic system. The centeral idea of TensorNet is the irreducible tensor decomposition and the corresponding Cartesian tensor representation. For any rank-2 tensor $X$ defined on $\mathbb{R}^3$, the irreducible decomposition writes:
+TensorNet is a 3rd generation neural network potential (NNP) that is able to capture up to rank-2 tensor properties of an atomic system. The central idea of TensorNet is the irreducible tensor decomposition and the corresponding Cartesian tensor representation. For any rank-2 tensor $X$ defined on $\mathbb{R}^3$, the irreducible decomposition writes:
 
 $$X=\frac{1}{3}Tr(X)I+\frac{1}{2}(X-X^T)+\frac{1}{2}(X+X^T-\frac{2}{3}Tr(X)I)\equiv I^X+A^X+S^X$$.
 
