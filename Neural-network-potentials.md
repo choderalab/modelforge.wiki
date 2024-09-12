@@ -22,7 +22,7 @@ During training, data is typically processed in batches of $M$ molecules. This r
 
 In every message-passing neural network (MPNN), there are two fundamental components: the message function and the update function.
 
-1. Message function: the message function computes the information passed between neighboring atoms. This function depends on both node  (e.g., atomic properties or learned feature vectors) and edge (e.g., pairwise distances between atoms) features, ensuring that atomic interactions are encoded.
+1. **Message function**: the message function computes the information passed between neighboring atoms. This function depends on both node  (e.g., atomic properties or learned feature vectors) and edge (e.g., pairwise distances between atoms) features, ensuring that atomic interactions are encoded.
 
 A general form of the message function is:
 
@@ -68,13 +68,13 @@ with $W(d_{i,j})$ as continuous filter function that depends on the distance $d_
 **Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
 
 $$
-x_i^{t+1} = f_\text{update} (x_i^t + \sum_{j \in N(i)} m_{i,j}),
+x_i^{t+1} = U (x_i^t + \sum_{j \in N(i)} m_{i,j}),
 $$ 
 
 where:
 - x_i^t is the atomic feature vector of atom $i$ at iteration $t$
 - $N(i)$ denotes the neighborhood of atom $i$ with cutoff $r_c$
-- $f_\text{update}$ is a learnable function
+- $U$ is a learnable function
 
 Further details are given in the publication: Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
 
@@ -128,7 +128,7 @@ In AIMNet2, the message-passing framework is at the core of the network’s abil
 **Message function**: The message function in AIMNet2 includes both radial and vector embeddings. For each atom pair $(i, j)$, the scalar part of the message is constructed as:
 
 $$
-m_{i,j)^s = \sum g_{i,j}s_jW_s(\lVert r_{i,j} \rVert)
+m_{i,j}^s = \sum g_{i,j}s_j W_s(\lVert r_{i,j} \rVert)
 $$
 
 with:
