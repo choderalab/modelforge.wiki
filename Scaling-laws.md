@@ -17,7 +17,6 @@ When forces are calculated (i.e., backpropagation with respect to atomic coordin
 For a system with $N$ atoms this requires $3xNx8~\text{bytes}$.
 
 This storage represents only the gradients of the atomic positions, but memory consumption increases significantly as it scales with the number of layers ($L$) and neurons ($H$) per layer.
-
 For each layer, the activation of the layer needs to be stored since it will be used later during the backward pass to compute gradients. The memory required to store these activations scales with the number of layers $L$, the number of hidden units $H$, and the number of interactions $NxM$ (or nodes) ($NxM$ interacting atoms):
 
 $$
