@@ -18,13 +18,13 @@ For a system with $N$ atoms this requires $3xNx8~\text{bytes}$.
 
 This storage represents only the gradients of the atomic positions, but memory consumption increases significantly as it scales with the number of layers ($L$) and neurons ($H$) per layer.
 
-For each layer, storing gradients for $N$ atoms and their neighbors $M$ would consume memory proportional to:
+For each layer, the activation of the layer needs to be stored since it will be used later during the backward pass to compute gradients. The memory required to store these activations scales with the number of layers $L$, the number of hidden units $H$, and the number of interactions $NxM$ (or nodes) ($NxM$ interacting atoms):
 
 $$
 O(LxNxMxH)
 $$
 
-where $L$ is the number of layers, $NxM$ are the number of interactions and $H$ is the number of neurons per layer. In practice, the memory consumption will depend on the architecture of the model. But in general, this shows that memory consumption can grow dramatically as the depth of the model and the number of interactions increase. Using (automatic) mixed (lower) precision and gradient-checkpoints are viable strategies to mitigate some of these [issues](https://medium.com/tensorflow/fitting-larger-networks-into-memory-583e3c758ff9).  
+In practice, the memory consumption will depend on the architecture of the model. But in general, this shows that memory consumption can grow significatnly as the depth of the model and the number of interactions increase. Using (automatic) mixed (lower) precision and gradient-checkpoints are viable strategies to mitigate some of these [issues](https://medium.com/tensorflow/fitting-larger-networks-into-memory-583e3c758ff9).  
 
 
 ### System-dependent memory consumption
