@@ -25,10 +25,10 @@ This storage represents only the gradients of the atomic positions, but memory c
 #### Neighborlist calculation
 The memory consumption also scales with the number of atoms $N$, primarily due to the need for constructing a neighbor list, which identifies nearby atoms that contribute to local interactions. Current efficient neighborlist implementations involves an $O(N^2)$ scaling step, where each atom is compared to every other atom within a specified cutoff distance. For a system with $1000$ atoms, this results in a neighbor list calculation with memory consumption scaling as $N^2 * (3*3*8~\text{bytes} + 1*8~\text{bytes} + 2*8~\text{bytes} = N^2 * 96~\text{bytes})$.
 
-In this expression, the terms correspond to storing 3D positions (9 floats), atom pair distances (1 float), and atom pair indices (2 ints). For $1*10^6$ atoms, this leads to:
+In this expression, the terms correspond to storing 3D positions (9 floats), atom pair distances (1 float), and atom pair indices (2 ints). For $1*10^3$ atoms, this leads to:
 
 $$
-(1*10^3)^2 x 96 ~\text{bytes} = 800~\text{MB}
+(1*10^3)^2 x 96~\text{bytes} = 800~\text{MB}
 $$
 
 #### Featurization of atom pair interaction
