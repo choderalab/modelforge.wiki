@@ -16,8 +16,15 @@ This is the baseline memory allocation purely for the model's parameters. During
 When forces are calculated (i.e., backpropagation with respect to atomic coordinates), memory consumption increases because the derivatives of the energy with respect to the coordinates must be computed and stored. This involves storing gradients for each of the $3N$ atomic coordinates.
 For a system with $N$ atoms this requires $3xNx8~\text{bytes}$.
 
-This storage represents only the gradients of the atomic positions, but memory consumption increases significantly as it scales with the model's depth and the number of layers.
+This storage represents only the gradients of the atomic positions, but memory consumption increases significantly as it scales with the number of layers ($L$) and neurons ($H$) per layer.
 
+For each layer, storing gradients for $N$ atoms and their neighbors $M$ would consume memory proportional to:
+
+$$
+O(LxNxMxH)
+$$
+
+where $L$ is the number of layers, $NxM$ are the number of interactions and $H$ is the number of neurons per layer. In practice, the memory consumption will depend on the architecture of the model. But in general, this shows that memory consumption can grow dramatically as the depth of the model and the number of interactions increase.
 
 
 ### System-dependent memory consumption
