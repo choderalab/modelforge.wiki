@@ -15,8 +15,6 @@ This is the baseline memory allocation purely for the model's parameters. During
 ### Force calculation memory consumption
 
 ### System-dependent memory consumption
-
-### System-dependent memory consumption
 The memory consumption also scales with the number of atoms $N$, primarily due to the need for constructing a neighbor list, which identifies nearby atoms that contribute to local interactions. Current efficient neighborlist implementations involves an $O(N^2)$ scaling step, where each atom is compared to every other atom within a specified cutoff distance. For a system with $1000$ atoms, this results in a neighbor list calculation with memory consumption scaling as $N^2 * (3*3*8~\text{bytes} + 1*8~\text{bytes} + 2*8~\text{bytes} = N^2 * 96~\text{bytes})$.
 
 In this expression, the terms correspond to storing 3D positions (9 floats), atom pair distances (1 float), and atom pair indices (2 ints). For $1*10^6$ atoms, this leads to:
