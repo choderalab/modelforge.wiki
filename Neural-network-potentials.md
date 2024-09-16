@@ -72,7 +72,7 @@ $$
 
 
 with 
-- $W^l : \mathbb{R}^3 \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
+- $W^l : \mathbb{R} \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
 - $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
 - $s_j : \mathbb{N} \mapsto \mathbb{R}^F$$ as the scalar embedding (feature) of atom $j$ 
 - $\odot$ denotes element-wise multiplication (Hadamard product).
@@ -140,16 +140,26 @@ AIMNet2 is a third-generation atoms-in-molecules neural network potential (NNP) 
 
 In AIMNet2, the message-passing framework is at the core of the network’s ability to capture atomic interactions. The atomic embeddings, which initially depend on the atomic number, are updated iteratively during each message-passing step to refine the chemical environment representation. Both scalar and vector embeddings are used to describe atomic features.
 
-**Message function**: The message function in AIMNet2 includes both radial and vector embeddings. 
+**Message function**: The message function in AIMNet2 includes both radial and vector embeddings.
+> [!NOTE]  
+The AimNet2 architecture is written for $L = F$.
+
 For each atom pair $(i, j)$, the scalar part of the message is constructed as:
 
 $$
-m_{i,j}^s = g(d_{i,j}) \odot s_j
+m_{i,j}^s = W(d_{i,j}) \odot s_j
 $$
 
+or, more explicitly:
+
+$$
+m_{i,j,f} = W_{i,j,f} * s_{j,f}
+$$
+
+
 with:
-- $g(d_{i,j}) \in \mathbb{R}^L$ as radial symmetry basis function depending on the distance $d_{i,j}$
-- $s_j \in \mathbb{R}^F$ as the scalar embedding of atom $j$
+- $W^l : \mathbb{R} \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
+- $s_j \: \mathbb{N} \mapsto \mathbb{R}^F$ as the scalar embedding of atom $j$
 
 The vector features are calculated as 
 
