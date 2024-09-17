@@ -6,11 +6,11 @@ We outline the treatment of dummy atoms, the implications of energy mixing and p
 The free energy between two states is given by
 
 $$
-\Delta A_{i\mapto j} = -k_BT \ln \frac{Q_j}{Q_i}
+\Delta A_{i\mapsto j} = -k_BT \ln \frac{Q_j}{Q_i}
 $$
 
 with:
-- $\Delta A_{i\mapto j}$ as the Helmholtz free energy difference,
+- $\Delta A_{i\mapsto j}$ as the Helmholtz free energy difference,
 - $k_B$ as the Boltzmann constant
 - $T$ as the temperature
 - $Q_{i}$ and $Q_{j} are the configurational partition functions of states $i$ and $j$
