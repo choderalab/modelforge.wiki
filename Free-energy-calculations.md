@@ -78,10 +78,24 @@ with:
 - m_{i\mapsto i}^l is the message from atom $j$ to atom $i$
 - s_{i,j}(\lambda) is the scaling factor for itneractions between atom $i$ and $j$
 
-s_{i,j}(\lambda) modulates the influcne of neighboring atoms on the embedding of atom $i$ based on coupling parameter $\lambda$. Scaling is applied at the level of atom pairs, but the effect on $h_i$ is non-linear and depends on the collective set of messages.
+s_{i,j}(\lambda) modulates the influcne of neighboring atoms on the embedding of atom $i$ based on coupling parameter $\lambda$. Scaling is applied at the level of atom pairs, but the effect on $h_i$ is non-linear and depends on the collective set of messages and the network's depth.
 
 Following this approach it is also possible to interpolate between different states $L_1$ and $L_2$:
 
 $$
-h_i^{l+1} = \phi (h_i^l, \sum_{j\in N(i)} s_{i,j}(\lambda) * m_{j \mapsto i}^{l, L_1} + (1-s_{i,j}(\lambda)) * m_{j \mapsto i}^{l, L_2})
+h_i^{l+1} = \phi (h_i^l, \sum_{j\in N(i)} [s_{i,j}(\lambda) * m_{j \mapsto i}^{l, L_1} + (1-s_{i,j}(\lambda)) * m_{j \mapsto i}^{l, L_2}]
+$$
+
+This approach combines messages from two different states, allowing for a transition between topologies.
+
+## Absolute Free Energy calculations
+
+To perform absolute free energy calculations, we can decouple a molecule from its environment by scaling the messages between solute and solvent atoms:
+
+$$
+s_{i,j}(\lambda) = 
+\begin{cases}
+\lambda,~ \text{if}~i \in \text{solute,} j \in \text{solvent or vice versa} \\
+1, ~ \text{otherwise}
+\end{cases}
 $$
