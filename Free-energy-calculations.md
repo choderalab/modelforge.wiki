@@ -25,6 +25,9 @@ with:
 - $\beta = \frac{1}{k_BT}$
 - $U_i(\vec{x}) as the potential energy of the system in state $i$ as a function of the coordinates $\vec{x}$
 
+> [!IMPORTANT] 
+> NNPs, particularly those based on message-passing architectures, are not pairwise additive. The total energy depends on the collective state of all atoms involved, and interactions are inherently many-body in nature. This characteristic allows NNPs to model complex molecular interactions more accurately than pairwise potentials but also introduces additional considerations when performing free energy calculations or interpreting the energy contributions within a system.
+
 
 ## Dummy Atoms in Free Energy Calculations
 
@@ -42,14 +45,14 @@ They facilitate transformations where a direct one-to-one mapping of atoms betwe
 The dual topology/single coordinate method combines atoms from both the initial and final states into a single system with shared coordinates. Substructure matching is the base requirement to map two molecular graphs on each other.
 This superset topology includes all atoms present in either state, and the interactions are modulated by a coupling parameter $\lambda$.
 
-There are two obvious ways to compute the free energy difference for such a setup: **energy mixing** and **parameter mixing**.
+There are two obvious ways to compute the free energy difference for such a setup: **energy mixing** and **interaction scaling**.
 
 ### Energy mixing
 
 It involves expressing the total potential energy $U_{\text{total}}$ as a weighted sum of the energies of the initial ($L_1$) and final ($L_2$) states:
 
 $$
-U_{\text{total}} = \lambda U_{L_1} + (1- \lambda) U_{L_2}
+U_{\text{total}}(\vec{x}; \lambda) = \lambda U_{L_1}(\vec{x}) + (1- \lambda) U_{L_2}(\vec{x})
 $$
 
 **Considerations**:
@@ -57,32 +60,28 @@ $$
 - ensures physical realism of the configuration passed through the network
 - trivial to implement
 
-### Parameter mixing
+### Interaction scaling
 
-In the pairwise interaction formulation, the energy of atom $i$ is represented as the sum of its interactions with all other atoms $j$, typically computed in message-passing neural networks as:
+Given that NNPs are not pairwise additive but instead rely on many-body interactions captured via message passing, we need to scale messages instead of interactions.
 
-$$
-E_i = W(\sum_j A_{i,j})
-$$
+#### Message passing framework
 
-with $W : \mathbb{R}^F \mapsto \mathbb{R}$ as learnable mapping and $A_{i,j} representing the interaction between atom $i$ and atom $j$.
-Interactions can be decoupled by scaling $A_{i,j}(\lambda)$ as:
+In message-passing neural networks (MPNNs), the energy is not computed as a sum over pairwise interactions but is derived from iterative updates that capture many-body interactions. Each atom's embedding $h_i$ is updated based on the messages received from its neighbors:
 
 $$
-A_{i,j}(\lambda) = \lambda A_{i,j}
+h_i^{l+1} = \phi (h_i^l, \sum_{j\in N(i)} s_{i,j}(\lambda) * m_{j \mapsto i}^l)
 $$
 
-or scaled by:
+with:
+- $h_i^l$ as the embedding of atom $i$ at layer $l$
+- $\phi$ as a learnable function
+- m_{i\mapsto i}^l is the message from atom $j$ to atom $i$
+- s_{i,j}(\lambda) is the scaling factor for itneractions between atom $i$ and $j$
+
+s_{i,j}(\lambda) modulates the influcne of neighboring atoms on the embedding of atom $i$ based on coupling parameter $\lambda$. Scaling is applied at the level of atom pairs, but the effect on $h_i$ is non-linear and depends on the collective set of messages.
+
+Following this approach it is also possible to interpolate between different states $L_1$ and $L_2$:
 
 $$
-A_{i,j}(\lambda) = \lambda A_{i,j}^{L_1} + (1-\lambda) A_{i,j}^{L2}
-$$
-
-
-### Absolut free energy calculations
- 
-Interactions can be decoupled by scaling $A_{i,j}(\lambda)$ as:
-
-$$
-A_{i,j}(\lambda) = \lambda A_{i,j}
+h_i^{l+1} = \phi (h_i^l, \sum_{j\in N(i)} s_{i,j}(\lambda) * m_{j \mapsto i}^{l, L_1} + (1-s_{i,j}(\lambda)) * m_{j \mapsto i}^{l, L_2})
 $$
