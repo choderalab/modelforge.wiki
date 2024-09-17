@@ -26,7 +26,7 @@ Without proper handling (i.e., positional restraints), this leads to an ineffici
 
 ## Dual topology/single coordinate
 
-The topology is defined as the superset of two or more topologies where all atoms are present. Which atoms are present is defined by the thermodynamic state that is sampled.
+The topology is defined as the superset of two or more topologies where all atoms are present. Which atoms are interacting is defined by the thermodynamic state that is sampled.
 
 ### Energy mixing
 
@@ -41,12 +41,16 @@ In practice, this method requires two separate evaluations (passes through the n
 Although simple, this approach can be computationally expensive due to the need to evaluate both topologies at each value of $\lambda$.
 The advantage of energy mixing is that it prevents the generation of unphysical states, as two physical topologies always represent the system.
 
-## Parameter Mixing for Pairwise Networks
+### Parameter Mixing for Pairwise Networks
 
 In the pairwise interaction formulation, the energy of atom $i$ is represented as the sum of its interactions with all other atoms $j$, typically computed in message-passing neural networks as:
 
 $$
-E_i = \sum_j A_{i,j}
+E_i = W(\sum_j A_{i,j})
 $$
 
-with $A_{i,j} representing the interaction between atom $i$ and atom $j$. Note that 
+with $W : \mathbb{R}^F \mapsto \mathbb{R}$ as learnable mapping and $A_{i,j} representing the interaction between atom $i$ and atom $j$.
+Interactions can be decoupled by scaling $A_{i,j}(\lambda)$ as:
+
+$$
+A_{i,j}
