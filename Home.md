@@ -1,5 +1,7 @@
 # Welcome to the modelforge wiki!
 
+All documents on this site are licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en).
+
 # Mission statement & overview
 
 We aim to establish a comprehensive and interoperable ecosystem tailored for differentiable physical modeling. 
