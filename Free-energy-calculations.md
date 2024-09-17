@@ -53,4 +53,21 @@ with $W : \mathbb{R}^F \mapsto \mathbb{R}$ as learnable mapping and $A_{i,j} rep
 Interactions can be decoupled by scaling $A_{i,j}(\lambda)$ as:
 
 $$
-A_{i,j}
+A_{i,j}(\lambda) = \lambda A_{i,j}
+$$
+
+or scaled by:
+$$
+A_{i,j}(\lambda) = \lambda A_{i,j}^{L_1} + (1-\lambda) A_{i,j}^{L2}
+$$
+
+
+There are at least two scenarios in which this is useful:
+
+$$$ Absolut free energy calculations
+ 
+Interactions can be decoupled by scaling $A_{i,j}(\lambda)$ as:
+
+$$
+A_{i,j}(\lambda) = \lambda A_{i,j}
+$$
