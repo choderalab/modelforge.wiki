@@ -72,6 +72,8 @@ $$
 h_i^{l+1} = \phi (h_i^l, \sum_{j\in N(i)} s_{i,j}(\lambda) * m_{j \mapsto i}^l)
 $$
 
+ 
+
 with:
 - $h_i^l$ as the embedding of atom $i$ at layer $l$
 - $\phi$ as a learnable function
@@ -99,3 +101,5 @@ s_{i,j}(\lambda) =
 1, ~ \text{otherwise}
 \end{cases}
 $$
+
+See [Computing hydration free energies of small molecules with first principles accuracy](https://arxiv.org/abs/2405.18171) for an application of this principle.
