@@ -39,22 +39,25 @@ They facilitate transformations where a direct one-to-one mapping of atoms betwe
 
 ## Dual topology/single coordinate
 
-The topology is defined as the superset of two or more topologies where all atoms are present. Which atoms are interacting is defined by the thermodynamic state that is sampled.
+The dual topology/single coordinate method combines atoms from both the initial and final states into a single system with shared coordinates. Substructure matching is the base requirement to map two molecular graphs on each other.
+This superset topology includes all atoms present in either state, and the interactions are modulated by a coupling parameter $\lambda$.
+
+There are two obvious ways to compute the free energy difference for such a setup: **energy mixing** and **parameter mixing**.
 
 ### Energy mixing
 
-One of the classical approaches for calculating free energy differences is **energy mixing**.
-If $L_1$ and $L_2$ represent the system at $\lambda=0$ and $\lambda=1, the total energy of the system is described as linear combination of the energies of these two states:
+It involves expressing the total potential energy $U_{\text{total}}$ as a weighted sum of the energies of the initial ($L_1$) and final ($L_2$) states:
 
 $$
 U_{\text{total}} = \lambda U_{L_1} + (1- \lambda) U_{L_2}
 $$
 
-In practice, this method requires two separate evaluations (passes through the neural network), one for each topology. 
-Although simple, this approach can be computationally expensive due to the need to evaluate both topologies at each value of $\lambda$.
-The advantage of energy mixing is that it prevents the generation of unphysical states, as two physical topologies always represent the system.
+**Considerations**:
+- requires two separate evaluations (passes through the neural network), one for each topology, at each step.
+- ensures physical realism of the configuration passed through the network
+- trivial to implement
 
-### Parameter Mixing for Pairwise Networks
+### Parameter mixing
 
 In the pairwise interaction formulation, the energy of atom $i$ is represented as the sum of its interactions with all other atoms $j$, typically computed in message-passing neural networks as:
 
