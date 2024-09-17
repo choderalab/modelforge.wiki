@@ -92,7 +92,9 @@ This approach combines messages from two different states, allowing for a transi
 
 ## Absolute Free Energy calculations
 
-To perform absolute free energy calculations, we can decouple a molecule from its environment by scaling the messages between solute and solvent atoms:
+See [Computing hydration free energies of small molecules with first principles accuracy](https://arxiv.org/abs/2405.18171) for an application of this principle.
+
+Remember that $E_{\text{total}} - E_{\text{solute-solute}} + E_{\text{solvent-solvent}} = E_{\text{interaction}}$ does not hold for non-additative force fields. To perform absolute free energy calculations, we can decouple a molecule from its environment by scaling the messages between solute and solvent atoms:
 
 $$
 s_{i,j}(\lambda) = 
@@ -101,5 +103,3 @@ s_{i,j}(\lambda) =
 1, ~ \text{otherwise}
 \end{cases}
 $$
-
-See [Computing hydration free energies of small molecules with first principles accuracy](https://arxiv.org/abs/2405.18171) for an application of this principle.
