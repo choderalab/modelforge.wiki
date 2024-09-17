@@ -6,23 +6,36 @@ We outline the treatment of dummy atoms, the implications of energy mixing and p
 The free energy between two states is given by
 
 $$
-\Delta A_{i,j} = -k_BT \ln \frac{Q_j}{Q_i}
+\Delta A_{i\mapto j} = -k_BT \ln \frac{Q_j}{Q_i}
 $$
 
-and $Q_i$ or $Q_j$ is given by
+with:
+- $\Delta A_{i\mapto j}$ as the Helmholtz free energy difference,
+- $k_B$ as the Boltzmann constant
+- $T$ as the temperature
+- $Q_{i}$ and $Q_{j} are the configurational partition functions of states $i$ and $j$
+
+The partition function $Q_i$ is given by
 
 $$
-\int e^{-\beta U(\vec{x})} d\vec{x}
+Q_i = \int e^{-\beta U(\vec{x})} d\vec{x}
 $$
+
+with:
+- $\beta = \frac{1}{k_BT}$
+- $U_i(\vec{x}) as the potential energy of the system in state $i$ as a function of the coordinates $\vec{x}$
+
 
 ## Dummy Atoms in Free Energy Calculations
 
-In many flavors of free energy calculations, mainly when alchemical transformations between two molecules or topologies are performed, dummy atoms are introduced, representing atoms that do not interact with the environment while keeping the number of atoms constant. 
-These dummy atoms allow the transition between two states that cannot be fully mapped onto each other, a common scenario in relative free energy calculations where the number of atoms in the two states differs. 
-This interpolation is often controlled by a coupling parameter, $\lambda$, which controls the scaling of interactions between the system and its environment.
+In alchemical free energy calculations, especially when transforming between molecules of different sizes or topologies, dummy atoms are introduced to maintain a constant number of particles.
+Dummy atoms are placeholders that do not interact with the environment or other atoms when fully decoupled. 
+They facilitate transformations where a direct one-to-one mapping of atoms between initial and final states is impossible.
 
-The challenge with dummy atoms arises because, in their fully decoupled state, they lack the intramolecular interactions necessary to maintain positions that allow for phase space overlap in free energy calculations.
-Without proper handling (i.e., positional restraints), this leads to an inefficient sampling of conformational space and affects the accuracy of free energy estimates.
+**Challenges with dummy atoms in NNPs**:
+- **Lack of intramolecular interactions**: When dummy atoms are fully decoupled (no bonded or nonbonded interactions), they lack the forces necessary to maintain meaningful positions relative to the rest of the system.
+- **Sampling inefficiency**: without proper constraints, dummy atoms can drift freely, leading to poor phase space overlap between adjacent alchemical states ($\lambda$-states). This results in increased statistical errors and inefficient sampling.
+- **Unphysical configurations**: The training domain of the NNP restricts the use of dummy atoms to physical reasonable configurations that are evaluated. In other words, there can't be a carbon atom with five hydrogens.
 
 ## Dual topology/single coordinate
 
@@ -57,14 +70,13 @@ A_{i,j}(\lambda) = \lambda A_{i,j}
 $$
 
 or scaled by:
+
 $$
 A_{i,j}(\lambda) = \lambda A_{i,j}^{L_1} + (1-\lambda) A_{i,j}^{L2}
 $$
 
 
-There are at least two scenarios in which this is useful:
-
-$$$ Absolut free energy calculations
+### Absolut free energy calculations
  
 Interactions can be decoupled by scaling $A_{i,j}(\lambda)$ as:
 
