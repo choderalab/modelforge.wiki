@@ -25,8 +25,12 @@ with:
 - $\beta = \frac{1}{k_BT}$
 - $U_i(\vec{x}) as the potential energy of the system in state $i$ as a function of the coordinates $\vec{x}$
 
+<!---
+MW: I am actually not sure about this. They are for sure not pairwise potentials, but I am not sure if we can claim that they are not additative without testing this.
 > [!IMPORTANT] 
 > NNPs, particularly those based on message-passing architectures, are not pairwise additive. The total energy depends on the collective state of all atoms involved, and interactions are inherently many-body in nature. This characteristic allows NNPs to model complex molecular interactions more accurately than pairwise potentials but also introduces additional considerations when performing free energy calculations or interpreting the energy contributions within a system.
+-->
+
 
 
 ## Dummy Atoms in Free Energy Calculations
@@ -94,7 +98,11 @@ This approach combines messages from two different states, allowing for a transi
 
 See [Computing hydration free energies of small molecules with first principles accuracy](https://arxiv.org/abs/2405.18171) for an application of this principle.
 
-Remember that $E_{\text{total}} - E_{\text{solute-solute}} + E_{\text{solvent-solvent}} = E_{\text{interaction}}$ does not hold for non-additative force fields. To perform absolute free energy calculations, we can decouple a molecule from its environment by scaling the messages between solute and solvent atoms:
+<!---
+Remember that $E_{\text{total}} - E_{\text{solute-solute}} + E_{\text{solvent-solvent}} = E_{\text{interaction}}$ does not hold for non-additative force fields. 
+-->
+
+To perform absolute free energy calculations, we can decouple a molecule from its environment by scaling the messages between solute and solvent atoms:
 
 $$
 s_{i,j}(\lambda) = 
