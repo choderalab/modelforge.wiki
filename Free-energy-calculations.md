@@ -68,7 +68,11 @@ $$
 
 Given that NNPs are not pairwise additive but instead rely on many-body interactions captured via message passing, we need to scale messages instead of interactions.
 
+> [!IMPORTANT] 
+> We could also implement this using 3 different pairlists, but in that case we have the same computing costs as with **energy scaling**.
+
 #### Message passing framework
+
 
 In message-passing neural networks (MPNNs), the energy is not computed as a sum over pairwise interactions but is derived from iterative updates that capture many-body interactions. Each atom's embedding $h_i$ is updated based on the messages received from its neighbors:
 
