@@ -25,12 +25,10 @@ with:
 - $\beta = \frac{1}{k_BT}$
 - $U_i(\vec{x}) as the potential energy of the system in state $i$ as a function of the coordinates $\vec{x}$
 
-<!---
-MW: I am actually not sure about this. They are for sure not pairwise potentials, but I am not sure if we can claim that they are not additative without testing this.
 > [!IMPORTANT] 
-> NNPs, particularly those based on message-passing architectures, are not pairwise additive. The total energy depends on the collective state of all atoms involved, and interactions are inherently many-body in nature. This characteristic allows NNPs to model complex molecular interactions more accurately than pairwise potentials but also introduces additional considerations when performing free energy calculations or interpreting the energy contributions within a system.
--->
+> Given the high computational cost and unfavorable scaling of memory consumption with the number of atoms when using NNPs, methods like expanded ensemble sampling, Hamiltonian replica exchange, or $\lambda$-dynamics are appropriate to enhance sampling efficiency and manage computational resources effectively.
 
+These advanced sampling techniques allow for efficient exploration of the configurational space and can mitigate the computational challenges associated with NNPs in free energy calculations.
 
 
 ## Dummy Atoms in Free Energy Calculations
@@ -43,6 +41,11 @@ They facilitate transformations where a direct one-to-one mapping of atoms betwe
 - **Lack of intramolecular interactions**: When dummy atoms are fully decoupled (no bonded or nonbonded interactions), they lack the forces necessary to maintain meaningful positions relative to the rest of the system.
 - **Sampling inefficiency**: without proper constraints, dummy atoms can drift freely, leading to poor phase space overlap between adjacent alchemical states ($\lambda$-states). This results in increased statistical errors and inefficient sampling.
 - **Unphysical configurations**: The training domain of the NNP restricts the use of dummy atoms to physical reasonable configurations that are evaluated. In other words, there can't be a carbon atom with five hydrogens.
+
+**Mitigation Strategies**:
+- Retain Bonded Interactions: When decoupling intramolecular bonded terms (bonds, angles, dihedrals) remain active for dummy atoms. This helps maintain reasonable geometries and prevents unphysical distortions.
+
+
 
 ## Dual topology/single coordinate
 
@@ -69,7 +72,7 @@ $$
 Given that NNPs are not pairwise additive but instead rely on many-body interactions captured via message passing, we need to scale messages instead of interactions.
 
 > [!IMPORTANT] 
-> We could also implement this using 3 different pairlists, but in that case we have the same computing costs as with **energy scaling**.
+> While it's possible to implement interaction scaling using multiple pair lists, this approach may have computational costs similar to energy mixing. Scaling messages within the network can be more efficient and better aligned with the architecture of NNPs.
 
 #### Message passing framework
 
@@ -80,15 +83,13 @@ $$
 h_i^{l+1} = \phi (h_i^l, \sum_{j\in N(i)} s_{i,j}(\lambda) * m_{j \mapsto i}^l)
 $$
 
- 
-
 with:
 - $h_i^l$ as the embedding of atom $i$ at layer $l$
 - $\phi$ as a learnable function
 - m_{i\mapsto i}^l is the message from atom $j$ to atom $i$
 - s_{i,j}(\lambda) is the scaling factor for itneractions between atom $i$ and $j$
 
-s_{i,j}(\lambda) modulates the influcne of neighboring atoms on the embedding of atom $i$ based on coupling parameter $\lambda$. Scaling is applied at the level of atom pairs, but the effect on $h_i$ is non-linear and depends on the collective set of messages and the network's depth.
+s_{i,j}(\lambda) modulates the influence of neighboring atoms on the embedding of atom $i$ based on coupling parameter $\lambda$. Scaling is applied at the level of atom pairs, but the effect on $h_i$ is non-linear and depends on the collective set of messages and the network's depth.
 
 Following this approach it is also possible to interpolate between different states $L_1$ and $L_2$:
 
@@ -97,6 +98,15 @@ h_i^{l+1} = \phi (h_i^l, \sum_{j\in N(i)} [s_{i,j}(\lambda) * m_{j \mapsto i}^{l
 $$
 
 This approach combines messages from two different states, allowing for a transition between topologies.
+
+### Scaling of representation
+
+An alternative approach is to scale the pairwise representation $R(d_{i,j}$. The advantage of such scaling is that it effectively appears as 'increasing the distance between atoms until the cutoff distance $r_c$ is approached', a situation that the network has encountered during training.
+
+**Implementation:**
+- **Scaling distances**: Modify the interatomic distances $d_{i,j}$ as a function of $\lambda$, e.g., $d_{i,j}^{\lambda} = d_{i,j}/\lambda$. As $\lambda$ increases, the effective distance increases, reducing the interaction strength.
+- **Scaling cutoff functions:**: Adjust the cutoff function $f_c(d_{i,j})$ for each pair $(i,j)$ based on $\lambda$, such that interactions are smoothly turned off as $\lambda \rightarrow 0$.
+
 
 ## Absolute Free Energy calculations
 
