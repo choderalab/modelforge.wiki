@@ -12,4 +12,4 @@ We set out to implement reference datasets and neural network potentials to prov
 
 ## Trained models
 
-- **Base line models**: 
+- **Base line models**: Reference models trained on PHALKETHOH and SPICE2 dataset
