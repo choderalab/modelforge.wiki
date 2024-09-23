@@ -8,8 +8,16 @@ We set out to implement reference datasets and neural network potentials to prov
 
 - **Datasets**: SPICE1, SPICE2, ANI2x, ANI1x, QM9, PHALKETHOH 
 - **Potentials**: ANI2x, AimNet2, PhysNet, SchNet, PaiNN, SAKE, TensorNet
-- **Training routines**: Training based on energies, forces, dipole moment, energy decomposition ($E_short$ + $E_elec$)
+- **Training routines**: Training based on energies, forces, dipole moment, energy decomposition ($E_short$ + $E_{\text{elec}}$)
 
 ## Trained models
 
 - **Base line models**: Reference models trained on PHALKETHOH and SPICE2 dataset
+
+## To come
+
+### Q4 2024
+
+- Implement free energy calculations using gener
+
+
