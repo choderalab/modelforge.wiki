@@ -211,11 +211,11 @@ $$
 
 where:
 
-- $m_{i,j}^{l}\in \mathbb{F}$ is the message representing the interaction of atom $i$ with atom $j$ at layer $l$
-- $g(d_{ij}) \in \mathbb{R}$ is the featurized distance between atoms $i$ and $j$
+- $m_{i,j}^{l}\in \mathbb{R}^F$ is the message representing the interaction of atom $i$ with atom $j$ at layer $l$
+- $g(d_{ij}) \in \mathbb{R}^K$ is the featurized distance between atoms $i$ and $j$
 - $b_j \in \mathbb{R}^F$
 - $\mathbf{W}_j \in \mathbb{R}^{FxF}$ is the scalar embedding of atom $j$
-- $\mathbf{G}^l \in \mathbb{R}^{FxR}$ is the scalar embedding of atom $j$
+- $\mathbf{G}^l \in \mathbb{R}^{FxK}$ is the attention mask selecting features based on pairwise distances
 - $\odot$ denotes element-wise multiplication.
 
 This message is then passed through several layers to form the input for the update function.
@@ -229,12 +229,19 @@ $$
 
 where:
 
-- $x_i^t  \in \mathbb{R}^{F}$ is the feature vector of atom $i$ at iteration $t$
+- $x_i^l  \in \mathbb{R}^{F}$ is the feature vector of atom $i$ at iteration $l$
 - $N(i)$ is the set of neighbors of atom $i$ within a specified cutoff distance
 - $m_{i,j}$ is the message received from atom $j$
 - $U$ is the update function, a learnable transformation applied to the aggregated messages.
 
-What is particularly interesting in PhysNet is the update function $U$, which includes 
+What is particularly interesting in PhysNet is the update function $U$, which can be summarized as follows
+
+$$
+x_i^{l+1} = u^l \odot x_i^{l} + W^{l}\sigma(m_i^l) + b^l
+$$ 
+
+This is a straightforward update function for node updates in neural networks, but $u^l \in \mathbb{R}^{F}$ should be noted: this represents a gating vector $u$, allowing individual entries of the feature vector to be damped or reinforced during the update.
+
 
 Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
 
