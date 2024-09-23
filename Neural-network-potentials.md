@@ -202,16 +202,23 @@ where
 
 PhysNet is a neural network architecture designed for the prediction of energies, forces, and dipole moments of molecular systems. It incorporates both short-range machine-learned interactions and long-range physics-based terms such as Coulomb interactions. This makes PhysNet particularly suitable for capturing a variety of chemical environments, including those with significant long-range interactions such as non-covalent complexes and charged systems.
 
-**Message function**: PhysNet (an invariant, 3rd generation network) uses a message-passing scheme similar to other graph neural networks (GNNs), where atomic features are iteratively updated by exchanging information between neighboring atoms. For each pair of atoms $(i,j)$, the message function depends on the interatomic distance $r_{ij}$ and involves radial basis functions to encode distance information:
+**Message function**: PhysNet (an invariant, 3rd generation network) uses a message-passing scheme similar to other graph neural networks (GNNs), where atomic features are iteratively updated by exchanging information between neighboring atoms. For each pair of atoms $(i,j)$, the message function depends on the embedding of atom $i$ and atom $j$, the interatomic distance $r_{ij}$ and involves radial basis functions to encode distance information:
 
 $$
-m_{i,j} = W(d_{i,j} \odot s_j
+m_{i,j}^{l} = G^{l}g(d_{i,j}) \odot \sigma(W_j^l\sigma(x_j^l) + b_j^l)
+$$
+
+and
+
+$$
+\tilde(m}^l_{i} = \sigma(W_^l_{i} + \sigma(x_i^l) + b_i^l + \sum_{j\neq i m_{i,j}^l
 $$
 
 where:
 
+- m_{i,j}^{l} is the message representing the interaction of atom $i$ with atom $j$ at layer $l$
 - $d_{ij} \in \mathbb{R}$ is the distance between atoms $i$ and $j$
-- $W(d_{i,j}) \in \mathbb{R}^{F}$ is a learned continuous filter based on the distance $d_{i,j}$
+- $M(d_{i,j}) \in \mathbb{R}^{F}$ is a learned continuous filter based on the distance $d_{i,j}$
 - $s_j \in \mathbb{R}^{L}$ is the scalar embedding of atom $j$
 - $\odot$ denotes element-wise multiplication.
 
@@ -230,6 +237,8 @@ where:
 - $N(i)$ is the set of neighbors of atom $i$ within a specified cutoff distance
 - $m_{i,j}$ is the message received from atom $j$
 - $U$ is the update function, a learnable transformation applied to the aggregated messages.
+
+What is particularly interesting in PhysNet is the update function $U$, which includes 
 
 Unke, Oliver T., and Markus Meuwly. 2019. “PhysNet: A Neural Network for Predicting Energies, Forces, Dipole Moments and Partial Charges.” https://doi.org/10.1021/acs.jctc.9b00181.
 
