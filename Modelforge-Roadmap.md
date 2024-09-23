@@ -18,6 +18,8 @@ We set out to implement reference datasets and neural network potentials to prov
 
 ### Q4 2024
 
-- Implement free energy calculations using gener
+- Add models based on alternative representations (Bessel functions, Spherical harmonics): DimNet++, MACE
+- Implement free energy calculations using decoupling
+- develop API for openMM
 
 
