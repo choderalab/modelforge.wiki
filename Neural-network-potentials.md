@@ -208,24 +208,14 @@ $$
 m_{i,j}^{l} = G^{l}g(d_{i,j}) \odot \sigma(W_j^l\sigma(x_j^l) + b_j^l)
 $$
 
-and
-
-$$
-m^{l}_{i} = \sigma(W^{l}_{i} + \sigma(x_{i}^{l}) + b_{i}^{l}) + \sum_{j\neq i} m_{i,j}^{l}
-$$
-
-which is then further processed to update $s_j$
-
-$$
-s_i^{l+1} = u^l \odot s_i^{l} + W^{l}\sigma(m_i^l) + b^l
-$$ 
 
 where:
 
 - $m_{i,j}^{l}\in \mathbb{F}$ is the message representing the interaction of atom $i$ with atom $j$ at layer $l$
-- $d_{ij} \in \mathbb{R}$ is the distance between atoms $i$ and $j$
-- $M(d_{i,j}) \in \mathbb{R}^{F}$ is a learned continuous filter based on the distance $d_{i,j}$
-- $s_j \in \mathbb{R}^{L}$ is the scalar embedding of atom $j$
+- $g(d_{ij}) \in \mathbb{R}$ is the featurized distance between atoms $i$ and $j$
+- $b_j \in \mathbb{R}^F$
+- $\mathbf{W}_j \in \mathbb{R}^{FxF}$ is the scalar embedding of atom $j$
+- $\mathbf{G}^l \in \mathbb{R}^{FxR}$ is the scalar embedding of atom $j$
 - $\odot$ denotes element-wise multiplication.
 
 This message is then passed through several layers to form the input for the update function.
