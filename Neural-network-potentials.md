@@ -211,7 +211,7 @@ $$
 and
 
 $$
-\tilde(m}^l_{i} = \sigma(W_^l_{i} + \sigma(x_i^l) + b_i^l) + \sum_{j\neq i} m_{i,j}^l
+m^{l}_{i} = \sigma(W^{l}_{i} + \sigma(x_{i}^{l}) + b_{i}^{l}) + \sum_{j\neq i} m_{i,j}^{l}
 $$
 
 which is then further processed to update $s_j$
