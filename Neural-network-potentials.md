@@ -211,12 +211,18 @@ $$
 and
 
 $$
-\tilde(m}^l_{i} = \sigma(W_^l_{i} + \sigma(x_i^l) + b_i^l + \sum_{j\neq i m_{i,j}^l
+\tilde(m}^l_{i} = \sigma(W_^l_{i} + \sigma(x_i^l) + b_i^l) + \sum_{j\neq i} m_{i,j}^l
 $$
+
+which is then further processed to update $s_j$
+
+$$
+s_i^{l+1} = u^l \odot s_i^{l} + W^{l}\sigma(m_i^l) + b^l
+$$ 
 
 where:
 
-- m_{i,j}^{l} is the message representing the interaction of atom $i$ with atom $j$ at layer $l$
+- $m_{i,j}^{l}\in \mathbb{F}$ is the message representing the interaction of atom $i$ with atom $j$ at layer $l$
 - $d_{ij} \in \mathbb{R}$ is the distance between atoms $i$ and $j$
 - $M(d_{i,j}) \in \mathbb{R}^{F}$ is a learned continuous filter based on the distance $d_{i,j}$
 - $s_j \in \mathbb{R}^{L}$ is the scalar embedding of atom $j$
