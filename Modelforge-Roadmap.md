@@ -1,11 +1,15 @@
 # Roadmap
 
-## Aims
+## Current status (September 2024)
 
-The goal of this package is to provide reference implementations of published potentials, allowing for easy modification and adoption, and train them using a rational choice and reproducible selection of hyper-parameter.
-The package contains several modules to define NNPs, training infrastructure, and the infrastructure to provide trained models. 
+We set out to implement reference datasets and neural network potentials to provide a framework to assess the performance of the potentials within the same framework.
 
-## Milestones
+## Reference implementations
 
-* Reference implementations of fast NNPs
-* Publishing set of trained models with optimized choice of hyperparameter 
+- **Datasets**: SPICE1, SPICE2, ANI2x, ANI1x, QM9, PHALKETHOH 
+- **Potentials**: ANI2x, AimNet2, PhysNet, SchNet, PaiNN, SAKE, TensorNet
+- **Training routines**: Training based on energies, forces, dipole moment, energy decomposition ($E_short$ + $E_elec$)
+
+## Trained models
+
+- **Base line models**: 
