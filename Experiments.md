@@ -1,15 +1,27 @@
 ## Training performance
 
-Training for each neural network is performed on a fixed testset with each implemented neural network potential. We repeat each training 5 times with random parameter initialization. 
+Each neural network is trained on a fixed test set with each implemented neural network potential. We repeat each training 5 times with random parameter initialization. 
 
-### QM9
+## PHALKETHOH
 
-| NNP       | average number of epochs |time @ epoch [min:sec]| RMSE test set [kcal/mol]       | reported performance [kcal/mol |
+| NNP       | average number of epochs |time @ epoch [min:sec]| RMSE test set [kcal/mol]       | reported performance [kcal/mol]|
 |-----------|--------------------------|----------------------|--------------------------------|--------------------------------|
-| ANI2x     |             400          |      0:10            |  0.7 +- 0.01                   |                                |
-| SchNet    |             500          |      0:55            |  0.7 +- 0.02                   |       MAE: 0.322848            |
-| PaiNN     |             300          |      1:10            |  0.6 +- 0.07                   |                                |
-| PhysNet   |             106          |      1:00            |  10.7+- 5.32                   |                                |
-| SAKE      |             705          |      1:30            |  1.1 +- 0.2                    |                                |
+| ANI2x     |                          |                      |                                |                                |
+| SchNet    |                          |                      |                                |                                |
+| PaiNN     |                          |                      |                                |                                |
+| PhysNet   |                          |                      |                                |                                |
+| SAKE      |                          |                      |                                |                                |
 | TensorNet |                          |                      |                                |                                |
-| SpookyNet |                          |                      |                                |                                |
+| AimNet2   |                          |                      |                                |                                |
+
+## SPICE2
+
+| NNP       | average number of epochs |time @ epoch [min:sec]| RMSE test set [kcal/mol]       | reported performance [kcal/mol]|
+|-----------|--------------------------|----------------------|--------------------------------|--------------------------------|
+| ANI2x     |                          |                      |                                |                                |
+| SchNet    |                          |                      |                                |                                |
+| PaiNN     |                          |                      |                                |                                |
+| PhysNet   |                          |                      |                                |                                |
+| SAKE      |                          |                      |                                |                                |
+| TensorNet |                          |                      |                                |                                |
+| AimNet2   |                          |                      |                                |                                |
