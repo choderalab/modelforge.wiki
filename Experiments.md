@@ -1,3 +1,8 @@
+## Lessons learned
+
+1. it seems necessary to decrease the learning rate to 5*10^-4 to achieve stable performance.
+
+
 ## Training performance
 
 Each neural network is trained on a fixed test set with each implemented neural network potential. We repeat each training 5 times with random parameter initialization. 
