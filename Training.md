@@ -25,3 +25,100 @@ $$ L = \frac{1}{N} (\hat{E_{i}} - \hat{E_{i}})^{2} + \frac{1}{3N} \sum\limits_{i
 \sum\limits_{\alpha=1}^{3} || -\frac{\partial \hat{U}}{\partial r_{i, \alpha}} - F_{i, \alpha}||^2  $$
 
 with $\alpha$ as the number of cartesian coordinates (3) and, therefore, $F_{i, \alpha}$ as the force component of atom $i$ at dimension $\alpha$. 
+
+### Implementation Details
+#### Force Computation via Automatic Differentiation
+In our codebase, forces are computed using PyTorch's automatic differentiation. Within the CalculateProperties class, the predicted forces are obtained by differentiating the predicted energy with respect to atomic positions:
+
+```
+# Ensure gradients are enabled
+per_molecule_energy_predict.requires_grad_(True)
+nnp_input.positions.requires_grad_(True)
+
+# Compute the gradient (forces) from the predicted energies
+grad = torch.autograd.grad(
+    outputs=per_molecule_energy_predict,
+    inputs=nnp_input.positions,
+    grad_outputs=torch.ones_like(per_molecule_energy_predict),
+    create_graph=train_mode,
+    retain_graph=train_mode,
+    allow_unused=True,
+)[0]
+
+# Forces are the negative gradient of energy
+per_atom_force_predict = -grad
+```
+This approach ensures that the model learns force predictions consistent with energy gradients, adhering to physical laws.
+
+#### Loss Scaling and Aggregation
+To balance the contributions of different loss components (energies, forces, charges, etc.), we scale them appropriately:
+
+- **per-atom scaling:** for properties defined per atom (e.g., forces), errors are computed per atom and then aggregated to a per-molecule error by summing over atoms in each molecule.
+- (optionally) **normalization by atom count:** The aggregated errors are scaled by the number of atoms to compute mean errors, ensuring that molecules with different sizes contribute comparably to the loss. That also happens if the per-atom property has more dimensions than 1, e.g. the force. Here, we scale by the components of the force.
+
+The `Loss` class orchestrates this process, utilizing specific error calculation classes for different properties. For instance:
+- **Energy Loss:** uses `PerMoleculeSquaredError` with optional scaling by the number of atoms
+- **Force Loss:** Uses `FromPerAtomToPerMoleculeSquaredError` to compute per-atom errors and aggregate them
+- **Charge and Dipole Moment Losses**: Utilize `TotalChargeError` and `DipoleMomentError` classes, respectively
+
+```
+class Loss(nn.Module):
+    # ...
+    def forward(self, predict_target: Dict[str, torch.Tensor], batch: NNPInput) -> Dict[str, torch.Tensor]:
+        loss_dict = {}
+        total_loss = torch.zeros_like(batch.metadata.E)
+
+        for prop in self.loss_property:
+            loss_fn = self.loss_functions[prop]
+            prop_loss = loss_fn(
+                predict_target[f"{prop}_predict"],
+                predict_target[f"{prop}_true"],
+                batch,
+            )
+            weighted_loss = self.weights[prop] * prop_loss
+            total_loss += weighted_loss
+            loss_dict[prop] = prop_loss
+
+        loss_dict["total_loss"] = total_loss
+        return loss_dict
+```
+This flexible structure allows users to specify which properties to include in the loss function and assign custom weights to them.
+
+### Extending to Additional Properties
+modelforge supports training on additional properties like total charge and dipole moment, which are essential for accurate electrostatic interactions:
+
+- **Total Charge Loss:** Ensures that the sum of predicted partial atomic charges matches the reference total charge
+- **Dipole Moment Loss**: Aligns the predicted molecular dipole moment (computed from predicted charges and positions) with the reference dipole moment
+These properties are integrated into the loss function similarly, with their specific error computation classes and weights.
+
+## Metric Computation
+During training and evaluation, we track various metrics using PyTorch Lightning's `MetricCollection`:
+```
+def create_error_metrics(
+    loss_properties: List[str],
+    is_loss: bool = False,
+) -> ModuleDict:
+    from torchmetrics import MetricCollection, MeanAbsoluteError, MeanSquaredError
+
+    if is_loss:
+        metric_dict = ModuleDict(
+            {prop: MetricCollection([MeanMetric()]) for prop in loss_properties}
+        )
+        metric_dict["total_loss"] = MetricCollection([MeanMetric()])
+    else:
+        metric_dict = ModuleDict(
+            {
+                prop: MetricCollection(
+                    [MeanAbsoluteError(), MeanSquaredError(squared=False)]
+                )
+                for prop in loss_properties
+            }
+        )
+    return metric_dict
+```
+This setup facilitates comprehensive monitoring of model performance across different properties and datasets.
+
+
+
+
+
