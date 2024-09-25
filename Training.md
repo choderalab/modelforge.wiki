@@ -18,13 +18,43 @@ The choice of loss function is critical in optimizing the NNP. When only energie
 $$ L_E = \frac{1}{N} (\hat{E} - E)^{2} $$
 
 with $N$ as the number of atoms in the system, $\hat{E}$ is the predicted energy and $E$ is the reference (QM) energy.
-However, for more physically accurate NNPs, forces can also be included in the training. This enhances the model's ability to predict not only total energies but also forces acting on each atom, improving the model's performance in molecular dynamics (MD) simulations and geometry optimizations. When including forces, the loss function is extended to:
 
+### Incorporating Forces
+For more accuracy, forces can be included in the training objective. This inclusion improves the model's ability to predict not just total energies but also the forces acting on each atom, which is crucial for molecular dynamics (MD) simulations and geometry optimizations.
+
+When including forces, the loss function is extended to:
 
 $$ L = \frac{1}{N} (\hat{E_{i}} - \hat{E_{i}})^{2} + \frac{1}{3N} \sum\limits_{i=1}^N
 \sum\limits_{\alpha=1}^{3} || -\frac{\partial \hat{U}}{\partial r_{i, \alpha}} - F_{i, \alpha}||^2  $$
 
 with $\alpha$ as the number of cartesian coordinates (3) and, therefore, $F_{i, \alpha}$ as the force component $\alpha$ of atom $i$. 
+
+### Incorporating Dipole Moments
+
+In addition to energies and forces, including dipole moments as training targets can further enhance the predictive capabilities of NNPs, particularly for properties related to molecular polarity and electrostatics.
+
+#### Dipole Moment Loss
+The dipole moment loss operates on the predicted partial atomic charges and the molecular geometry. It ensures that the predicted partial charges not only sum up to the correct total charge but also reproduce the reference dipole moment.
+
+The loss has the following form:
+
+$$
+L = | \sum_{i=1}^{N} q_i - Q^{\text{ref}}| +  \sum_{\alpha=1}^3 | \sum_{i=1}^N q_i r_{i, \alpha} - p_{\alpha}^{\text{ref}} |
+$$
+
+with
+- $q_i$ as the predicted partial charges for atom $i$
+- $Q^{\text{ref}}$ as the total charge of the molecule
+- $r_{i, \alpha}$ as the $\alpha$ component of the coordinate of atom $i$
+- $p_{\alpha}^{\text{ref}}$ as the dipol component $\alpha$
+
+This loss function comprises two terms:
+
+- **total charge error**: ensures that the sum of predicted partial charges equals the reference total charge.
+- **dipole moment error:** ensures that the computed dipole moment from the predicted charges and atomic positions matches the reference dipole moment.
+By incorporating this loss, the model learns to predict partial charges that are consistent with both the total charge and the dipole moment of the molecule, improving its ability to model electrostatic interactions accurately.
+
+
 
 ### Implementation Details
 #### Force Computation via Automatic Differentiation
