@@ -87,3 +87,24 @@ where:
 ​Fourier-Bessel representations are particularly effective at capturing spatial oscillations of quantities like the electron density. Since these basis functions naturally arise from the Schrödinger equation, they provide a framework that maintains the physical properties of the system, such as orthogonality and completeness, while ensuring that the wavefunction obeys boundary conditions.
 
 This representation is used in DimNet and DimNet++.
+
+
+### Different implementations of Radial symmetry functions in modelforge
+
+The PhysNet/Tensornet radial basis function (RBF) is fundamentally different from the Ani and SchNet RBFs due to its use of an exponential transformation of the distances. This transformation compresses the input distances, resulting in non-uniform spacing of the peaks when plotted against the original distances.
+
+Because of the exponential transformation, the centers of the Gaussian functions are not equally spaced in the original distance domain. Instead, they are equally spaced in the transformed domain (after applying the exponential function). This means:
+
+- in the original distance domain, the peaks will appear closer together at smaller distances and further apart at larger distances (i.e., peaks are compressed towards smaller distances)
+- compared to ANI and SchNet RBFs, which use linear transformations, the PhysNet/Tensornet RBF will naturally show peaks that do not align or have the same spacing.
+
+The following plot shows the RBFs of the three different implementations (SchNet, PhysNet and ANI), each using 100 radial basis functions for 
+```
+distances = torch.tensor([[0.5], [1.0], [1.5]], dtype=torch.float32) / 10
+number_of_radial_basis_functions = 100
+max_distance = 2.0  / 10
+min_distance = 0.0
+```
+![image](https://github.com/user-attachments/assets/704e7e38-3ba6-45b4-8bbd-012f6696ac86)
+
+
