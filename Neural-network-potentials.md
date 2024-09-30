@@ -64,6 +64,13 @@ $$
 m_{i,j} = W(d_{i,j}) \odot s_j
 $$
 
+with 
+- $m_{i,j} \in \mathbb{R^F}$ is the message from atom $j$ to atom $i$
+- $W^l : \mathbb{R} \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
+- $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
+- $s_j : \mathbb{N} \mapsto \mathbb{R}^F$$ as the scalar embedding (feature) of atom $j$ 
+- $\odot$ denotes element-wise multiplication (Hadamard product).
+
 or, more explicitly:
 
 $$
@@ -72,11 +79,6 @@ $$
 
 with $f= 1..F$.
 
-with 
-- $W^l : \mathbb{R} \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
-- $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
-- $s_j : \mathbb{N} \mapsto \mathbb{R}^F$$ as the scalar embedding (feature) of atom $j$ 
-- $\odot$ denotes element-wise multiplication (Hadamard product).
 
 **Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
 
@@ -88,7 +90,6 @@ where:
 - $s_i^t \in \mathbb{R^F}$ is the atomic feature vector of atom $i$ at iteration $t$
 - $N(i)$ denotes the neighborhood of atom $i$ with cutoff $r_c$
 - $U$ is a learnable update function
-- $m_{i,j} \in \mathbb{R^F}$ is the message from atom $j$ to atom $i$
 
 The final updated feature vector $x_{i}^{t+1}$ remains in the same feature space, so its dimension is $x_{i}^{t+1} \in \mathbb{R^F}$.
 
