@@ -70,6 +70,7 @@ $$
 m_{i,j,f} = W_{i,j,f} * s_{j,f} \\
 $$
 
+with $f= 1..F$.
 
 with 
 - $W^l : \mathbb{R} \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
