@@ -53,7 +53,7 @@ Conceptually, message-passing neural networks operate by iteratively updating at
 ## Implemented potentials
 
 We have selected several state-of-the-art NNP models with great inference speed, training efficiency, and adaptability for systematic refinement. These include SchNet, PaiNN, SAKE, TensorNet, AimNet2, PhysNet, DimNet++, and ANI2x.
-In the following $F$ will be used as the number of embedding features and $L$ as the number of radial symmetry functions.
+In the following $F$ will be used as the number of embedding features and $K$ as the number of radial symmetry functions.
 
 ### SchNet
 One of the earliest 2nd generation deep neural networks, `SchNet,` includes many ideas that are still relevant. The network is based on pairwise distances and is invariant under the Euclidean group. The `SchNet` architecture uses a learnable atom embedding for each atom based on its atomic number $Z$. Interactions are modeled using a continuous-filter convolution layer $W$. The network can be classified as a graph neural network using learned embeddings and message passing to model atom interactions based on interatomic distances.
@@ -108,7 +108,13 @@ PaiNN employs a message-passing mechanism that exchanges information between ato
 **Message function**: While the scalar message-passing mechanism is identical to that of SchNet, PaiNN introduces an additional vector message-passing mechanism to handle directional interactions. For a given atom pair $(i,j)$, the vector message function is expressed as:
 
 $$
-m_{i,j} = \vec{v}_j \odot \phi_v^v \odot W\_{v,v}(\lVert\vec{r}\_{i,j}\rVert) + \phi_v^s(s_j) \odot W\_{v,s}(\lVert\vec{r}\_{i,j}\rVert) \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}
+m_{i,j} = \vec{v}_j \odot W(g(d_{i,j})) \odot s_j + W(g(d_{i,j})) \odot s_j \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}
+$$
+
+and the scalar message function is
+
+$$
+m_{i,j} = W(g(d_{i,j})) \odot s_j
 $$
 
 with
