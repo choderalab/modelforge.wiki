@@ -67,9 +67,8 @@ $$
 with 
 - $m_{i,j} \in \mathbb{R^F}$ is the message from atom $j$ to atom $i$
 - $W : \mathbb{R}^K \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
-- $g: \mathbb{R} \mapsto \mathbb{R}^K$ 
+- $g: \mathbb{R} \mapsto \mathbb{R}^K$ is the radial symmetry basis
 - $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
-
 - $s_j : \mathbb{N} \mapsto \mathbb{R}^F$$ as the scalar embedding (feature) of atom $j$ 
 - $\odot$ denotes element-wise multiplication (Hadamard product).
 
@@ -82,7 +81,7 @@ $$
 with $f= 1..F$.
 
 
-**Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
+**Update function**: The update function for atomic feature vector $s_i$ at iteration $t$ is
 
 $$
 s_i^{t+1} = U (s_i^t + \sum_{j \in N(i)} m_{i,j}),
@@ -108,39 +107,45 @@ PaiNN employs a message-passing mechanism that exchanges information between ato
 **Message function**: While the scalar message-passing mechanism is identical to that of SchNet, PaiNN introduces an additional vector message-passing mechanism to handle directional interactions. For a given atom pair $(i,j)$, the vector message function is expressed as:
 
 $$
-m_{i,j} = \vec{v}_j \odot W(g(d_{i,j})) \odot s_j + W(g(d_{i,j})) \odot s_j \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}
+m_{i,j} = \vec{v}\_j \odot W_{v,1}(g(d_{i,j})) \odot s_j + W_{v,2}(g(d_{i,j})) \odot s_j \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}
 $$
+
+- $m_{i,j} \in \mathbb{R^F}$ is the message from atom $j$ to atom $i$
+- $W : \mathbb{R}^K \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$ 
+- $g: \mathbb{R} \mapsto \mathbb{R}^K$ is the radial symmetry basis
+- $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
+- $s_j : \mathbb{N} \mapsto \mathbb{R}^F$$ as the scalar embedding (feature) of atom $j$ 
+
 
 and the scalar message function is
 
 $$
-m_{i,j} = W(g(d_{i,j})) \odot s_j
+m_{i,j} = W_{s}(g(d_{i,j})) \odot s_j
 $$
 
-with
-- $\vec{v}_j \in \mathbb{R}^{3xF}$ as the vector feature of atom j
-- $s_j \in \mathbb{R^F}$ as the scalar embedding (feature) of atom j
-- $\vec{r_{i,j}}\in \mathbb{R^3}$ as the displacement vector from atom $i$ to atom $j$
-- $\phi_v^v\in \mathbb{R^F}$ and $\phi_v^s\in \mathbb{R^F}$ are learned representation of the scalar features, encoding information about atomic identities or environments
-- $W_{v,v}$ and $W_{v,s}$ are distance-dependent filter for vector or scalar components, modulating interactions based on distances
+Note that both terms are conceptually similar to the SchNet architecture:
+1. $\vec{v}\_j \odot W_{v,1}(g(d_{i,j})) \odot s_j$ modulates the feature vector component-wise using as a function of distance ($d_{i,j}$) and atom identity $s_j$,
+2. W_{v,2}(g(d_{i,j})) \odot s_j \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert} modulates the scalar representation of SchNet by the normalized distance vector.
 
-Note that the first term of this equation ($\phi_v^v \odot W\_{v,v}$) is conceptually similar to the SchNet message function, but applied to vector features. It performs a component-wise modulation of the vector feature $\vec{v_j}$ using a learned scalar transformation and a distance filter. The second term (\phi_v^s(s_j) \odot W\_{v,s}(\lVert\vec{r}\_{i,j}\rVert) \frac{\vec{r}\_{i,j}}{\lVert\vec{r}\_{i,j}\rVert}) introduces directional information into the vector message.
-
-**Update function**: The update function for the vector feature in PaiNN follows a similar form to other message-passing networks. The total message $\Delta \vec{v}_i^m)$ is obtained by summing the pairwise messages from all neighboring atoms $j$:
+**Update function**: The update function for the vector feature in PaiNN is complicated. Scalar features and vecture features are mixing both in the message and update block.
+The residula of the scalar update is:
 
 $$
-\Delta \vec{v}\_i^m = \sum_{j \in N(i)} m_{i,j}
+\Delta s_i^{u} = a_{ss}(s_i, \lVert V\vec{i}_i \rVert) + a_{sv}(s_{i}, lVert V\vec{i}_i \rVert) <U\vec{v}_i, V\vec{v}_i>
 $$
 
-where $N(i)$ represents the neighborhood of atom $i$ defined by a cutoff radius $r_c$. ​Once the total message is computed, the vector feature of atom $i$ 
+with 
+- $s_j \in \mathbb{R}^F$ as the scalar embedding (feature) of atom $j$ 
+- $v_j \in \mathbb{R}^{3xF}$ as the vector features
+- $U, V \in \mathbb{R}^{FxF}$ as linear transformations
 
+and the residual of the vector update is:
+  
 $$
-\vec{v}_i^{t+1} = U_v (\vec{v}_i^t + \Delta \vec{v}_i^m)
+\Delta \vec{v}\_i^{u} = a_{vv}(s_i, \lVert V\vec{i}_i \rVert) U\vec{v}_i
 $$
 
-where:
-- $\vec{v}_i^t$ is the feature of atom $i$ at iteration $t$
-- $U_v$ is a learnable update function that processes the accumulated message and outputs the updated vector feature
+
 
 For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and Michael Gastegger. 2021. “Equivariant Message Passing for the Prediction of Tensorial Properties and Molecular Spectra.”
 
