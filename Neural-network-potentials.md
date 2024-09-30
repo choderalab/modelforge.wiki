@@ -67,7 +67,7 @@ $$
 or, more explicitly:
 
 $$
-m_{i,j,f} = W_{i,j,f} * s_{j,f} \\
+m_{i,j,f} = W_{i,j,f} \cdot s_{j,f} \\
 $$
 
 with $f= 1..F$.
