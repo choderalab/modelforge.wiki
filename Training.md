@@ -13,19 +13,24 @@ The atomic self-energies depend on the QM method used to compute the energies in
 
 ## Loss
 
-The choice of loss function is critical in optimizing the NNP. When only energies are used to drive the training, the mean squared error (MSE) of the predicted and actual energies is the natural choice:
+The choice of loss function is critical in optimizing the NNP. When only energies are used to drive the training, the mean squared error (MSE) of the predicted and actual energies is the natural choice.
 
-$$ L_E = \frac{1}{N} (\hat{E} - E)^{2} $$
+For a dataset containing $M$ data points (e.g., molecules or configurations), the energy loss is defined as:
 
-with $N$ as the number of atoms in the system, $\hat{E}$ is the predicted energy and $E$ is the reference (QM) energy.
+$$ L_E = \frac{1}{M} \sum_{k=1}^{M} \ frac{1}{N_k}(\hat{E}_k - E_k)^{2} $$
+
+with $N_k$ as the number of atoms in the system, $\hat{E}_k$ is the predicted energy for data point $k$ and $E_k$ is the reference (QM) energy.
+By scaling the energy difference by the number of atoms $N_k$, we ensure that each data point contributes equally to the loss function, regardless of its size. This is particularly important when the dataset includes molecules or configurations with varying numbers of atoms.
 
 ### Incorporating Forces
 For more accuracy, forces can be included in the training objective. This inclusion improves the model's ability to predict not just total energies but also the forces acting on each atom, which is crucial for molecular dynamics (MD) simulations and geometry optimizations.
 
 When including forces, the loss function is extended to:
 
-$$ L = \frac{1}{N} (\hat{E_{i}} - \hat{E_{i}})^{2} + \frac{1}{3N} \sum\limits_{i=1}^N
-\sum\limits_{\alpha=1}^{3} || -\frac{\partial \hat{U}}{\partial r_{i, \alpha}} - F_{i, \alpha}||^2  $$
+$$ 
+L = \frac{1}{M} \sum_{k=1}^{M} (\frac{1}{N_k} (\hat{E_{k}} - \hat{E_{k}})^{2} + \frac{1}{3N_k} \sum\limits_{i=1}^N_k
+\sum\limits_{\alpha=1}^{3} (-\frac{\partial \hat{U}_k}{\partial r_{i, \alpha}^{k}} - F_{i, \alpha}^{k})^2  
+$$
 
 with $\alpha$ as the number of cartesian coordinates (3) and, therefore, $F_{i, \alpha}$ as the force component $\alpha$ of atom $i$. 
 
