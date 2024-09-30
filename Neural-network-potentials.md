@@ -80,11 +80,11 @@ with
 **Update function**: The update function for atomic feature vector $x_i$ at iteration $t$ is
 
 $$
-x_i^{t+1} = U (x_i^t + \sum_{j \in N(i)} m_{i,j}),
+s_i^{t+1} = U (s_i^t + \sum_{j \in N(i)} m_{i,j}),
 $$ 
 
 where:
-- $x_i^t \in \mathbb{R^F}$ is the atomic feature vector of atom $i$ at iteration $t$
+- $s_i^t \in \mathbb{R^F}$ is the atomic feature vector of atom $i$ at iteration $t$
 - $N(i)$ denotes the neighborhood of atom $i$ with cutoff $r_c$
 - $U$ is a learnable update function
 - $m_{i,j} \in \mathbb{R^F}$ is the message from atom $j$ to atom $i$
