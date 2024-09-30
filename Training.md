@@ -17,7 +17,7 @@ The choice of loss function is critical in optimizing the NNP. When only energie
 
 For a dataset containing $M$ data points (e.g., molecules or configurations), the energy loss is defined as:
 
-$$ L_E = \frac{1}{M} \sum_{k=1}^{M} \ frac{1}{N_k}(\hat{E}_k - E_k)^{2} $$
+$$ L_E = \frac{1}{M} \sum_{k=1}^{M} \frac{1}{N_k}(\hat{E}_k - E_k)^{2} $$
 
 with $N_k$ as the number of atoms in the system, $\hat{E}_k$ is the predicted energy for data point $k$ and $E_k$ is the reference (QM) energy.
 By scaling the energy difference by the number of atoms $N_k$, we ensure that each data point contributes equally to the loss function, regardless of its size. This is particularly important when the dataset includes molecules or configurations with varying numbers of atoms.
@@ -28,11 +28,23 @@ For more accuracy, forces can be included in the training objective. This inclus
 When including forces, the loss function is extended to:
 
 $$ 
-L = \frac{1}{M} \sum_{k=1}^{M} (\frac{1}{N_k} (\hat{E_{k}} - \hat{E_{k}})^{2} + \frac{1}{3N_k} \sum\limits_{i=1}^N_k
-\sum\limits_{\alpha=1}^{3} (-\frac{\partial \hat{U}_k}{\partial r_{i, \alpha}^{k}} - F_{i, \alpha}^{k})^2  
+L = \frac{1}{M} \sum_{k=1}^{M} (\frac{1}{N_k} (\hat{E_{k}} - \hat{E_{k}})^{2} + 
+\frac{1}{3N_{k}} \sum_{i=1}^{N_{k}} \sum\limits_{\alpha=1}^{3} (\frac{\partial \hat{U}_{k}}{\partial r\_{i, \alpha}^{k}} - F\_{i, \alpha}^{k})^2
 $$
 
-with $\alpha$ as the number of cartesian coordinates (3) and, therefore, $F_{i, \alpha}$ as the force component $\alpha$ of atom $i$. 
+with:
+- $\hat{U}_k$ as the predicted potential energy for data point $k$
+- $F_{i, \alpha}^{k}$ as the reference force component $\alpha$ of atom $i$ at data point $k$
+- r_{i,\alpha}^{k} as the coordinate $\alpha$ of atom $i$ at data point $k$
+
+This loss function comprises two terms:
+
+- **Energy Loss**: averaged over the number of atoms in each data point to account for varying sizes.
+- **Force Loss**: computed as the mean squared error between the predicted and reference forces, summed over all atoms and coordinate components in each data point.
+
+By averaging over the number of atoms and data points, we ensure that each molecule contributes equally to the total loss, preventing larger molecules from dominating the training process.
+
+
 
 ### Incorporating Dipole Moments
 
