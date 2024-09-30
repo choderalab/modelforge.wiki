@@ -61,13 +61,15 @@ One of the earliest 2nd generation deep neural networks, `SchNet,` includes many
 **Message function**: The message function for atom pair (i,j) is:
 
 $$
-m_{i,j} = W(d_{i,j}) \odot s_j
+m_{i,j} = W(g(d_{i,j})) \odot s_j
 $$
 
 with 
 - $m_{i,j} \in \mathbb{R^F}$ is the message from atom $j$ to atom $i$
-- $W^l : \mathbb{R} \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
+- $W : \mathbb{R}^K \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
+- $g: \mathbb{R} \mapsto \mathbb{R}^K$ 
 - $d_{i,j} \in \mathbb{R}$ is the scalar distance between atom $i$ and $j$
+
 - $s_j : \mathbb{N} \mapsto \mathbb{R}^F$$ as the scalar embedding (feature) of atom $j$ 
 - $\odot$ denotes element-wise multiplication (Hadamard product).
 
