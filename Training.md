@@ -56,14 +56,14 @@ The dipole moment loss operates on the predicted partial atomic charges and the 
 The loss has the following form:
 
 $$
-L = | \sum_{i=1}^{N} q_i - Q^{\text{ref}}| +  \sum_{\alpha=1}^3 | \sum_{i=1}^N q_i r_{i, \alpha} - p_{\alpha}^{\text{ref}} |
+L = \frac{1}{M} \sum_{k=1}^{M} [| \sum_{i=1}^{N_{k}} q_{i}^{k} - Q^{\text{ref}}^{k}| +  \sum_{\alpha=1}^3 | \sum_{i=1}^{N_k} q_{i}^{k} r_{i, \alpha}^{k} - p_{\alpha}^{\text{ref}, k} |
 $$
 
 with
-- $q_i$ as the predicted partial charges for atom $i$
-- $Q^{\text{ref}}$ as the total charge of the molecule
-- $r_{i, \alpha}$ as the $\alpha$ component of the coordinate of atom $i$
-- $p_{\alpha}^{\text{ref}}$ as the dipol component $\alpha$
+- $q_{i}^{k}$ as the predicted partial charges for atom $i$ in data point $k$
+- $Q^{\text{ref}}^{k}$ as the reference total charge of the data point $k$
+- $r_{i, \alpha}^{k}$ as the $\alpha$ component of the coordinate of atom $i$
+- $p_{\alpha}^{\text{ref}, k}$ as the reference dipole moment component $\alpha$ for data point $k$
 
 This loss function comprises two terms:
 
