@@ -51,17 +51,12 @@ The neighborlist identifies the $NxM$ atom pairs that have interactions contribu
 
 Using the following code:
 
-```
+```python
 import torch
 from openmmtools.testsystems import WaterBox
 from openmm import unit
 from typing import List
 from modelforge.dataset.dataset import NNPInput
-
-import torch
-from openmmtools.testsystems import WaterBox
-from simtk import unit
-from typing import List
 import seaborn as sns
 import matplotlib.pyplot as plt
 import pandas as pd
