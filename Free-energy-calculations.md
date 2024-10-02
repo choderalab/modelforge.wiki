@@ -13,7 +13,7 @@ with:
 - $\Delta A_{i\mapsto j}$ as the Helmholtz free energy difference,
 - $k_B$ as the Boltzmann constant
 - $T$ as the temperature
-- $Q_{i}$ and $Q_{j} are the configurational partition functions of states $i$ and $j$
+- $Q_{i}$ and $Q_{j}$ are the configurational partition functions of states $i$ and $j$
 
 The partition function $Q_i$ is given by
 
