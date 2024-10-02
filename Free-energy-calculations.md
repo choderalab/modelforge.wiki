@@ -23,7 +23,7 @@ $$
 
 with:
 - $\beta = \frac{1}{k_BT}$
-- $U_i(\vec{x}) as the potential energy of the system in state $i$ as a function of the coordinates $\vec{x}$
+- $U_i(\vec{x})$ as the potential energy of the system in state $i$ as a function of the coordinates $\vec{x}$
 
 > [!IMPORTANT] 
 > Given the high computational cost and unfavorable scaling of memory consumption with the number of atoms when using NNPs, methods like expanded ensemble sampling, Hamiltonian replica exchange, or $\lambda$-dynamics are appropriate to enhance sampling efficiency and manage computational resources effectively.
