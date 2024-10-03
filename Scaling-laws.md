@@ -49,7 +49,7 @@ The neighborlist identifies the $NxM$ atom pairs that have interactions contribu
 
 ## Experiment to evaluate memory footprint
 
-The following plot are generated using the hyperparamter set defined in the [tests](https://github.com/choderalab/modelforge/tree/main/modelforge/tests/data/potential_defaults) directory
+The following plot are generated using the hyperparamter set defined in the [tests](https://github.com/choderalab/modelforge/tree/main/modelforge/tests/data/potential_defaults) directory with `torch.float64`.
 
 ![image](https://github.com/user-attachments/assets/e57de21a-8320-40a6-b5a2-8ec291b6a9d9)
 
