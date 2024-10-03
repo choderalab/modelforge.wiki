@@ -49,16 +49,16 @@ The neighborlist identifies the $NxM$ atom pairs that have interactions contribu
 
 ## Experiment to evaluate memory footprint
 
-The following plot are generated using the hyperparamter set defined in the [tests](https://github.com/choderalab/modelforge/tree/main/modelforge/tests/data/potential_defaults) directory with `torch.float64`.
+The following plots are generated using a realistic set of hyperparamters and `torch.float32`.
 
-![image](https://github.com/user-attachments/assets/e57de21a-8320-40a6-b5a2-8ec291b6a9d9)
+![image](https://github.com/user-attachments/assets/3fd559df-45f9-4d0b-a627-5bed98b65fcf)
+![image](https://github.com/user-attachments/assets/15a37065-b757-4d5b-9cba-76c627fb940e)
 
 
 
 ## Timings
 
-![image](https://github.com/user-attachments/assets/b3d73770-862d-4824-8e09-b9194dfa3569)
-
+![image](https://github.com/user-attachments/assets/b12dc560-d2ab-4303-b99d-e01fb7de1f3a)
 Generated using the following code:
 
 ```python
@@ -71,14 +71,6 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import time  # Import time module for timing
 
-import torch
-from openmmtools.testsystems import WaterBox
-from simtk import unit
-from typing import List
-import seaborn as sns
-import matplotlib.pyplot as plt
-import pandas as pd
-import time  # Import time module for timing
 
 def measure_performance_for_edge_sizes(
     edge_sizes: List[float],
@@ -144,8 +136,6 @@ def measure_performance_for_edge_sizes(
                 potential_seed=42,
                 use_training_mode_neighborlist=False,
                 simulation_environment='PyTorch',
-                number_of_radial_basis_functions=128,
-                n
             )
 
             model.to(device)
@@ -158,10 +148,19 @@ def measure_performance_for_edge_sizes(
 
             # Run forward pass and time it
             start_time = time.perf_counter()
-            output = model(nnp_input.as_namedtuple())["per_molecule_energy"]
-            F_training = -torch.autograd.grad(
-                output.sum(), nnp_input.positions, create_graph=True, retain_graph=True
-            )[0]
+            try:
+                output = model(nnp_input.as_namedtuple())["per_molecule_energy"]
+            except :
+                print("Out of memory error during forward pass")
+                continue
+
+            try:
+                F_training = -torch.autograd.grad(
+                    output.sum(), nnp_input.positions, create_graph=True, retain_graph=True
+                )[0]
+            except :
+                print("Out of memory error during backward pass")
+                continue
             torch.cuda.synchronize()
             end_time = time.perf_counter()
 
@@ -177,7 +176,11 @@ def measure_performance_for_edge_sizes(
             })
 
             # Clean up
-            del nnp_input, output, model, F_training
+            del nnp_input, output, model, 
+            try:
+                del F_training
+            except:
+                pass
             torch.cuda.empty_cache()
 
     return results
@@ -204,6 +207,8 @@ def plot_computation_time(results):
         x='num_waters',
         y='computation_time_ms',
         hue='potential_name',
+        units='potential_name',
+        estimator=None,  # Do not aggregate data
         marker='o',
         linewidth=2,
         markersize=8
@@ -217,7 +222,7 @@ def plot_computation_time(results):
     plt.show()
 
 # Example usage:
-edge_sizes = [1.0, 1.5, 2.0, 2.5, 3.0]  # Edge sizes in nanometers
+edge_sizes = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5]  # Edge sizes in nanometers
 potential_names = ['schnet', 'painn', 'physnet', 'ani2x', 'aimnet2', 'sake'] 
 
 results = measure_performance_for_edge_sizes(
@@ -245,12 +250,14 @@ def plot_gpu_memory_usage(results):
         data=df,
         x='num_waters',
         y='memory_usage_mb',
+        units='potential_name',
+        estimator=None,  # Do not aggregate data
         hue='potential_name',
         marker='o',
         linewidth=2,
         markersize=8,
     )
-    plt.title('GPU Memory Usage vs Number of Water Molecules for Different Potentials')
+    plt.title('Backward pass: GPU Memory Usage vs Number of Water Molecules for Different Potentials')
     plt.xlabel('Number of Water Molecules')
     plt.ylabel('GPU Memory Usage (MB)')
     plt.xticks(sorted(df['num_waters'].unique()))
