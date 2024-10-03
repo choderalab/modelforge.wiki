@@ -51,15 +51,13 @@ The neighborlist identifies the $NxM$ atom pairs that have interactions contribu
 
 The following plots are generated using a realistic set of hyperparamters and `torch.float32`.
 
-![image](https://github.com/user-attachments/assets/3fd559df-45f9-4d0b-a627-5bed98b65fcf)
-![image](https://github.com/user-attachments/assets/15a37065-b757-4d5b-9cba-76c627fb940e)
-
+![image](https://github.com/user-attachments/assets/93d81c7d-6fa7-42e9-9d0d-0c34cb66f16e)
+![image](https://github.com/user-attachments/assets/2c4811de-404e-498e-8b6d-3c68da222034)
 
 
 ## Timings
 
-![image](https://github.com/user-attachments/assets/d10bcf44-e2cd-4698-b77a-6af0c4130fb1)
-Generated using the following code:
+![image](https://github.com/user-attachments/assets/e89b1c17-c7d7-4e4b-8d8b-a099496f94cb)Generated using the following code:
 
 ```python
 import torch
