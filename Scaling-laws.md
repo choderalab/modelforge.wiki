@@ -51,14 +51,14 @@ The neighborlist identifies the $NxM$ atom pairs that have interactions contribu
 
 The following plots are generated using a realistic set of hyperparamters and `torch.float32`.
 
-![image](https://github.com/user-attachments/assets/93d81c7d-6fa7-42e9-9d0d-0c34cb66f16e)
-![image](https://github.com/user-attachments/assets/2c4811de-404e-498e-8b6d-3c68da222034)
+![image](https://github.com/user-attachments/assets/edd15213-f78b-49b5-bc9a-c63b44f052bd)
+![image](https://github.com/user-attachments/assets/91dc9a5f-7728-497c-b597-36af8667a8bd)
 
 
 ## Timings
 
-![image](https://github.com/user-attachments/assets/e89b1c17-c7d7-4e4b-8d8b-a099496f94cb)Generated using the following code:
-
+![image](https://github.com/user-attachments/assets/e1417545-0a72-4aed-9314-4d184503416a)
+![image](https://github.com/user-attachments/assets/2346373e-f16f-485e-af0d-5c964662c983)
 ```python
 import torch
 from openmmtools.testsystems import WaterBox
