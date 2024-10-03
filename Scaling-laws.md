@@ -57,7 +57,9 @@ The following plots are generated using a realistic set of hyperparamters and `t
 
 ## Timings
 
+Only forward pass:
 ![image](https://github.com/user-attachments/assets/e1417545-0a72-4aed-9314-4d184503416a)
+Forward and backward pass:
 ![image](https://github.com/user-attachments/assets/2346373e-f16f-485e-af0d-5c964662c983)
 ```python
 import torch
