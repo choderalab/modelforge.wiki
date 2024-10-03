@@ -58,7 +58,7 @@ The following plots are generated using a realistic set of hyperparamters and `t
 
 ## Timings
 
-![image](https://github.com/user-attachments/assets/b12dc560-d2ab-4303-b99d-e01fb7de1f3a)
+![image](https://github.com/user-attachments/assets/d10bcf44-e2cd-4698-b77a-6af0c4130fb1)
 Generated using the following code:
 
 ```python
