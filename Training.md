@@ -167,5 +167,55 @@ This setup facilitates comprehensive monitoring of model performance across diff
 
 
 
+## How to train a model on energies, forces and dipol moment
+
+There are two places in which modifications to the standard TOML files are necessary.
+The first file is the training TOML file (controlling the loss).
+```TOML
+# ------------------------------------------------------------ #
+[training.loss_parameter]
+loss_property = [
+    "per_molecule_energy",
+    "per_atom_force",
+    "dipole_moment",
+    "total_charge",
+]
+[training.loss_parameter.weight]
+per_molecule_energy = 1 #NOTE: reciprocal units
+per_atom_force = 0.1
+dipole_moment = 0.01
+total_charge = 0.01
+# ------------------------------------------------------------ #
+```
+The second TOML file is the potential file, since it's  necessary to define which properties are predicted and what needs to be done with each property.
+
+```TOML
+# ------------------------------------------------------------ #
+[potential]
+potential_name = "SchNet"
+# ------------------------------------------------------------ #
+[potential.core_parameter]
+number_of_radial_basis_functions = 16
+maximum_interaction_radius = "5.0 angstrom"
+number_of_interaction_modules = 3
+number_of_filters = 32
+shared_interactions = false
+predicted_properties = ["per_atom_energy", 'per_atom_charge']
+predicted_dim = [1, 1]
+# ------------------------------------------------------------ #
+[potential.postprocessing_parameter]
+properties_to_process = ['per_atom_energy']
+[potential.postprocessing_parameter.per_atom_energy]
+normalize = true
+from_atom_to_molecule_reduction = true
+keep_per_atom_property = true
+[potential.postprocessing_parameter.per_atom_charge]
+conserve = true
+conserve_strategy = "default"
+# ------------------------------------------------------------ #
+[potential.postprocessing_parameter.per_atom_charge.coulomb_potential]
+electrostatic_strategy = "coulomb"
+maximum_interaction_radius = "10.0 angstrom"
+```
 
 
