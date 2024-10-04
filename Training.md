@@ -213,7 +213,7 @@ keep_per_atom_property = true
 conserve = true
 conserve_strategy = "default"
 # ------------------------------------------------------------ #
-[potential.postprocessing_parameter.per_atom_charge.coulomb_potential]
+[potential.postprocessing_parameter.coulomb_potential]
 electrostatic_strategy = "coulomb"
 maximum_interaction_radius = "10.0 angstrom"
 ```
