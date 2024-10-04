@@ -204,7 +204,7 @@ predicted_properties = ["per_atom_energy", 'per_atom_charge']
 predicted_dim = [1, 1]
 # ------------------------------------------------------------ #
 [potential.postprocessing_parameter]
-properties_to_process = ['per_atom_energy']
+properties_to_process = ['per_atom_energy', 'per_atom_charge', 'electrostatic_potential']
 [potential.postprocessing_parameter.per_atom_energy]
 normalize = true
 from_atom_to_molecule_reduction = true
@@ -213,7 +213,7 @@ keep_per_atom_property = true
 conserve = true
 conserve_strategy = "default"
 # ------------------------------------------------------------ #
-[potential.postprocessing_parameter.coulomb_potential]
+[potential.postprocessing_parameter.electrostatic_potential]
 electrostatic_strategy = "coulomb"
 maximum_interaction_radius = "10.0 angstrom"
 ```
