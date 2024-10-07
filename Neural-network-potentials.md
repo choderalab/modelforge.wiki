@@ -96,6 +96,11 @@ The final updated feature vector $x_{i}^{t+1}$ remains in the same feature space
 
 Further details are given in the publication: Schütt, K. T., H. E. Sauceda, P. J. Kindermans, A. Tkatchenko, and K. R. Müller. 2018. “SchNet - A Deep Learning Architecture for Molecules and Materials.” The Journal of Chemical Physics 148 (24): 241722.
 
+
+### What we learned about SchNet:
+
+It is recommended to share interaction layers, otherwise the memory footprint becomes large quickly.
+
 ### PaiNN (Polarizable Interaction Neural Network) 
 
 PaiNN is an equivariant graph neural network designed to model atomic interactions by considering interatomic distances and directional information. This architecture allows PaiNN to predict properties that depend on scalar values (such as energy) and tensorial quantities (such as forces and dipole moments), all while ensuring the model respects the fundamental symmetries of physical space.
