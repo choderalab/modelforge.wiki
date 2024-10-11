@@ -15,15 +15,28 @@ This page provides references to key paper, especially those for NNPs and datase
   * https://doi.org/10.1021/acs.chemrev.0c00868
 
 ## NNP Implementations
+* Anstine D, Zubatyuk R, Isayev O. AIMNet2: a neural network potential to meet your neutral, charged, organic, and elemental-organic needs.
+  * https://chemrxiv.org/engage/chemrxiv/article-details/662fbc9491aefa6ce1bebb89
+* Schütt KT, Kessel P, Gastegger M, Nicoli KA, Tkatchenko A, Müller KR. SchNetPack: A deep learning toolbox for atomistic systems. Journal of chemical theory and computation. 2018 Nov 27;15(1):448-55.
+  * https://doi.org/10.1021/acs.jctc.8b00908
+* Schütt KT, Hessmann SS, Gebauer NW, Lederer J, Gastegger M. SchNetPack 2.0: A neural network toolbox for atomistic machine learning. The Journal of Chemical Physics. 2023 Apr 14;158(14).
+  * https://doi.org/10.1063/5.0138367
+  * https://arxiv.org/abs/2212.05517
+* Simeon G, De Fabritiis G. Tensornet: Cartesian tensor representations for efficient learning of molecular potentials. Advances in Neural Information Processing Systems. 2024 Feb 13;36.
+  * https://proceedings.neurips.cc/paper_files/paper/2023/hash/75c2ec5f98d7b2f50ad68033d2c07086-Abstract-Conference.html
+  * https://arxiv.org/abs/2306.06482
+* Unke OT, Meuwly M. PhysNet: A neural network for predicting energies, forces, dipole moments, and partial charges. Journal of chemical theory and computation. 2019 May 1;15(6):3678-93.
+  * https://doi.org/10.1021/acs.jctc.9b00181
+  * https://arxiv.org/abs/1902.08408
+* Schütt K, Unke O, Gastegger M. Equivariant message passing for the prediction of tensorial properties and molecular spectra. InInternational Conference on Machine Learning 2021 Jul 1 (pp. 9377-9388). PMLR.
+  * https://proceedings.mlr.press/v139/schutt21a.html?ref=https://githubhelp.com
+  * https://arxiv.org/abs/2102.03150
 * Ko TW, Finkler JA, Goedecker S, Behler J. A fourth-generation high-dimensional neural network potential with accurate electrostatics including non-local charge transfer. Nature communications. 2021 Jan 15;12(1):398. 
   * https://doi.org/10.1038/s41467-020-20427-2
 * Tu NT, Rezajooei N, Johnson ER, Rowley CN. A neural network potential with rigorous treatment of long-range dispersion. Digital Discovery. 2023;2(3):718-27.
   * https://doi.org/10.1039/D2DD00150K
 * Batatia I, Kovacs DP, Simm G, Ortner C, Csányi G. MACE: Higher order equivariant message passing neural networks for fast and accurate force fields. Advances in Neural Information Processing Systems. 2022 Dec 6;35:11423-36.
   * https://proceedings.neurips.cc/paper_files/paper/2022/file/4a36c3c51af11ed9f34615b81edb5bbc-Paper-Conference.pdf
-* Unke OT, Meuwly M. PhysNet: A neural network for predicting energies, forces, dipole moments, and partial charges. Journal of chemical theory and computation. 2019 May 1;15(6):3678-93.
-  * https://doi.org/10.1021/acs.jctc.9b00181
-  * https://arxiv.org/abs/1902.08408
 * Thölke P, De Fabritiis G. Torchmd-net: equivariant transformers for neural network based molecular potentials. arXiv preprint arXiv:2202.02541. 2022 Feb 5.
   * https://arxiv.org/abs/2202.02541
 * Deng B, Zhong P, Jun K, Riebesell J, Han K, Bartel CJ, Ceder G. CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling. Nature Machine Intelligence. 2023 Sep;5(9):1031-41.
