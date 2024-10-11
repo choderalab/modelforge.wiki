@@ -15,6 +15,8 @@ This page provides references to key paper, especially those for NNPs and datase
   * https://doi.org/10.1021/acs.chemrev.0c00868
 
 ## NNP Implementations
+* Devereux C, Smith JS, Huddleston KK, Barros K, Zubatyuk R, Isayev O, Roitberg AE. Extending the applicability of the ANI deep learning molecular potential to sulfur and halogens. Journal of Chemical Theory and Computation. 2020 Jun 16;16(7):4192-202.
+  * https://doi.org/10.1021/acs.jctc.0c00121
 * Anstine D, Zubatyuk R, Isayev O. AIMNet2: a neural network potential to meet your neutral, charged, organic, and elemental-organic needs.
   * https://chemrxiv.org/engage/chemrxiv/article-details/662fbc9491aefa6ce1bebb89
 * Schütt KT, Kessel P, Gastegger M, Nicoli KA, Tkatchenko A, Müller KR. SchNetPack: A deep learning toolbox for atomistic systems. Journal of chemical theory and computation. 2018 Nov 27;15(1):448-55.
