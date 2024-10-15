@@ -65,24 +65,24 @@ To explore the behavior and relative speed improvements of pytest-xdist, several
 
 These tests were run first excluding the tests in `test_training.py`:
 
-standard pytest : 27 min 49 s
-1 thread: 22 min 8 s
-2 threads: 13 min 34 s
-4 threads: 7 min 57 s
-8 threads: 4 min 48 s
-16 threads : 3 min 26 s
-32 threads : 2 min 58 s
+* standard pytest : 27 min 49 s
+* 1 thread: 22 min 8 s
+* 2 threads: 13 min 34 s
+* 4 threads: 7 min 57 s
+* 8 threads: 4 min 48 s
+* 16 threads : 3 min 26 s
+* 32 threads : 2 min 58 s
 
 While the scaling falls off as the number of threads increases, time to execute these tests can be reduced by almost a factor of 10.
 
 Next, benchmarks were performed considering only the tests in `test_training.py`. Note this was executed without -dist loadgroup, and thus tests in `test_training.py` are run concurrently.  Any more than 8 threads and the system ran out of memory.
 
 
-original pytest: 18 min 40 sec
-1 thread : 20 min 15 secs
-2 threads: 10 min 53 sec
-4 threads: 9 min 20 sec
-8 threads : 9 min 17 sec
+* original pytest: 18 min 40 sec
+* 1 thread : 20 min 15 secs
+* 2 threads: 10 min 53 sec
+* 4 threads: 9 min 20 sec
+* 8 threads : 9 min 17 sec
 
 
 Significant speed up is found going from a single to 2 threads, but performance gains are minimal beyond that. 
