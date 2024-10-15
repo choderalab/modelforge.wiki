@@ -50,8 +50,7 @@ They facilitate transformations where a direct one-to-one mapping of atoms betwe
 - **Sampling inefficiency**: without proper restraints, dummy atoms can drift freely, leading to poor phase space overlap between adjacent alchemical states ($\lambda$-states). This results in increased statistical errors and inefficient sampling.
 - **Unphysical configurations**: The training domain of the NNP restricts the use of dummy atoms to physical reasonable configurations that are evaluated. In other words, there can't be a carbon atom with five hydrogens.
 
-**Mitigation Strategies**:
-- Retain Bonded Interactions: When decoupling intramolecular bonded terms (bonds, angles, dihedrals) remain active for dummy atoms. This helps maintain reasonable geometries and prevents unphysical distortions.
+These considerations limit the possible free energy approaches (e.g., single topology is not an option).
 
 ## Dual topology/single coordinate
 
