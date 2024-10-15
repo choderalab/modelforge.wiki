@@ -87,12 +87,15 @@ with:
 - $s_i^l$ as the embedding of atom $i$ at layer $l$
 - $m$ is the message function
 - $\lambda$ is the scaling factor $\in [0,1]
-- $\d$ is the pairwise distance
+- $d$ is the pairwise distance
 
 $\lambda$ modulates the influence of message $m$ from atom $j$ to atom $i$. Scaling is applied at the level of atom pairs.
 
 An alternative approach is to scale the pairwise distance $d_{i,j, \lambda}$ . The advantage of such scaling is that it effectively increasing the distance between atoms until the cutoff distance $r_c$ is approached, a situation that the network has encountered during training.
 
+$$
+s_i^{l+1} = s_i^l + \sum_{j\in N(i)} * m_{i,j}(s_j, d_{i,j, \lambda})
+$$
 
 
 ## Absolute Free Energy calculations
