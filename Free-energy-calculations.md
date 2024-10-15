@@ -90,7 +90,28 @@ with:
 
 $\lambda$ modulates the influence of message $m$ from atom $j$ to atom $i$. Scaling is applied at the level of atom pairs.
 
-An alternative approach is to scale the pairwise distance $d_{i,j, \lambda}$ . The advantage of such scaling is that it effectively increasing the distance between atoms until the cutoff distance $r_c$ is approached, a situation that the network has encountered during training.
+An alternative approach is to make the pairwise distance $d_{i,j}$ lambda dependent. In 3D space the distance between two atoms is:
+
+$$
+d_ij = ||r_i - r_j||
+$$
+
+introducing a 4th dimensions coordinate $s_{ij}(\lambda)$ that scales from 0 to $r_c$
+
+$$
+s_ij(\lambda) = \lambda * r_c
+$$
+
+modifies this to
+
+$$
+d_{i,j}(\lambda) = \sqrt((r_i - r_j)^2 + s_ij(\lambda)^2)
+$$
+
+
+
+
+The advantage of such a dependency is that it can increase the distance between atoms until the cutoff distance $r_c$ is approached. A possible way to do this is e.g. to define the distance between two atoms as $|| a situation that the network has encountered during training.
 
 $$
 s_i^{l+1} = s_i^l + \sum_{j\in N(i)} m_{i,j}(s_j, d_{i,j,\lambda})
