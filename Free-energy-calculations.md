@@ -93,7 +93,7 @@ $\lambda$ modulates the influence of message $m$ from atom $j$ to atom $i$. Scal
 An alternative approach is to scale the pairwise distance $d_{i,j, \lambda}$ . The advantage of such scaling is that it effectively increasing the distance between atoms until the cutoff distance $r_c$ is approached, a situation that the network has encountered during training.
 
 $$
-s_i^{l+1} = s_i^l + \sum_{j\in N(i)} * m_{i,j}(s_j, d_{i,j, \lambda})
+s_i^{l+1} = s_i^l + \sum_{j\in N(i)} m_{i,j}(s_j, d_{i,j,\lambda})
 $$
 
 
