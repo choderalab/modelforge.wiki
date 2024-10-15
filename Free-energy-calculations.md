@@ -33,7 +33,7 @@ These advanced sampling techniques allow for efficient exploration of the config
 
 ## High-level overview
 
-If we want to perform free energy calculations using dummy atoms, we have to module the contribution of a set of atoms in accumulating the per-atom energies and the contribution of the set of atoms in the pair interactions.
+If we want to perform free energy calculations using dummy atoms, scaling interactions between atoms is necessary.
 
 This can be achieved in multiple ways.
 1. mixing of endstate energies: we can remove the atom's contribution to the molecular energy by (1) masking atom-specific contributions during the reduction step from per-atom to per-system energies and (2) removing atoms from the pairlist to mask their environment (pairwise) contributions. This allows the introduction of dummy atoms (but only in the binary sense: interaction or not-interacting, no scaling is possible). This approach simulates physical endstates (at integer $\lambda$ values) and intermediate states by mixing endstate energies. It requires restraints to keep dummy atoms in position. 
