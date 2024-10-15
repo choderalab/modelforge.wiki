@@ -76,7 +76,10 @@ $$
 
 #### Message passing networks
 
-Most NNPs model many-body interactions as a set of pairwise interactions. Each atom's $i$ embedding $s_i$ is updated based on the messages received from its neighbors:
+Most NNPs model many-body interactions as a set of pairwise interactions. 
+There are two ways to scale atomic interactions:
+
+**Modulate the pairwise messages**: each atom's $i$ embedding $s_i$ is updated based on the messages received from its neighbors:
 
 $$
 s_i^{l+1} = s_i^l + \sum_{j\in N(i)} \lambda_{i,j} * m_{i,j}(s_j, d_{i,j})
@@ -90,7 +93,7 @@ with:
 
 $\lambda$ modulates the influence of message $m$ from atom $j$ to atom $i$. Scaling is applied at the level of atom pairs.
 
-An alternative approach is to make the pairwise distance $d_{i,j}$ lambda dependent. In 3D space the distance between two atoms is:
+**Modulate the pairwise distances**: An alternative approach is to make the pairwise distance $d_{i,j}$ lambda dependent. In 3D space the distance between two atoms is:
 
 $$
 d_{ij} = ||r_i - r_j||
