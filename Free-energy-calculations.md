@@ -108,13 +108,15 @@ $$
 d_{i,j}(\lambda) = \sqrt((r_i - r_j)^2 + s_{i,j}(\lambda)^2)
 $$
 
-
-The advantage of such a dependency is that it can increase the distance between atoms until the cutoff distance $r_c$ is approached.
-This avoids introducing scaling of of the messages that, depending on the update function, might still be passed through a non-linear transformation making the scaling effect not easy to interprate.
+resulting in the following message update function
 
 $$
 s_i^{l+1} = s_i^l + \sum_{j\in N(i)} m_{i,j}(s_j, d_{i,j,\lambda})
 $$
+
+The advantage of such a dependency is that it can increase the distance between atoms until the cutoff distance $r_c$ is approached.
+This avoids introducing scaling of the messages that, depending on the update function (which is ignored in the above formulation), might still be passed through a non-linear transformation, making the scaling effect difficult to interpret.
+
 
 
 ## Absolute Free Energy calculations
