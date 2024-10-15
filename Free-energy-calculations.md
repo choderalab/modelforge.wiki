@@ -36,7 +36,7 @@ These advanced sampling techniques allow for efficient exploration of the config
 If we want to perform free energy calculations using dummy atoms, scaling interactions between atoms is necessary.
 
 This can be achieved in multiple ways.
-1. mixing of endstate energies: we can remove the atom's contribution to the molecular energy by (1) masking atom-specific contributions during the reduction step from per-atom to per-system energies and (2) removing atoms from the pairlist to mask their environment (pairwise) contributions. This allows the introduction of dummy atoms (but only in the binary sense: interaction or not-interacting, no scaling is possible). This approach simulates physical endstates (at integer $\lambda$ values) and intermediate states by mixing endstate energies. It requires restraints to keep dummy atoms in position. 
+1. mixing of endstate energies: we can remove the atom's contribution to the total energy by (1) masking atom-specific contributions during the reduction step from per-atom to per-system energies and (2) removing atoms from the pairlist to mask their environment (pairwise) contributions. This allows the introduction of dummy atoms (but only in the binary sense: interaction or not-interacting, no scaling is possible). This approach simulates physical endstates (at integer $\lambda$ values) and intermediate states by mixing endstate energies. It requires restraints to keep dummy atoms in position. 
 2. Decoupling atoms: We can scale the interaction between atom groups at the level of the message update function (for message-passing networks) or, more generally, at the level of the effective pair distances (e.g., implemented as 4D pair distances).
 
 ## Dummy Atoms in Free Energy Calculations
