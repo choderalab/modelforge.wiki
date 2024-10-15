@@ -111,7 +111,7 @@ $$
 resulting in the following message update function
 
 $$
-s_i^{l+1} = s_i^l + \sum_{j\in N(i)} m_{i,j}(s_j, d_{i,j,\lambda})
+s_i^{l+1} = s_i^l + \sum_{j\in N(i)} m_{i,j}(s_j, d_{i,}(\lambda))
 $$
 
 The advantage of such a dependency is that it can increase the distance between atoms until the cutoff distance $r_c$ is approached.
