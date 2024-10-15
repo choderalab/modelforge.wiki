@@ -107,7 +107,7 @@ $$
 modifies this to
 
 $$
-d_{i,j}(\lambda) = \sqrt((r_i - r_j)^2 + s_{i,j}(\lambda)^2)
+d_{i,j}(\lambda) = \sqrt{((r_i - r_j)^2 + s_{i,j}(\lambda)^2)}
 $$
 
 resulting in the following message update function
