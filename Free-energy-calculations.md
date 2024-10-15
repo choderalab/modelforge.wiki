@@ -33,11 +33,11 @@ These advanced sampling techniques allow for efficient exploration of the config
 
 ## High-level overview
 
-If we want to perform free energy calculations using dummy atoms, we have to module the contribution of a set of atoms in the accumulation of the per-atom energies and the contribution of the set of atoms in the pair interactions.
+If we want to perform free energy calculations using dummy atoms, we have to module the contribution of a set of atoms in accumulating the per-atom energies and the contribution of the set of atoms in the pair interactions.
 
 This can be achieved in multiple ways.
-1. mixing of endstate energies: we can remove the atom's contribution to the molecular energy when summing over per-atom energies and remove it from the pairlist to mask it in any pairwise contributions. This approach requires the mixing of endstate energies and restraints to keep dummy atoms at positions. Otherwise it has minimal requirements, the only precondition is that it's possible to calculate energies at the endstates ($\lambda=0$ or $\lambda=1$).
-2. decouple a set of atoms: scaling the interactions between atom groups. This can be done by scaling pair interactions at the level of the message update function (for message passing networks), or, more generally, at the level of the effective pair distances (e.g. implemented as 4D pair distances).
+1. mixing of endstate energies: we can remove the atom's contribution to the molecular energy by (1) masking atom-specific contributions during the reduction step from per-atom to per-system energies and (2) removing atoms from the pairlist to mask their environment (pairwise) contributions. This allows the introduction of dummy atoms (but only in the binary sense: interaction or not-interacting, no scaling is possible). This approach simulates physical endstates (at integer $\lambda$ values) and intermediate states by mixing endstate energies. It requires restraints to keep dummy atoms in position. 
+2. Decoupling atoms: We can scale the interaction between atom groups at the level of the message update function (for message-passing networks) or, more generally, at the level of the effective pair distances (e.g., implemented as 4D pair distances).
 
 ## Dummy Atoms in Free Energy Calculations
 
@@ -76,10 +76,9 @@ $$
 
 #### Message passing networks
 
-Most NNPs model many-body interactions as a set of pairwise interactions. 
-There are two ways to scale atomic interactions:
+Most NNPs model many-body interactions as a set of pairwise interactions. There are two ways to scale atomic interactions:
 
-**Modulate the pairwise messages**: each atom's $i$ embedding $s_i$ is updated based on the messages received from its neighbors:
+**Modulate the pairwise messages**: for each atom $i$ the embedding $s_i$ is updated based on the messages received from its neighbors within a given cutoff $r_c$:
 
 $$
 s_i^{l+1} = s_i^l + \sum_{j\in N(i)} \lambda_{i,j} * m_{i,j}(s_j, d_{i,j})
@@ -88,7 +87,7 @@ $$
 with:
 - $s_i^l$ as the embedding of atom $i$ at layer $l$
 - $m$ is the message function
-- $\lambda$ is the scaling factor $\in [0,1]
+- $\lambda$ is the scaling factor $\in [0,1]$
 - $d$ is the pairwise distance
 
 $\lambda$ modulates the influence of message $m$ from atom $j$ to atom $i$. Scaling is applied at the level of atom pairs.
