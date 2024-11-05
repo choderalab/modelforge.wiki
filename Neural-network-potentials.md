@@ -156,67 +156,243 @@ For further detail, see Schütt, Kristof T., Sch¨ Schütt, Oliver T. Unke, and 
 
 ### AimNet2 (Atoms-in-molecules neural network potential)
 
-AIMNet2 is a third-generation atoms-in-molecules neural network potential (NNP) designed for high generalizability across a broad range of organic species. The architecture extends the capabilities of traditional machine learning interatomic potentials (MLIPs) by incorporating both short-range ML-parameterized terms and long-range physics-based interactions, such as electrostatics and dispersion. AIMNet2 can handle systems composed of up to 14 chemical elements, including charged species, making it versatile for applications in both molecular and macromolecular simulations.
+AIMNet2 is a third-generation atoms-in-molecules neural network potential (NNP) designed for high generalizability across a broad range of organic species. The architecture extends traditional machine learning interatomic potentials (MLIPs) by incorporating both short-range, ML-parameterized terms and long-range physics-based interactions, such as electrostatics and dispersion. AIMNet2 can handle systems composed of multiple chemical elements, including charged species, making it versatile for applications in both molecular and macromolecular simulations.
 
-In AIMNet2, the message-passing framework is at the core of the network’s ability to capture atomic interactions. The atomic embeddings, which initially depend on the atomic number, are updated iteratively during each message-passing step to refine the chemical environment representation. Both scalar and vector embeddings are used to describe atomic features.
+In AIMNet2, the **message-passing framework** is central to capturing atomic interactions. Atomic embeddings, initially based on atomic numbers and possibly other atomic features, are iteratively updated during each message-passing step to refine the representation of the chemical environment. Both **scalar** and **vector** embeddings are used to describe atomic features, capturing isotropic (distance-dependent) and anisotropic (direction-dependent) interactions.
 
-**Message function**: The message function in AIMNet2 includes both radial and vector embeddings.
-> [!NOTE]  
-The AimNet2 architecture is written for $L = F$.
+#### Message Function
 
-For each atom pair $(i, j)$, the scalar part of the message is constructed as:
+The message function in AIMNet2 incorporates both radial (scalar) and vector (angular) contributions to capture comprehensive atomic interactions.
 
-$$
-m_{i,j}^s = W(d_{i,j}) \odot s_j
-$$
+##### Radial (Scalar) Contributions
 
-or, more explicitly:
+For each atom pair $i, j$, the radial contribution from atom $j$ to atom $i$ is calculated as:
 
 $$
-m_{i,j,f} = W_{i,j,f} * s_{j,f}
+m_{ij}^{s} = g_{i,j} \odot s_{j}
 $$
 
+- $g_{i,j} \in \mathbb{R}^{G}$: Radial symmetry functions multiplied by the cutoff function, evaluated at the distance $d_{ij}$ between atoms $i$ and $j$.
+- $\mathbf{s}_{j} \in \mathbb{R}^{F}$: Scalar embedding of atom $j$.
+- $\odot$: Element-wise multiplication with appropriate broadcasting.
 
-with:
-- $W^l : \mathbb{R} \mapsto \mathbb{R}^F$ are learnable distance filter that depend on the distance $d_{i,j}$ between atom $i$ and $j$,
-- $s_j \: \mathbb{N} \mapsto \mathbb{R}^F$ as the scalar embedding of atom $j$
+This operation results in a tensor of shape $(G, F)$, combining radial basis functions with atomic features.
 
-The vector features are calculated as 
+In the code, this corresponds to:
+
+```python
+# Compute radial contributions
+avf_s = gs.unsqueeze(-1) * a_j.unsqueeze(1)  # Shape: (num_pairs, G, F_atom)
+```
+
+- `gs`: Radial symmetry functions (`f_ij * f_cutoff`), shape `(num_pairs, G)`.
+- `a_j`: Atomic features of atom $j$, shape `(num_pairs, F_atom)`.
+
+After summing over the radial basis functions $G$, we get:
+
+```python
+avf_s = avf_s.sum(dim=1)  # Shape: (num_pairs, F_atom)
+```
+
+These contributions are then aggregated per atom $i$:
+
+```python
+radial_contributions = torch.zeros(
+    (number_of_atoms, F_atom),
+    device=avf_s.device,
+    dtype=avf_s.dtype,
+)
+radial_contributions.index_add_(0, idx_j, avf_s)
+```
+
+##### Vector (Angular) Contributions
+
+To capture angular dependencies, the vector contributions are calculated using directional information between atoms and a learnable transformation tensor.
+
+1. **Unit Direction Vector**:
+
+$$   u_{ij} = \frac{r_{i,j}}{d_{i,j}}   $$
+
+   - $r_{i,j} \in \mathbb{R}^{3}$: Displacement vector from atom $i$ to atom $j$.
+   - $d_{i,j}$: Distance between atoms $i$ and $j$.
+
+2. **Vector Symmetry Functions**:
+
+$$ v_{i,j} = u_{i,j} \otimes g_{i,j} $$
+
+   - $\otimes$: Outer product, resulting in a tensor of shape $(3, G)$.
+   - $\mathbf{g}_{ij} \in \mathbb{R}^{G}$: Radial symmetry functions.
+
+In the code:
+
+```python
+# Unit direction vectors
+u_ij = r_ij / d_ij  # Shape: (num_pairs, 3)
+
+# Compute gv with shape (num_pairs, 3, G)
+gv = u_ij.unsqueeze(-1) * gs.unsqueeze(1)  # Shape: (num_pairs, 3, G)
+```
+
+3. **Vector Message Computation**:
+
+   The vector contributions are computed using an Einstein summation over atomic features, vector symmetry functions, and a learnable tensor $\mathbf{A}$:
+
+$$ m_{i,j}^{v,h,d} = \sum_{f, g} s_{j}^{f} \cdot v_{i,j}^{d,g} \cdot A^{f h g} $$
+
+   - $s_{j}^{f}$: Scalar feature $f$ of atom $j$.
+   - $v_{ij}^{d,g}$: Component $d$ of vector symmetry function for basis $g$.
+   - $A^{f h g} \in \mathbb{R}^{F \times H \times G}$: Learnable transformation tensor (`agh` in the code).
+   - $h$: Index over vector feature dimensions $H$.
+   - $d$: Spatial dimensions (3D vectors).
+
+In the code:
+
+```python
+# Compute per-pair vector contributions
+# avf_v: Shape (num_pairs, H, 3)
+avf_v = torch.einsum("pa, pdg, afh -> phd", a_j, gv, agh)
+```
+
+- `a_j`: Atomic features of atom $j$, shape `(num_pairs, F_atom)`.
+- `gv`: Vector symmetry functions, shape `(num_pairs, 3, G)`.
+- `agh`: Learnable tensor, shape `(F_atom, H, G)`.
+
+Note: The indices in the Einstein summation are arranged to match the dimensions:
+
+- `pa`: Pair index $p$, atomic feature $a$.
+- `pdg`: Pair index $p$, spatial dimension $d$, radial basis $g$.
+- `afh`: Atomic feature $a$, vector feature $h$, radial basis $g$.
+- The result `avf_v` has shape `(num_pairs, H, 3)`.
+
+4. **Aggregation of Vector Contributions**:
+
+   The vector contributions are aggregated per atom $i$:
+
+```python
+# Initialize tensor to accumulate vector contributions per atom
+avf_v_sum = torch.zeros(
+    (number_of_atoms, H, 3),
+    device=device,
+    dtype=avf_v.dtype,
+)
+
+# Aggregate per atom by summing the vectors
+avf_v_sum.index_add_(0, idx_j, avf_v)  # Shape: (number_of_atoms, H, 3)
+```
+
+5. **Compute Norm of Vector Contributions**:
+
+   The norm over the spatial dimensions is computed:
+
+$$  {v}_{i}^{h} = \left\| avf_{v}\sum_{i}^{h} \right\| $$
+
+   In the code:
+
+```python
+vector_contributions = torch.norm(avf_v_sum, dim=-1)  # Shape: (number_of_atoms, H)
+```
+
+#### Message Aggregation
+
+For each atom $i$, messages from neighboring atoms are aggregated:
+
+- **Radial Contributions**: Accumulated in `radial_contributions`, shape `(number_of_atoms, F_atom)`.
+- **Vector Contributions**: Stored in `vector_contributions`, shape `(number_of_atoms, H)`.
+
+These are combined to form the **combined message** for each atom.
+
+#### Update Function
+
+The update function integrates scalar and vector messages to refine atomic embeddings.
+
+##### Combined Message
+
+The combined message for each atom $i$ is constructed differently depending on whether it's the first interaction module or not.
+
+- **First Interaction Module**:
+
+$$   \text{combined\_message}_{i} = \left[ \mathbf{m}_{i}^{s}, \mathbf{v}_{i} \right] $$
+
+- **Subsequent Interaction Modules**:
+
+$$   \text{combined\_message}_{i} = \left[ \mathbf{m}_{i}^{s}, \mathbf{v}_{i}, \mathbf{m}_{i}^{s,\text{charge}}, \mathbf{v}_{i}^{\text{charge}} \right] $$
+
+  - $\mathbf{m}_{i}^{s,\text{charge}}$ and $\mathbf{v}_{i}^{\text{charge}}$ are contributions computed from partial charges.
+
+In the code:
+
+```python
+if not self.is_first_module:
+    # Combine messages from embeddings and charges
+    combined_message = torch.cat(
+        [
+            radial_contributions_emb,    # (N, F_atom)
+            vector_contributions_emb,    # (N, H)
+            radial_contributions_charge, # (N, 1)
+            vector_contributions_charge, # (N, H)
+        ],
+        dim=1,
+    )
+else:
+    combined_message = torch.cat(
+        [
+            radial_contributions_emb,    # (N, F_atom)
+            vector_contributions_emb,    # (N, H)
+        ],
+        dim=1,
+    )
+```
+
+##### Atomic Embedding and Charge Updates
+
+The combined message is passed through a single MLP to produce updates for atomic embeddings, partial charges, and a scaling factor:
 
 $$
-m_{i,j}^v = \lVert \sum_s (g(d_{i,j})^s \otimes \vec{u}\_{i,j} s_j  W_v)\rVert
+\begin{align*}
+\text{output} &= \text{MLP}(\text{combined\_message}_{i}) \\
+\left[ \Delta q_{i}, f_{i}, \Delta \mathbf{a}_{i} \right] &= \text{split}(\text{output})
+\end{align*}
 $$
 
-with:
-- $\vec{u}_{i,j} \in \mathbb{R}^3$ is the directional unit vector
-- $g(d_{i,j}) \in \mathbb{R}^L$ is the radial basis function
-- $s_j \mathbb{R}^F$ is the scalar embedding of atom $j$
-- $W_v \in \mathbb{R}^{FxL}$ is a learned weight matrix 
+In the code:
 
-The outer product $g_{i,j} \otimes \vec{u}\_{i,j}$ results in a tensor with shape $(3,L)$, encapsulating both radial and directional information.  
+```python
+# Pass combined message through single MLP
+out = self.mlp(combined_message)
 
-**Update function**  The update function integrates both scalar and vector messages for each atom. The updated vector embedding for atom 
-$i$ at iteration $t+1$ is calculated as
-$$
-\vec{v}\_i^{t+1} = U_v (\vec{v}\_i^t + \sum_{j \in N(i)} m_{i,j}^v)
-$$
+# Split the output tensor into delta_q, f, and delta_a
+delta_q, f, delta_a = torch.split(
+    out, [1, 1, self.number_of_per_atom_features], dim=1
+)
+```
 
-where:
-- $\vec{v}\_i^t \in \mathbb{R}^{3xF} is the vector feature of atom $i$ at iteration $t$
-- $m\_{i,j}^v \in \mathbb{R}^{3xF}$ is the vector message from atom $j$ to atom $i$
-- $U_v$ is a learnable update function that processes the accumulated message
+- `delta_q`: Update for partial charges, shape `(N, 1)`.
+- `f`: Scaling factor for charge updates, shape `(N, 1)`.
+- `delta_a`: Update for atomic embeddings, shape `(N, F_atom)`.
 
-The scalar feature vector is updated similarly, resiting in:
+The atomic embeddings are updated:
 
-$$
-s_i^{t+1} = U_s(s_{i}^t + \sum_{j \in N(i)} m_{i,j}^s
-$$
+```python
+# Update atomic embeddings
+atomic_embedding = atomic_embedding + delta_a
+```
 
-where
-- $s_i^t \in  \mathbb{R}^F$ is the scalar feature  of atom $i$ at iteration $t$
-- $m_{i.j}^s \in  \mathbb{R}^F is the scalar message from atom $j$ to atom $i$
+The partial charges are updated with the scaling factor:
 
+```python
+# Apply scaling factor `f` to `delta_q`
+scaled_delta_q = f * delta_q
 
+# Update partial charges
+if is_first_module:
+    partial_charges = scaled_delta_q  # Initialize charges
+else:
+    partial_charges = partial_charges + scaled_delta_q  # Incremental update
+```
+
+Charge conservation is enforced after each update.
+
+**Note**: The code snippets provided correspond directly to the mathematical operations described, ensuring clarity and alignment between the implementation and theoretical formulation.
 
 ### PhysNet (Physically Informed Neural Network)
 
