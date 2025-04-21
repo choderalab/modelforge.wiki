@@ -205,7 +205,7 @@ radial_contributions = torch.zeros(
 radial_contributions.index_add_(0, idx_j, avf_s)
 ```
 
-##### Vector (Angular) Contributions
+##### Angular (Vector) Contributions
 
 To capture angular dependencies, the vector contributions are calculated using directional information between atoms and a learnable transformation tensor.
 
