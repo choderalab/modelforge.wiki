@@ -284,7 +284,7 @@ avf_v_sum.index_add_(0, idx_j, avf_v)  # Shape: (number_of_atoms, H, 3)
 
    The norm over the spatial dimensions is computed:
 
-$$ \\{v\\}_i^{h} = \lVert \sum_j avf\\_v_j^h \rVert_i $$
+$$ \\{v\\}_i^{h} = \lVert \sum_j \textbf{avf\\_v}_j^h \rVert_i $$
 
    In the code:
 
@@ -311,13 +311,13 @@ The combined message for each atom $i$ is constructed differently depending on w
 
 - **First Interaction Module**:
 
-$$   \text{combined\_message}_{i} = \left[ \mathbf{m}_{i}^{s}, \mathbf{v}_{i} \right] $$
+$$   \text{combined\\_message}_i = \left[ \mathbf{m}_i^s, \mathbf{v}_i \right] $$
 
 - **Subsequent Interaction Modules**:
 
-$$   \text{combined\_message}_{i} = \left[ \mathbf{m}_{i}^{s}, \mathbf{v}_{i}, \mathbf{m}_{i}^{s,\text{charge}}, \mathbf{v}_{i}^{\text{charge}} \right] $$
+$$   \text{combined\\_message}_i = \left[ \mathbf{m}_i^s, \mathbf{v}_i, \mathbf{m}_i^{s,\text{charge}}, \mathbf{v}_i^{\text{charge}} \right] $$
 
-  - $\mathbf{m}_{i}^{s,\text{charge}}$ and $\mathbf{v}_{i}^{\text{charge}}$ are contributions computed from partial charges.
+  - $\mathbf{m}_i^{s,\text{charge}}$ and $\mathbf{v}_i^{\text{charge}}$ are contributions computed from partial charges.
 
 In the code:
 
@@ -349,8 +349,8 @@ The combined message is passed through a single MLP to produce updates for atomi
 
 $$
 \begin{align*}
-\text{output} &= \text{MLP}(\text{combined\_message}_{i}) \\
-\left[ \Delta q_{i}, f_{i}, \Delta \mathbf{a}_{i} \right] &= \text{split}(\text{output})
+\text{output} &= \text{MLP}(\text{combined\\_message}_i) \\
+\left[ \Delta q_i, f_i, \Delta \mathbf{a}_i \right] &= \text{split}(\text{output})
 \end{align*}
 $$
 
