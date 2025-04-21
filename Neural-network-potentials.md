@@ -284,7 +284,7 @@ avf_v_sum.index_add_(0, idx_j, avf_v)  # Shape: (number_of_atoms, H, 3)
 
    The norm over the spatial dimensions is computed:
 
-$$ \\{v\\}_i^{h} = \lVert \sum_j \textbf{avf\\_v}_j^h \rVert_i $$
+$$ \\{v\\}_i^{h} = \lVert \sum_j \textbf{avf\\_v}_{ij}^h \rVert $$
 
    In the code:
 
