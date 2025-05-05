@@ -47,6 +47,7 @@ modelforge
 ```
 
 ### Curate module (modelforge.curate)
+This provides information related the modelforge hdf5 schema 2. 
 
 The curate module provides functionality to retrieve source datasets and generate HDF5 datafiles with a consistent format and units, to be loaded by the dataset module.  This model puts an emphasis on validation at the time of constructing/curating the dataset to avoid inconsistencies or errors in the final hdf5 file. 
 
